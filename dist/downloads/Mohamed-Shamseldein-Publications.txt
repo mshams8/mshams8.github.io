@@ -1,5 +1,5 @@
 Mohamed Shamseldein — Publications and Research Outputs
-Updated November 19, 2026
+Updated November 29, 2026
 
 Published journal and magazine articles
 
@@ -65,9 +65,10 @@ https://doi.org/10.1016/j.ijepes.2026.112287
 [J22] M. Shamseldein, "Adversarial Self-Improvement for Resilient Smart Grid Dispatch Control Under Extreme N-2 Contingencies," IET Smart Grid, vol. 9, no. 1, e70090, 2026.
 https://doi.org/10.1049/stg2.70090
 
-Accepted manuscripts
+[J23] M. Shamseldein, "Solver-Consistent Neural Surrogate for EMT Grade LVRT Margin Screening of Inverter Dominated Large-Load Interconnections," Journal of Modern Power Systems and Clean Energy, early access, pp. 1–11, November 6, 2026.
+https://doi.org/10.35833/MPCE.2026.000612
 
-[A1] M. Shamseldein, "Solver-Consistent Neural Surrogate for EMT-Grade LVRT Margin Screening of Inverter-Dominated Large-Load Interconnections," Journal of Modern Power Systems and Clean Energy. Accepted for publication September 9, 2026.
+Accepted manuscripts
 
 [A4] M. Shamseldein, "A Staged Assessment Workflow for Hyperscale Data-Centre Interconnection Studies," CIGRE, manuscript REF195. Accepted for publication; sent for publication, with publication expected at the end of February 2027.
 
