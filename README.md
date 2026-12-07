@@ -15,6 +15,8 @@ The December 7, 2026 edition links the illustrated book, companion course, inter
 3. Run `python check_release.py --network` using Python 3.10 or later with beautifulsoup4 and requests. This checks the site, teaching links, citation downloads, ten Python scripts and the 41 settings of the connection example. Check new video destinations, navigation, narrow screens and keyboard controls in a browser too.
 4. Push the tested changes to main. The Pages workflow publishes only `dist/`. Once it succeeds, run `python check_release.py --live` to compare the deployment with the build.
 
+The connection lab uses connection_lab.html and the scripts and styles in dist/assets. After rebuilding, run `python sync_connection_lab.py <book-checkout>` and `python check_connection_lab.py <book-checkout>` with Node.js available. This updates the two offline copies and checks the browser calculations against the Python model. The four graded steps keep the fixed 40 MW example.
+
 GoatCounter tracks page views and labelled resource clicks on the portfolio. A click does not measure video viewing or course completion. Practice inputs stay in the browser.
 
 ## Website review — October 31, 2026

@@ -61,30 +61,25 @@ def book_detail():
     <h1>{TITLE}: {SUB}</h1><p class="byline">Mohamed Shamseldein</p>
     <p class="venue">December 7, 2026 · 101 pages · Free to read</p>
     <div class="source-links">{a(B,'Read the book →','book-open',False,'button button-dark')}{a(B+'Data-Center-Grid-Integration.pdf','Download PDF','book-pdf',True)}{a(C,'Take the course','course-open')}</div>
-    <section><h2>From a voltage dip to a connection decision</h2><p>Follow power from the grid to the servers, compare field observations with simulated behaviour and assess alternatives to a network upgrade. In the closing case, a 40 MW request competes with rising demand from other customers. How much load could connect now, and what must the site guarantee in later years?</p></section>
+    <section><h2>From a voltage dip to a connection decision</h2><p>Follow power from the grid to the servers, compare field observations with simulated behaviour and assess alternatives to a network upgrade. In the closing case, a new campus competes for capacity with rising demand from other customers. How much load could connect now, and what must the site guarantee in later years?</p></section>
     <section class="citation" id="cite"><h2>Cite the book</h2><p>M. Shamseldein, <i>{TITLE}: {SUB}</i>, illustrated ed. 1.11, Dec. 7, 2026. {a('https://doi.org/'+D,'https://doi.org/'+D,'book-doi')}</p>
     <div class="small-links">{cite()}</div></section>
     <section><h2>Cite the companion course</h2><p>M. Shamseldein, <i>{TITLE}</i>, self-paced course 1.9, Dec. 7, 2026. {a(C,C,'course-open')}</p><div class="small-links">{cite(True)}</div></section>
     <div class="small-links">{a('../learn/','Explore the labs')}{a('./','All publications')}</div></article>"""
 def case():
-    rows=''.join(f'<div class="year" data-need="{need}"><span>{label}</span><div class="bar" aria-hidden="true"><i style="width:{min(need,25)*2.5}%"></i><b style="width:{max(0,need-25)*2.5}%"></b></div><span class="needed">{need} MW</span><strong>{max(0,need-25)} MW</strong></div>' for label,need in zip(['Opening','Year 1','Year 2','Year 3'],[5,15,25,35]))
-    return f"""<section class="case-section" id="lab"><div class="container case-grid"><div>
-    <p class="eyebrow">Engineering lab · Illustrative case</p><h2>Can the grid take another 40&nbsp;MW?</h2>
-    <p class="intro-copy">The line can carry 105 MW. Other customers use 70 MW today and add 10 MW each year. The upgrade arrives at the start of Year 4. How much demand must the data centre be able to shed until then?</p>
-    <div class="case-control" hidden><label for="relief">Guaranteed reduction <output id="mw" for="relief">25 MW</output></label>
-    <input type="range" min="0" max="40" step="1" value="25" id="relief" aria-describedby="assume"><div><span>0 MW</span><button id="reset-case" type="button">Reset to 25 MW</button><span>40 MW</span></div></div>
-    <p id="assume">Assume timely curtailment during every critical interval and no guaranteed contribution from onsite generation. This calculation tests one transmission limit.</p></div>
-    <div class="case-graph"><h3>Required load reduction</h3><div class="legend"><span>Covered</span><span>Still needed</span></div>
-    <div class="year heads"><span>Period</span><span></span><span>Required</span><span>Gap</span></div>{rows}
-    <p id="outcome" role="status" aria-live="polite">With 25 MW guaranteed, the first gap is 10 MW in Year 3. More relief or an earlier upgrade is needed.</p>
-    <div class="small-links">{a(B+'chapter-13.html#applying-the-decision-to-a-campus-request','Read the decision →','book-chapter-13')}{a('../downloads/python/connection-40mw.py','Python baseline','python-case',True)}</div></div></div></section>"""
+    template = (ROOT/'connection_lab.html').read_text('utf8').strip()
+    links = a('../downloads/python/connection-40mw.py','Python model','python-case',True) + a(B+'chapter-13.html#applying-the-decision-to-a-campus-request','Read the book decision →','book-chapter-13')
+    return (template.replace('LAB_ID','lab')
+            .replace('LAB_TITLE','Can the grid accommodate a new data centre?')
+            .replace('LAB_LINKS',links).replace('Data center demand','Data centre demand'))
+
 def hub():
     items=[]
     for n,(_,_,q,blurb) in LABS.items():
         items.append(f"""<article class="lab-card"><p class="eyebrow">Lesson {n:02}</p><h3>{esc(q)}</h3><p>{esc(blurb)}</p><div class="small-links">{a(lab(n),'Try it →',f'lab-{n:02d}')}{a(source(n),'Python ↓',f'python-{n:02d}',True)}{a(B+f'chapter-{n:02d}.html','Chapter '+str(n),f'book-chapter-{n:02d}')}</div></article>""")
     return f"""<section class="container learn-start">
     <p class="eyebrow">Power systems · Learning resources</p><h1>Data Center Grid Integration</h1>
-    <p class="intro-copy">Start with the equipment, test a grid disturbance or work through a 40 MW connection request. Choose the format that fits your question.</p>
+    <p class="intro-copy">Start with the equipment, test a grid disturbance or assess a new connection. Choose the format that fits your question.</p>
     <div class="topic-links">{a('#books','Books')}{a('#courses','Courses')}{a('#lab','Engineering lab')}{a('videos.html','Video library →','video-library')}</div></section>
     <section id="books" class="container learn-book"><figure><img src="../assets/campus-cutaway.webp" width="1536" height="1024" alt="Numbered data centre cutaway with the grid intake, UPS and batteries, server racks, cooling and standby generators."><figcaption>1 Grid intake · 2 UPS and batteries · 3 Servers · 4 Cooling · 5 Standby generators<br>Book figure 1.1 · AI-assisted illustration</figcaption></figure>
     <div><p class="eyebrow">Illustrated book · Edition 1.11</p><h2>What changes at the grid connection?</h2>
@@ -114,7 +109,7 @@ def video_page(papers):
     buttons=''.join(f'<button type="button" aria-pressed="{"true" if c=="All" else "false"}">{esc(c)}</button>' for c in ['All']+cats)
     html=f"""<div class="container learn-start"><p class="eyebrow">Mohamed Shamseldein · Technical videos</p><h1>Power systems on video</h1><p class="intro-copy">Watch a field case or a research explanation on YouTube. Each video links to a related paper and a chapter for further study.</p>
     <div class="topic-filter" hidden><div role="group" aria-label="Filter videos by topic">{buttons}</div><p role="status" id="video-count"></p></div>
-    <div class="video-grid">{''.join(videos)}</div><div class="small-links">{a('https://www.youtube.com/@mohamedshamseldein4343','More on YouTube ↗','youtube-channel')}{a('./#lab','Try the 40 MW case →','lab-home')}</div></div>"""
+    <div class="video-grid">{''.join(videos)}</div><div class="small-links">{a('https://www.youtube.com/@mohamedshamseldein4343','More on YouTube ↗','youtube-channel')}{a('./#lab','Try the connection lab →','lab-home')}</div></div>"""
     return html,graph
 
 def learning_page(name,title,desc,main,graph):
@@ -127,9 +122,10 @@ def learning_page(name,title,desc,main,graph):
 <link rel="canonical" href="{path}"><meta property="og:url" content="{path}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{BASE}assets/campus-cutaway.webp"><meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/styles.css?v=20261031-3">
-<link rel="stylesheet" href="../assets/learning.css?v=1">
+<link rel="stylesheet" href="../assets/learning.css?v=2">
+<link rel="stylesheet" href="../assets/connection-lab.css?v=1"><script defer src="../assets/connection-lab.js?v=1"></script>
 <script type="application/ld+json">{ld}</script>
-<script defer src="../assets/learning.js"></script><script defer src="../assets/statistics.js?v=2"></script></head>
+<script defer src="../assets/learning.js?v=2"></script><script defer src="../assets/statistics.js?v=2"></script></head>
 <body class="learn-page"><a class="skip-link" href="#main">Skip to content</a><header class="learn-mast"><div class="container"><a href="../" class="brand"><span class="monogram" aria-hidden="true">MS<span>.</span></span>Mohamed Shamseldein</a>
 <div class="study-nav"><a href="./">Learning</a><a href="./#lab">Lab</a><a href="videos.html">Videos</a><a href="../publications/">Publications</a></div></div></header>
 <main id="main" tabindex="-1">{main}</main>
@@ -140,7 +136,7 @@ def build(records):
     (DIST/'learn').mkdir(exist_ok=True)
     ids={r['slug'] for r in records}
     assert set(LINKS)<=ids
-    learning_page('index.html','Data Center Grid Integration · Book, courses and engineering lab','Explore a free book, 13 self-paced lessons, a 40 MW planning case and nine interactive Python experiments.',hub(),[BOOK,COURSE])
+    learning_page('index.html','Data Center Grid Integration · Book, courses and engineering lab','Explore a free book, 13 self-paced lessons, an adjustable connection case and nine interactive Python experiments.',hub(),[BOOK,COURSE])
     h,g=video_page(ids)
     learning_page('videos.html','Power systems video library','Watch Mohamed Shamseldein explain data centre reliability, load modelling, grid costs, AI and hydrogen. Find the related research, book chapters and labs.',h,g)
     # An original sampling diagram. Two illustrative sinusoids pass through the same samples.

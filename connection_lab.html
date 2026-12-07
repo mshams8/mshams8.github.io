@@ -1,0 +1,39 @@
+<section class="grid-lab" id="LAB_ID" aria-labelledby="gl-title">
+  <div class="gl-shell">
+    <header class="gl-header">
+      <p class="gl-kicker">Engineering lab · Illustrative scenarios</p>
+      <h2 id="gl-title">LAB_TITLE</h2>
+      <p>Can the site draw its full request until the upgrade arrives? Change the assumptions to see when it would have to reduce demand and by how much.</p>
+    </header>
+    <div class="gl-layout">
+      <div class="gl-controls" hidden>
+        <div class="gl-actions"><button type="button" data-preset="book">Reset to book case</button><button type="button" data-preset="large">Try a larger site</button></div>
+        <label class="gl-input"><span>Data center demand</span><input type="number" min="1" max="10000" step="1" inputmode="numeric" id="gl-demand" value="40" aria-label="Data center demand in MW"><span>MW</span></label>
+        <label class="gl-input"><span>Available capacity at opening</span><input type="number" min="0" max="10000" step="1" inputmode="numeric" id="gl-capacity" value="35" aria-label="Available capacity at opening in MW"><span>MW</span></label>
+        <label class="gl-input"><span>Other customers’ demand growth</span><input type="number" min="0" max="10000" step="1" inputmode="numeric" id="gl-growth" value="10" aria-label="Other customers’ demand growth in MW per year"><span>MW/yr</span></label>
+        <label class="gl-input"><span>Guaranteed load reduction</span><input type="number" min="0" max="10000" step="1" inputmode="numeric" id="gl-relief" value="25" aria-label="Guaranteed load reduction in MW"><span>MW</span></label>
+        <input type="range" aria-label="Adjust guaranteed load reduction" min="0" max="40" value="25" step="1" id="gl-slider">
+        <label class="gl-input"><span>Upgrade year</span><input type="number" min="1" max="10" step="1" inputmode="numeric" id="gl-year" value="4" aria-label="Upgrade year, from 1 to 10"><span>1–10</span></label>
+        <p class="gl-help">Use whole MW. Available capacity is the transmission limit minus other demand. The book starts with 105 − 70 = 35 MW. Opening is Year 0. The upgrade enters service at the start of the selected year.</p>
+        <p class="gl-error" role="alert" hidden></p>
+      </div>
+      <div class="gl-results">
+        <h3>Required load reduction</h3>
+        <p class="gl-legend"><span>Covered by the site</span><span>Remaining gap</span></p>
+        <table aria-label="Yearly reduction needed and remaining gap in megawatts">
+          <thead><tr><th scope="col">Period</th><th scope="col" aria-label="Proportion covered"></th><th scope="col">Need<br>(MW)</th><th scope="col">Gap<br>(MW)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Opening</th><td></td><td>5</td><td>0</td></tr>
+            <tr><th scope="row">Year 1</th><td></td><td>15</td><td>0</td></tr>
+            <tr><th scope="row">Year 2</th><td></td><td>25</td><td>0</td></tr>
+            <tr><th scope="row">Year 3</th><td></td><td>35</td><td>10</td></tr>
+          </tbody>
+        </table>
+        <div class="gl-answer" role="status" aria-live="polite" aria-atomic="true"><strong>First gap of 10 MW in Year 3</strong><p>The 40 MW request needs 35 MW of relief in Year 3. The site guarantees 25 MW.</p></div>
+        <p class="gl-boundary">This screen tests one transmission limit before the upgrade. It assumes timely reductions, one MW of path flow per MW of import and no firm onsite generation. A connection decision requires further studies.</p>
+        <div class="gl-links"><button type="button" class="gl-export" hidden>Save results (CSV)</button>LAB_LINKS</div>
+      </div>
+    </div>
+    <noscript>Showing the book case with a 40 MW request and a Year 4 upgrade. Enable JavaScript to test your own inputs.</noscript>
+  </div>
+</section>
