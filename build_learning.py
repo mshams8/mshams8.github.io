@@ -70,7 +70,7 @@ def case():
     rows=''.join(f'<div class="year" data-need="{need}"><span>{label}</span><div class="bar" aria-hidden="true"><i style="width:{min(need,25)*2.5}%"></i><b style="width:{max(0,need-25)*2.5}%"></b></div><span class="needed">{need} MW</span><strong>{max(0,need-25)} MW</strong></div>' for label,need in zip(['Opening','Year 1','Year 2','Year 3'],[5,15,25,35]))
     return f"""<section class="case-section" id="lab"><div class="container case-grid"><div>
     <p class="eyebrow">Engineering lab · Illustrative case</p><h2>Can the grid take another 40&nbsp;MW?</h2>
-    <p class="intro-copy">The line can carry 105 MW. Other customers use 70 MW today and add 10 MW each year. The upgrade arrives at the start of Year 4. How much demand must the data center be able to shed until then?</p>
+    <p class="intro-copy">The line can carry 105 MW. Other customers use 70 MW today and add 10 MW each year. The upgrade arrives at the start of Year 4. How much demand must the data centre be able to shed until then?</p>
     <div class="case-control" hidden><label for="relief">Guaranteed reduction <output id="mw" for="relief">25 MW</output></label>
     <input type="range" min="0" max="40" step="1" value="25" id="relief" aria-describedby="assume"><div><span>0 MW</span><button id="reset-case" type="button">Reset to 25 MW</button><span>40 MW</span></div></div>
     <p id="assume">Assume timely curtailment during every critical interval and no guaranteed contribution from onsite generation. This calculation tests one transmission limit.</p></div>
@@ -86,7 +86,7 @@ def hub():
     <p class="eyebrow">Power systems · Learning resources</p><h1>Data Center Grid Integration</h1>
     <p class="intro-copy">Start with the equipment, test a grid disturbance or work through a 40 MW connection request. Choose the format that fits your question.</p>
     <div class="topic-links">{a('#books','Books')}{a('#courses','Courses')}{a('#lab','Engineering lab')}{a('videos.html','Video library →','video-library')}</div></section>
-    <section id="books" class="container learn-book"><figure><img src="../assets/campus-cutaway.webp" width="1536" height="1024" alt="Numbered data center cutaway with the grid intake, UPS and batteries, server racks, cooling and standby generators."><figcaption>1 Grid intake · 2 UPS and batteries · 3 Servers · 4 Cooling · 5 Standby generators<br>Book figure 1.1 · AI-assisted illustration</figcaption></figure>
+    <section id="books" class="container learn-book"><figure><img src="../assets/campus-cutaway.webp" width="1536" height="1024" alt="Numbered data centre cutaway with the grid intake, UPS and batteries, server racks, cooling and standby generators."><figcaption>1 Grid intake · 2 UPS and batteries · 3 Servers · 4 Cooling · 5 Standby generators<br>Book figure 1.1 · AI-assisted illustration</figcaption></figure>
     <div><p class="eyebrow">Illustrated book · Edition 1.11</p><h2>What changes at the grid connection?</h2>
     <p class="intro-copy">Follow the equipment inside a campus through a disturbance. Then use field records and worked examples to weigh reliability, flexibility and the cost of new capacity.</p>
     <div class="link-row">{a(B,'Read the free book →','book-open',False,'button button-dark')}{a(B+'Data-Center-Grid-Integration.pdf','PDF · 101 pages','book-pdf',True)}</div><div class="small-links">{a('../publications/data-center-grid-integration.html#cite','Cite this book')}{a('https://doi.org/'+D,'Zenodo record ↗','book-doi')}</div></div></section>
@@ -142,7 +142,7 @@ def build(records):
     assert set(LINKS)<=ids
     learning_page('index.html','Data Center Grid Integration · Book, courses and engineering lab','Explore a free book, 13 self-paced lessons, a 40 MW planning case and nine interactive Python experiments.',hub(),[BOOK,COURSE])
     h,g=video_page(ids)
-    learning_page('videos.html','Power systems video library','Watch Mohamed Shamseldein explain data center reliability, load modelling, grid costs, AI and hydrogen. Find the related research, book chapters and labs.',h,g)
+    learning_page('videos.html','Power systems video library','Watch Mohamed Shamseldein explain data centre reliability, load modelling, grid costs, AI and hydrogen. Find the related research, book chapters and labs.',h,g)
     # An original sampling diagram. Two illustrative sinusoids pass through the same samples.
     def line(freq):
         return ' '.join(f'{x+28},{174-67*math.cos(2*math.pi*freq*x/840)}' for x in range(0,585,2))

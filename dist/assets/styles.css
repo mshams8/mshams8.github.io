@@ -58,5 +58,14 @@ h1.hero-name span{font-family:var(--sans);font-size:13px;line-height:1.6;letter-
 .featured-paper h2 .icon{width:19px;height:19px}
 .featured-paper-content>p{font-size:15px;color:var(--text);margin-top:14px;max-width:750px}
 .featured-paper .text-link{margin-top:14px;min-height:44px}
+.about-profile{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.about-portrait{display:block;width:clamp(208px,19vw,256px);max-width:100%;height:auto;aspect-ratio:1;border-radius:6px}
+@media(max-width:600px){
+  .about-profile{display:grid;grid-template-columns:minmax(0,1fr) clamp(88px,26vw,130px);align-items:center;gap:16px}
+  .about-profile .eyebrow{margin-bottom:10px}
+  .about-profile h2{font-size:clamp(24px,6.25vw,34px);letter-spacing:-.7px;line-height:1.08}
+  .about-portrait{width:100%}
+}
+@media print{.about-portrait{width:135px}}
 @media(max-width:980px){.featured-paper{grid-template-columns:150px 1fr;gap:28px}.featured-paper h2{font-size:25px}}
 @media(max-width:600px){.featured-paper{grid-template-columns:1fr;gap:18px;padding-block:30px}.featured-paper h2{font-size:24px}.footer-meta{flex-wrap:wrap;gap:10px}.footer-meta>p:first-child{width:100%}.footer-disclaimer{font-size:12px}}
