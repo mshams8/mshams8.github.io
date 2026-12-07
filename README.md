@@ -36,10 +36,16 @@ Validation: desktop, tablet and phone layouts; horizontal overflow checks; mobil
 - Mobile navigation and active navigation state: `dist/assets/site.js`.
 - Replace the PDFs in `dist/downloads/` without changing their names. Update the displayed page counts if necessary.
 
-The website includes a keyboard skip link, visible focus indicators, semantic landmarks, a mobile menu with Escape support, reduced-motion support, and a no-JavaScript navigation fallback. No analytics, external fonts, cookies, or tracking libraries are included.
+The website includes a keyboard skip link, visible focus indicators, semantic landmarks, a mobile menu with Escape support, reduced-motion support, and a no-JavaScript navigation fallback. The optional GoatCounter script runs only on the production hostname with a configured dashboard. It skips visitors who signal Do Not Track or Global Privacy Control.
 
 ## Content provenance
 
 Website copy is adapted from the CV-derived draft approved in the conversation. Download files are public editions of the two-page industry résumé (BBA_3249_20261029) and seven-page academic CV (AUS_20261024_Research_Themes_Final), with the mobile number removed and neutral document metadata. Other document text and page counts are unchanged. The academic PDF's opening research summary differs slightly from the plain-text CV used for the earlier draft; the four research areas on the website are supported by both. Publication status and appointment descriptions follow the supplied CVs as of October 2026; they were not independently re-audited for this website build.
 
 Public PDFs retain email contact information and omit the mobile number. Application originals remain separate. Versioned download links ensure browsers request the new public copies. This package contains no application cover letters or references' contact details.
+
+## Update the publication catalogue
+
+Edit publications.json and run `python build_publications.py` with Python 3.10 or later. Commit the source and generated files together. The site deploys directly from dist. Keep existing publication slugs stable and keep public full-text PDFs in dist/downloads. The generator puts a copy beside the matching article page for Google Scholar. Only add PDFs cleared for public distribution.
+
+Keep the Google Search Console tag in dist/index.html. The sitemap lists canonical HTML pages. The statistics dashboard identifier in dist/assets/statistics.js must belong to the site owner. An empty value disables collection.

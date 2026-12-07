@@ -1,0 +1,207 @@
+"""Build the static publication catalogue from publications.json using Python 3.10+."""
+from html import escape as esc
+import json
+from pathlib import Path
+from shutil import copyfile
+
+BASE = "https://mshams8.github.io/"
+ROOT = Path(__file__).resolve().parent
+DIST = ROOT / "dist"
+PUB = DIST / "publications"
+SITE = "Mohamed Shamseldein"
+RECORDS = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
+GROUPS = {
+    "Journal and magazine articles": ("Journal article", "Magazine article"),
+    "Conference papers": ("Conference paper",),
+    "Book chapter and thesis": ("Book chapter", "Doctoral thesis"),
+    "Accepted manuscripts and preprints": ("Accepted manuscript", "Preprint"),
+    "Patent applications": ("Patent application",),
+}
+
+def write(path, text):
+    path.write_text("\n".join(line.rstrip() for line in text.strip().splitlines()) + "\n", encoding="utf-8")
+
+def schema(data):
+    value = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return f'<script type="application/ld+json">{value}</script>'
+
+def url(r):
+    return BASE + "publications/" + r["slug"] + ".html"
+
+def document(title, desc, canonical, head, body):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} | {SITE}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:type" content="{'website' if canonical.endswith('/') else 'article'}">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css?v=20261031-3">
+<link rel="stylesheet" href="../assets/publications.css">
+{head}
+<script defer src="../assets/statistics.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="library-bar">
+  <nav class="library-wrap" aria-label="Main">
+    <a href="../" class="identity">{SITE}</a>
+    <a href="{'../#research' if canonical.endswith('/') else './'}">{'Research' if canonical.endswith('/') else 'All publications'}</a>
+  </nav>
+</header>
+<main class="library-wrap" id="main" tabindex="-1">
+{body}
+</main>
+<footer class="library-wrap library-footer">
+  <a href="../">Home</a><a href="../#contact">Contact</a>
+  <a href="../downloads/Mohamed-Shamseldein-Academic-CV.pdf" data-goatcounter-click="download-academic-cv" download>Academic CV</a>
+  <a href="../#site-statistics" class="stats-info" hidden>Visitor privacy</a>
+</footer>
+</body>
+</html>"""
+
+def metadata(r):
+    kind = r["kind"]
+    work_type = {"Doctoral thesis": "Thesis", "Book chapter": "Chapter",
+                 "Patent application": "CreativeWork", "Magazine article": "Article"}.get(kind, "ScholarlyArticle")
+    work = {"@context": "https://schema.org", "@type": work_type, "url": url(r),
+            "name": r["title"], "headline": r["title"], "inLanguage": "en",
+            "description": r["summary"], "creativeWorkStatus": kind if kind in
+            ("Accepted manuscript","Preprint","Patent application") else "Published"}
+    people = []
+    for author in r["authors"]:
+        person = {"@type": "Person", "name": author}
+        if "Shamseldein" in author or "El-Dein" in author:
+            person["@id"] = BASE + "#author"
+            person["url"] = BASE
+        people.append(person)
+    work["author"] = people
+    if r.get("url"):
+        work["sameAs"] = r["url"]
+    if r.get("year"):
+        work["datePublished"] = r.get("online", r["year"])
+    if kind in ("Journal article", "Magazine article", "Book chapter"):
+        work["isPartOf"] = {"@type":"Book" if kind == "Book chapter" else "Periodical", "name":r["source"]}
+    if "doi" in r:
+        work["identifier"] = {"@type":"PropertyValue","propertyID":"DOI","value":r["doi"]}
+    if "pdf" in r:
+        work["encoding"] = {"@type":"MediaObject","contentUrl":BASE+"publications/"+r["pdf"],"encodingFormat":"application/pdf"}
+    if kind in ("Patent application", "Accepted manuscript"):
+        return schema(work)
+    tags = [("title",r["title"])] + [("author",a) for a in r["authors"]]
+    tags.extend([("publication_date", r["year"]), ("language","en")])
+    if kind == "Conference paper":
+        tags.append(("conference_title",r["source"]))
+    elif kind in ("Journal article", "Magazine article"):
+        tags.append(("journal_title",r["source"]))
+    elif kind == "Doctoral thesis":
+        tags.append(("dissertation_institution",r["source"]))
+    elif kind == "Book chapter":
+        tags.append(("inbook_title",r["source"]))
+    if "pages" in r:
+        tags.extend(zip(["firstpage","lastpage"], r["pages"]))
+    for key in ("volume", "issue", "doi"):
+        if key in r:
+            tags.append((key,r[key]))
+    if "pdf" in r:
+        tags.append(("pdf_url", BASE+"publications/"+r["pdf"]))
+    return "\n".join(f'<meta name="citation_{key}" content="{esc(value)}">' for key,value in tags) + "\n" + schema(work)
+
+def source_links(r):
+    links = []
+    if "pdf" in r:
+        links.append((r["pdf"],"Read PDF · 10 pages","download-calgary-10502"))
+    if "url" in r:
+        label = {"Patent application":"View application", "Doctoral thesis":"Read thesis at Waterloo",
+                 "Preprint":"Read preprint on arXiv"}.get(r["kind"],"View publication")
+        if "pdf" in r:
+            label = "CIGRE proceedings"
+        elif "cse.cigre.org" in r["url"]:
+            label = "Read full article at CIGRE"
+        elif "ieeexplore" in r["url"]:
+            label = "Read on IEEE Xplore"
+        links.append((r["url"],label,"source-"+r["slug"]))
+    if "preprint" in r:
+        links.append((r["preprint"],"Earlier preprint on arXiv","preprint-"+r["slug"]))
+    if not links:
+        return ""
+    buttons = []
+    for i,(href,label,event) in enumerate(links):
+        style = "button button-dark" if i == 0 else "secondary-link"
+        buttons.append(f'<a class="{style}" href="{esc(href)}" data-goatcounter-click="{event}">{label}</a>')
+    return '<div class="source-links">' + " ".join(buttons) + "</div>"
+
+def detail(r):
+    year = " · " + r["year"] if r["year"] else ""
+    if r.get("online") and r["year"] != r["online"][:4]:
+        year += " issue · Online " + r["online"][:4]
+    doi = f'<p class="identifier">DOI {esc(r["doi"])}</p>' if "doi" in r else ""
+    heading = "Abstract" if r.get("pdf") else "Research summary"
+    body = f"""
+<article class="study">
+  <p class="eyebrow">{esc(r['kind'] + year)}</p>
+  <h1>{esc(r['title'])}</h1>
+  <p class="byline">{esc(" · ".join(r['authors']))}</p>
+  <p class="venue">{esc(r['source'])}</p>
+  {source_links(r)}
+  <section><h2>{heading}</h2><p>{esc(r['summary'])}</p></section>
+  <section class="citation"><h2>Citation</h2><p>{esc(r['citation'])}</p>{doi}</section>
+  <a class="secondary-link" href="./">← Browse all publications</a>
+</article>"""
+    return document(r["title"],r["summary"][:235].rsplit(" ",1)[0]+"…" if len(r["summary"])>235 else r["summary"],url(r),metadata(r),body)
+
+def catalogue(records):
+    groups, options = [], []
+    for group,kinds in GROUPS.items():
+        items = [r for r in records if r["kind"] in kinds]
+        items.sort(key=lambda r:r["year"], reverse=True)
+        options.append(f'<option>{esc(group)}</option>')
+        rows = []
+        for r in items:
+            subtitle = r["source"]
+            if r["kind"] in ("Accepted manuscript", "Preprint", "Patent application"):
+                subtitle = r["kind"] + " · " + subtitle
+            rows.append(f"""<li data-keywords="{esc(' '.join(r['authors'])+' '+r.get('doi',''))}">
+  <span>{r['year'] or 'Accepted'}</span>
+  <div><h3><a href="{r['slug']}.html">{esc(r['title'])}</a></h3>
+  <p>{esc(subtitle)}</p></div>
+</li>""")
+        groups.append(f'<section class="collection"><h2>{esc(group)}</h2><ul>' + "\n".join(rows) + "</ul></section>")
+    head = schema({"@context":"https://schema.org","@type":"CollectionPage","name":"Publications",
+                   "url":BASE+"publications/","mainEntity":{"@type":"ItemList","itemListElement":[
+                       {"@type":"ListItem","position":i,"url":url(r),"name":r["title"]}
+                       for i,r in enumerate(records,1)]}})
+    head += '\n<script defer src="../assets/catalogue.js"></script>'
+    body = f"""
+<div class="catalogue">
+<h1>Publications</h1>
+<div class="library-links">
+  <a href="../downloads/Mohamed-Shamseldein-Publications.txt" data-goatcounter-click="download-publications" download>Download publication list</a>
+  <a href="https://scholar.google.com/citations?user=W94On5EAAAAJ&amp;hl=en">Google Scholar ↗</a>
+</div>
+<div id="filters" hidden>
+  <label>Search publications<input type="search" placeholder="Title, author, year or DOI" id="query"></label>
+  <label>Publication type<select id="kind"><option value="">All types</option>{''.join(options)}</select></label>
+  <p role="status" id="matches"></p>
+</div>
+{''.join(groups)}
+</div>"""
+    return document("Publications","Browse power system engineering research by Mohamed Shamseldein, with article summaries, citations and links to published work.",BASE+"publications/",head,body)
+
+if __name__ == "__main__":
+    assert len({r["slug"] for r in RECORDS}) == len(RECORDS)
+    PUB.mkdir(exist_ok=True)
+    for record in RECORDS:
+        if "pdf" in record:
+            copyfile(DIST / "downloads" / record["pdf"], PUB / record["pdf"])
+        write(PUB / (record["slug"] + ".html"), detail(record))
+    write(PUB / "index.html", catalogue(RECORDS))
+    urls = [BASE, BASE+"publications/"] + [url(r) for r in RECORDS]
+    rows = "\n".join(f"  <url><loc>{esc(link)}</loc></url>" for link in urls)
+    write(DIST / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows+'\n</urlset>')

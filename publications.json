@@ -1,0 +1,667 @@
+[
+  {
+    "slug": "cigre-hydrogen-hubs",
+    "kind": "Journal article",
+    "title": "Grid Integration of Gigawatt-Scale Hydrogen Hubs: A Multi-Timescale Stability Analysis and Connection Requirements for Weak Grid Environments",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "CIGRE Science & Engineering",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Grid Integration of Gigawatt-Scale Hydrogen Hubs: A Multi-Timescale Stability Analysis and Connection Requirements for Weak Grid Environments,\" CIGRE Science & Engineering (CSE), no. 42, October 2026.",
+    "summary": "A large electrolyser can change its power demand quickly. What happens when it connects to a weak grid? This study follows a hydrogen hub from steady operation through disturbances, examining harmonics, voltage stability and frequency response. It connects those results to the performance that planners can ask a facility to demonstrate before connection.",
+    "url": "https://cse.cigre.org/cse-n042/grid-integration-of-gigawatt-scale-hydrogen-hubs-a-multi-timescale-stability-analysis-and-connection-requirements-for-weak-grid-environments.html",
+    "issue": "42",
+    "preprint": "https://arxiv.org/abs/2608.17019"
+  },
+  {
+    "slug": "co-located-ai-hydrogen-storage",
+    "kind": "Journal article",
+    "title": "Co-Located AI data centers, hydrogen production, and battery storage: a multi-timescale grid-connection assessment",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "Global Energy Interconnection",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Co-Located AI data centers, hydrogen production, and battery storage: a multi-timescale grid-connection assessment,\" Global Energy Interconnection, advance online publication, 2026.",
+    "summary": "When a data centre, an electrolyser and a battery share a grid connection, their controls interact. The study compares separate and shared connections and examines how coordinating the three resources changes the grid response across different timescales.",
+    "url": "https://doi.org/10.1016/j.gloei.2026.08.002",
+    "doi": "10.1016/j.gloei.2026.08.002"
+  },
+  {
+    "slug": "data-centre-frequency-response",
+    "kind": "Journal article",
+    "title": "Networked Cyber-Physical Control of Data Centres for Fast Frequency Response via DVFS and UPS-BESS Coordination",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "IET Smart Grid",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Networked Cyber-Physical Control of Data Centres for Fast Frequency Response via DVFS and UPS-BESS Coordination,\" IET Smart Grid, vol. 9, no. 1, e70117, 2026.",
+    "summary": "A data centre can respond to a fall in grid frequency by drawing on its backup batteries or reducing computing demand. The paper studies how to coordinate processor speed and battery output while preserving the energy needed for backup.",
+    "url": "https://doi.org/10.1049/stg2.70117",
+    "doi": "10.1049/stg2.70117",
+    "volume": "9",
+    "issue": "1",
+    "number": "e70117"
+  },
+  {
+    "slug": "wide-area-damping",
+    "kind": "Journal article",
+    "title": "Hyperscale Data Centers as Wide-Area Damping Actuators for Low-Inertia Power Systems",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "Smart Grids and Sustainable Energy",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Hyperscale Data Centers as Wide-Area Damping Actuators for Low-Inertia Power Systems,\" Smart Grids and Sustainable Energy, vol. 11, article 43, 2026.",
+    "summary": "Can flexible computing loads help damp oscillations between regions of a power system? The study examines how hyperscale data centres can adjust their electricity demand to support damping as system inertia falls.",
+    "url": "https://doi.org/10.1007/s40866-026-00358-5",
+    "doi": "10.1007/s40866-026-00358-5",
+    "volume": "11",
+    "number": "43"
+  },
+  {
+    "slug": "generative-grid-control",
+    "kind": "Journal article",
+    "title": "Generative Autonomous Grid Control: Integrating Decision Transformers with a Two-Stage Safety Stack",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "IEEE Transactions on Smart Grid",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Generative Autonomous Grid Control: Integrating Decision Transformers with a Two-Stage Safety Stack,\" IEEE Transactions on Smart Grid, early access, 2026.",
+    "summary": "Grid dispatch requires a sequence of decisions that respect operating limits. This work combines a decision transformer with two stages of safety checks to evaluate proposed control actions.",
+    "url": "https://doi.org/10.1109/TSG.2026.3714568",
+    "doi": "10.1109/TSG.2026.3714568"
+  },
+  {
+    "slug": "dsa-safetybench",
+    "kind": "Journal article",
+    "title": "DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "Energy and AI",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems,\" Energy and AI, vol. 25, article 100811, 2026.",
+    "summary": "A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment.",
+    "url": "https://doi.org/10.1016/j.egyai.2026.100811",
+    "doi": "10.1016/j.egyai.2026.100811",
+    "volume": "25",
+    "number": "100811"
+  },
+  {
+    "slug": "centralized-ups-control",
+    "kind": "Journal article",
+    "title": "Mitigating Grid Stability Risks From Large AI Data Centres: A Three-Mode Supervisory Control Framework for Centralized UPS Systems",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "IET Generation, Transmission & Distribution",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Mitigating Grid Stability Risks From Large AI Data Centres: A Three-Mode Supervisory Control Framework for Centralized UPS Systems,\" IET Generation, Transmission & Distribution, vol. 20, e70369, 2026.",
+    "summary": "A grid disturbance can cause many servers to switch to battery power together, suddenly cutting the demand seen by the grid. This study examines how three operating modes of a central uninterruptible power supply can manage the transition and recovery.",
+    "url": "https://doi.org/10.1049/gtd2.70369",
+    "doi": "10.1049/gtd2.70369",
+    "volume": "20",
+    "number": "e70369"
+  },
+  {
+    "slug": "ac-feasibility-screening",
+    "kind": "Journal article",
+    "title": "Learned Surrogates for AC Feasibility in Stochastic Unit Commitment: A Comparative Study With Conformal Guarantees",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "IET Generation, Transmission & Distribution",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Learned Surrogates for AC Feasibility in Stochastic Unit Commitment: A Comparative Study With Conformal Guarantees,\" IET Generation, Transmission & Distribution, vol. 20, e70345, 2026.",
+    "summary": "Unit commitment under uncertainty requires planners to check many possible generation schedules. This study compares learned models for screening AC feasibility and uses conformal methods to quantify uncertainty in those predictions.",
+    "url": "https://doi.org/10.1049/gtd2.70345",
+    "doi": "10.1049/gtd2.70345",
+    "volume": "20",
+    "number": "e70345"
+  },
+  {
+    "slug": "hybrid-gnn-lse",
+    "kind": "Journal article",
+    "title": "A hybrid GNN-LSE method for fast, robust, and physically-consistent AC power flow",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "Electric Power Systems Research",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"A hybrid GNN-LSE method for fast, robust, and physically-consistent AC power flow,\" Electric Power Systems Research, vol. 252, article 112380, 2026; first online October 31, 2025.",
+    "summary": "A graph neural network estimates the grid operating point. An iterative correction then solves linear equations to reduce the mismatch between the predicted power flows and the network equations.",
+    "url": "https://doi.org/10.1016/j.epsr.2025.112380",
+    "doi": "10.1016/j.epsr.2025.112380",
+    "volume": "252",
+    "number": "112380",
+    "online": "2025-10-31"
+  },
+  {
+    "slug": "hydrogen-ai-impedance",
+    "kind": "Journal article",
+    "title": "Impedance-passivity coordination of hydrogen-coupled AI data centers for oscillation damping and fault ride-through at transmission interfaces",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "Electric Power Systems Research",
+    "year": "2027",
+    "citation": "M. Shamseldein, \"Impedance-passivity coordination of hydrogen-coupled AI data centers for oscillation damping and fault ride-through at transmission interfaces,\" Electric Power Systems Research, vol. 262, article 113557, 2027; first online June 29, 2026.",
+    "summary": "This paper studies how the electrical controls of an AI data centre and a hydrogen plant interact at a transmission connection. It examines oscillation damping and the ability to stay connected during faults.",
+    "url": "https://doi.org/10.1016/j.epsr.2026.113557",
+    "doi": "10.1016/j.epsr.2026.113557",
+    "volume": "262",
+    "number": "113557",
+    "online": "2026-06-29"
+  },
+  {
+    "slug": "large-load-governance",
+    "kind": "Journal article",
+    "title": "Scarcity-era large-load interconnection governance: Reliability enablement, lifecycle tail risk, and benchmarking safeguards",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "Energy Policy",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Scarcity-era large-load interconnection governance: Reliability enablement, lifecycle tail risk, and benchmarking safeguards,\" Energy Policy, vol. 215, article 115347, 2026.",
+    "summary": "A connection decision can have financial consequences long after a facility is approved. This paper examines how interconnection rules address reliability, long-term risk and comparisons between jurisdictions when grid capacity is scarce.",
+    "url": "https://doi.org/10.1016/j.enpol.2026.115347",
+    "doi": "10.1016/j.enpol.2026.115347",
+    "volume": "215",
+    "number": "115347"
+  },
+  {
+    "slug": "load-modulation-resonance",
+    "kind": "Journal article",
+    "title": "Deep reinforcement learning-based load-side resonance forcing via hyper-scale data center load modulation",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "IET Smart Grid",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Deep reinforcement learning-based load-side resonance forcing via hyper-scale data center load modulation,\" IET Smart Grid, vol. 9, e70083, 2026.",
+    "summary": "This paper examines how variations in the demand of a large data centre can interact with oscillations in a power system. It studies this reliability question using deep reinforcement learning.",
+    "url": "https://doi.org/10.1049/stg2.70083",
+    "doi": "10.1049/stg2.70083",
+    "volume": "9",
+    "number": "e70083"
+  },
+  {
+    "slug": "split-station-architecture",
+    "kind": "Journal article",
+    "title": "The split-station architecture: Decoupling transformation from distribution via medium-voltage superconducting virtual bus extensions",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "IET Electric Power Applications",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"The split-station architecture: Decoupling transformation from distribution via medium-voltage superconducting virtual bus extensions,\" IET Electric Power Applications, vol. 20, e70171, 2026.",
+    "summary": "What if transformers and distribution equipment could be located at different sites? This paper explores an architecture that connects them using a superconducting medium-voltage link.",
+    "url": "https://doi.org/10.1049/elp2.70171",
+    "doi": "10.1049/elp2.70171",
+    "volume": "20",
+    "number": "e70171"
+  },
+  {
+    "slug": "large-pv-array-reconfiguration",
+    "kind": "Journal article",
+    "title": "Unconstrained model and merge sorted serpentine arrangement method for dynamic reconfiguration of large PV arrays",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "Energy Conversion and Management: X",
+    "year": "2022",
+    "citation": "M. Shamseldein, \"Unconstrained model and merge sorted serpentine arrangement method for dynamic reconfiguration of large PV arrays,\" Energy Conversion and Management: X, vol. 16, article 100320, 2022.",
+    "summary": "Partial shade causes different parts of a solar array to produce different currents. The study examines ways to rearrange connections in large arrays as the pattern of shade changes.",
+    "url": "https://doi.org/10.1016/j.ecmx.2022.100320",
+    "doi": "10.1016/j.ecmx.2022.100320",
+    "volume": "16",
+    "number": "100320"
+  },
+  {
+    "slug": "meshed-distribution-power-flow",
+    "kind": "Journal article",
+    "title": "A fast holomorphic embedding power-flow approach for meshed distribution networks",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "International Transactions on Electrical Energy Systems",
+    "year": "2022",
+    "citation": "M. Shamseldein, \"A fast holomorphic embedding power-flow approach for meshed distribution networks,\" International Transactions on Electrical Energy Systems, article 9561385, 2022.",
+    "summary": "This paper develops a power-flow method for distribution networks with multiple paths between buses. A series expansion represents how bus voltages respond to changes in power injection, including loads whose demand varies with voltage.",
+    "url": "https://doi.org/10.1155/2022/9561385",
+    "doi": "10.1155/2022/9561385",
+    "number": "9561385"
+  },
+  {
+    "slug": "optimal-pv-reconfiguration",
+    "kind": "Journal article",
+    "title": "Optimal photovoltaic array reconfiguration to reduce partial shading losses",
+    "authors": [
+      "M. Z. Shams El-Dein",
+      "M. Kazerani",
+      "M. M. A. Salama"
+    ],
+    "source": "IEEE Transactions on Sustainable Energy",
+    "year": "2013",
+    "citation": "M. Z. Shams El-Dein, M. Kazerani and M. M. A. Salama, \"Optimal photovoltaic array reconfiguration to reduce partial shading losses,\" IEEE Transactions on Sustainable Energy, vol. 4, no. 1, pp. 145-153, 2013.",
+    "summary": "Shade on a few photovoltaic modules can limit the output of an entire array. The paper studies how to choose electrical connections that reduce these losses under uneven sunlight.",
+    "url": "https://doi.org/10.1109/TSTE.2012.2208128",
+    "doi": "10.1109/TSTE.2012.2208128",
+    "pages": [
+      "145",
+      "153"
+    ],
+    "volume": "4",
+    "issue": "1"
+  },
+  {
+    "slug": "total-cross-tied-pv",
+    "kind": "Journal article",
+    "title": "An optimal total cross-tied interconnection for reducing mismatch losses in photovoltaic arrays",
+    "authors": [
+      "M. Z. Shams El-Dein",
+      "M. Kazerani",
+      "M. M. A. Salama"
+    ],
+    "source": "IEEE Transactions on Sustainable Energy",
+    "year": "2013",
+    "citation": "M. Z. Shams El-Dein, M. Kazerani and M. M. A. Salama, \"An optimal total cross-tied interconnection for reducing mismatch losses in photovoltaic arrays,\" IEEE Transactions on Sustainable Energy, vol. 4, no. 1, pp. 99-107, 2013.",
+    "summary": "The paper examines how to connect photovoltaic modules in a total cross-tied array to reduce electrical mismatch. It considers how the placement of differently illuminated modules affects the power available from the array.",
+    "url": "https://doi.org/10.1109/TSTE.2012.2202325",
+    "doi": "10.1109/TSTE.2012.2202325",
+    "pages": [
+      "99",
+      "107"
+    ],
+    "volume": "4",
+    "issue": "1"
+  },
+  {
+    "slug": "wind-generator-fault-response",
+    "kind": "Journal article",
+    "title": "Dynamic response of doubly fed induction generator variable-speed wind turbine under fault",
+    "authors": [
+      "A. A. El-Sattar",
+      "N. H. Saad",
+      "M. Z. Shams El-Dein"
+    ],
+    "source": "Electric Power Systems Research",
+    "year": "2008",
+    "citation": "A. A. El-Sattar, N. H. Saad and M. Z. Shams El-Dein, \"Dynamic response of doubly fed induction generator variable-speed wind turbine under fault,\" Electric Power Systems Research, vol. 78, no. 7, pp. 1240-1246, 2008.",
+    "summary": "This study examines how a variable-speed wind turbine with a doubly fed induction generator responds to a grid fault. It focuses on the transient electrical behaviour of the generator.",
+    "url": "https://doi.org/10.1016/j.epsr.2007.10.005",
+    "doi": "10.1016/j.epsr.2007.10.005",
+    "pages": [
+      "1240",
+      "1246"
+    ],
+    "volume": "78",
+    "issue": "7"
+  },
+  {
+    "slug": "wind-generator-fuzzy-control",
+    "kind": "Journal article",
+    "title": "Fuzzy Logic Controller for Doubly Fed Induction Generator Driven By Variable Speed Wind Turbine",
+    "authors": [
+      "A. A. El-Sattar",
+      "N. H. Saad",
+      "M. Z. Shams El-Dein"
+    ],
+    "source": "Scientific Bulletin, Faculty of Engineering, Ain Shams University, Part II",
+    "year": "2007",
+    "citation": "A. A. El-Sattar, N. H. Saad and M. Z. Shams El-Dein, \"Fuzzy Logic Controller for Doubly Fed Induction Generator Driven By Variable Speed Wind Turbine,\" Scientific Bulletin, Faculty of Engineering, Ain Shams University, Part II, vol. 42, no. 1, pp. 671-683, 2007.",
+    "summary": "This study examines the use of fuzzy logic to control a doubly fed induction generator driven by a variable-speed wind turbine.",
+    "pages": [
+      "671",
+      "683"
+    ],
+    "volume": "42",
+    "issue": "1"
+  },
+  {
+    "slug": "large-electronic-loads",
+    "kind": "Magazine article",
+    "title": "Large Electronic Loads: Understanding and Mitigating Risks to the Power System",
+    "authors": [
+      "Ahmed Rashwan",
+      "Bikiran Guha",
+      "Mohamed Shamseldein",
+      "Sergey Kynev",
+      "Tayeb Meridji",
+      "Amin Dadashzade",
+      "Eric Meier"
+    ],
+    "source": "IEEE Power & Energy Magazine",
+    "year": "2026",
+    "citation": "A. Rashwan, B. Guha, M. Shamseldein, S. Kynev, T. Meridji, A. Dadashzade and E. Meier, \"Large Electronic Loads: Understanding and Mitigating Risks to the Power System,\" IEEE Power & Energy Magazine, vol. 24, no. 6, pp. 84–95, November–December 2026.",
+    "summary": "The article explains how equipment inside large facilities can change the demand seen by the wider grid. It connects ride-through, recovery and rapid load changes to practical questions about connection requirements and mitigation.",
+    "url": "https://doi.org/10.1109/MPE.2026.3716964",
+    "doi": "10.1109/MPE.2026.3716964",
+    "pages": [
+      "84",
+      "95"
+    ],
+    "volume": "24",
+    "issue": "6"
+  },
+  {
+    "slug": "radial-power-flow-certification",
+    "kind": "Journal article",
+    "title": "Linear-memory sample-wise certification of radial AC power flow with tree-factorized contraction bounds",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "International Journal of Electrical Power & Energy Systems",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Linear-memory sample-wise certification of radial AC power flow with tree-factorized contraction bounds,\" International Journal of Electrical Power & Energy Systems, vol. 183, article 112287, 2026. Available online November 17, 2026.",
+    "summary": "How can an engineer check an individual AC power-flow result on a radial feeder? The paper uses the tree structure of the network to compute contraction bounds for each case with memory requirements that grow linearly with network size.",
+    "url": "https://doi.org/10.1016/j.ijepes.2026.112287",
+    "doi": "10.1016/j.ijepes.2026.112287",
+    "volume": "183",
+    "number": "112287",
+    "preprint": "https://arxiv.org/abs/2510.04264"
+  },
+  {
+    "slug": "resilient-grid-dispatch",
+    "kind": "Journal article",
+    "title": "Adversarial Self-Improvement for Resilient Smart Grid Dispatch Control Under Extreme N-2 Contingencies",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "IET Smart Grid",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Adversarial Self-Improvement for Resilient Smart Grid Dispatch Control Under Extreme N-2 Contingencies,\" IET Smart Grid, vol. 9, no. 1, e70090, 2026.",
+    "summary": "The paper studies how a dispatch controller can learn from difficult operating scenarios. It alternates stress tests with targeted retraining to improve the response to combinations of two outages.",
+    "url": "https://doi.org/10.1049/stg2.70090",
+    "doi": "10.1049/stg2.70090",
+    "volume": "9",
+    "issue": "1",
+    "number": "e70090"
+  },
+  {
+    "slug": "lvrt-margin-screening",
+    "kind": "Journal article",
+    "title": "Solver-Consistent Neural Surrogate for EMT Grade LVRT Margin Screening of Inverter Dominated Large-Load Interconnections",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "Journal of Modern Power Systems and Clean Energy",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Solver-Consistent Neural Surrogate for EMT Grade LVRT Margin Screening of Inverter Dominated Large-Load Interconnections,\" Journal of Modern Power Systems and Clean Energy, early access, pp. 1–11, November 6, 2026.",
+    "summary": "An engineer reviewing a large inverter-based load needs to know how close the facility is to losing its ability to ride through a voltage dip. This paper studies a neural screening model that estimates that margin against an electromagnetic transient solver.",
+    "url": "https://ieeexplore.ieee.org/document/11781214/",
+    "doi": "10.35833/MPCE.2026.000612",
+    "pages": [
+      "1",
+      "11"
+    ],
+    "online": "2026-11-06"
+  },
+  {
+    "slug": "cigre-2026-large-loads",
+    "kind": "Conference paper",
+    "title": "Integration of Large Loads to the Ontario Power System",
+    "authors": [
+      "Mohamed Shamseldein",
+      "Fang Gao",
+      "Mahmoud Bayoumi"
+    ],
+    "source": "CIGRE Calgary 2026 Colloquium",
+    "year": "2026",
+    "citation": "M. Shamseldein, F. Gao and M. Bayoumi, \"Integration of Large Loads to the Ontario Power System,\" CIGRE Calgary 2026 Colloquium (Energy Forum), SC C1, paper 10502, pp. 1-10, 2026.",
+    "summary": "Large computational loads (LCLs) connect in large blocks and combine uninterruptible-power-supply switchover, backup-generation transfer, fast active-power ramps, and the potential for periodic oscillation and load fluctuation. These behaviours can appear to the power system as abrupt load rejection, uncontrolled load loss or adverse control interaction. Ontario's existing Market Rules, written for conventional load, do not quantify these behaviours. This paper explains how the IESO developed new and enhanced technical reliability requirements for LCLs. A common structure links each requirement to the electrical behaviour, reliability risk and Market-Rule gap that motivated it, then identifies the assessment method, compliance evidence and facility obligation. The requirements address connection arrangement, voltage and frequency ride-through, ramping, fluctuation and oscillation, monitoring and validated models. The System Impact Assessment is extended with dynamic and electromagnetic-transient studies and staged as project data mature. Public engagement clarified the applicable transmission and distribution connection boundaries, introduced distinct voltage ride-through profiles for those interfaces, and refined the evidence needed from design through commissioning. The resulting framework combines system-wide reliability limits with project-specific assessment and mitigation.",
+    "url": "https://www.e-cigre.org/publications/detail/coll-cal-2026-colloquium-calgary-2026.html",
+    "pages": [
+      "1",
+      "10"
+    ],
+    "pdf": "CIGRE-2026-10502-Integration-of-Large-Loads.pdf"
+  },
+  {
+    "slug": "itc-2026-grid-stability",
+    "kind": "Conference paper",
+    "title": "Stability-Informed Defense Prioritization for Power Grid Protection Against Coordinated Drone Attacks",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "2026 International Telecommunications Conference (ITC-Egypt)",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Stability-Informed Defense Prioritization for Power Grid Protection Against Coordinated Drone Attacks,\" 2026 International Telecommunications Conference (ITC-Egypt), new capital, Egypt, pp. 796-801, 2026.",
+    "summary": "This paper examines the role of power-system stability in grid resilience planning. It considers how engineering studies can inform priorities for protecting reliable electricity service.",
+    "url": "https://doi.org/10.1109/ITC-Egypt70422.2026.11765590",
+    "doi": "10.1109/ITC-Egypt70422.2026.11765590",
+    "pages": [
+      "796",
+      "801"
+    ]
+  },
+  {
+    "slug": "itc-2026-substation-loads",
+    "kind": "Conference paper",
+    "title": "Stability-Constrained Siting of Pulsed Counter-UAS Loads in Transmission Substations",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "2026 International Telecommunications Conference (ITC-Egypt)",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Stability-Constrained Siting of Pulsed Counter-UAS Loads in Transmission Substations,\" 2026 International Telecommunications Conference (ITC-Egypt), new capital, Egypt, pp. 936-941, 2026.",
+    "summary": "The paper examines how a pulsed electrical load affects transmission-system stability. It treats stability as a constraint in the assessment of electrical connections.",
+    "url": "https://doi.org/10.1109/ITC-Egypt70422.2026.11765411",
+    "doi": "10.1109/ITC-Egypt70422.2026.11765411",
+    "pages": [
+      "936",
+      "941"
+    ]
+  },
+  {
+    "slug": "pv-water-cycle",
+    "kind": "Conference paper",
+    "title": "Photovoltaic Array Reconfiguration to Reduce Partial Shading Losses using Water Cycle Algorithm",
+    "authors": [
+      "Abdelhamid Mahmoud",
+      "Mohamed Shamseldein",
+      "Hany Hasanien",
+      "Almoataz Abdelaziz"
+    ],
+    "source": "2019 IEEE Electrical Power and Energy Conference (EPEC)",
+    "year": "2019",
+    "citation": "A. Mahmoud, M. Shamseldein, H. Hasanien and A. Abdelaziz, \"Photovoltaic Array Reconfiguration to Reduce Partial Shading Losses using Water Cycle Algorithm,\" 2019 IEEE Electrical Power and Energy Conference (EPEC), Montreal, Canada, pp. 1-6, 2019.",
+    "summary": "The authors use the water cycle optimization algorithm to search for photovoltaic array connections that reduce power losses when shade falls unevenly across modules.",
+    "url": "https://doi.org/10.1109/EPEC47565.2019.9074818",
+    "doi": "10.1109/EPEC47565.2019.9074818",
+    "pages": [
+      "1",
+      "6"
+    ]
+  },
+  {
+    "slug": "pv-array-fault-detection",
+    "kind": "Conference paper",
+    "title": "Fault Analysis and Detection in Total Cross Tied Photovoltaic Arrays",
+    "authors": [
+      "Mohamed Zakaria Shamseldein",
+      "Almoataz Youssef Abdelaziz",
+      "Abdelhamid Abdelbaset Mahmoud"
+    ],
+    "source": "2018 Twentieth International Middle East Power Systems Conference (MEPCON)",
+    "year": "2018",
+    "citation": "M. Z. Shamseldein, A. Y. Abdelaziz and A. A. Mahmoud, \"Fault Analysis and Detection in Total Cross Tied Photovoltaic Arrays,\" 2018 Twentieth International Middle East Power Systems Conference (MEPCON), pp. 185-189, 2018.",
+    "summary": "This paper examines how electrical faults appear in photovoltaic arrays with connections across each row and how to detect those faults.",
+    "url": "https://doi.org/10.1109/MEPCON.2018.8635289",
+    "doi": "10.1109/MEPCON.2018.8635289",
+    "pages": [
+      "185",
+      "189"
+    ]
+  },
+  {
+    "slug": "cross-tied-array-design",
+    "kind": "Conference paper",
+    "title": "Optimal total cross tied interconnection for photovoltaic arrays to reduce partial shading losses",
+    "authors": [
+      "M. Z. Shams El-Dein",
+      "M. Kazerani",
+      "M. M. A. Salama"
+    ],
+    "source": "2012 IEEE Power and Energy Society General Meeting",
+    "year": "2012",
+    "citation": "M. Z. Shams El-Dein, M. Kazerani and M. M. A. Salama, \"Optimal total cross tied interconnection for photovoltaic arrays to reduce partial shading losses,\" 2012 IEEE Power and Energy Society General Meeting, pp. 1-6, 2012.",
+    "summary": "This conference study investigates how the arrangement of total cross-tied photovoltaic modules affects power losses during partial shading.",
+    "url": "https://doi.org/10.1109/PESGM.2012.6344845",
+    "doi": "10.1109/PESGM.2012.6344845",
+    "pages": [
+      "1",
+      "6"
+    ]
+  },
+  {
+    "slug": "pv-array-power-production",
+    "kind": "Conference paper",
+    "title": "Optimal photovoltaic array reconfiguration to maximize power production under partial shading",
+    "authors": [
+      "M. Z. Shams El-Dein",
+      "M. Kazerani",
+      "M. M. A. Salama"
+    ],
+    "source": "2012 11th International Conference on Environment and Electrical Engineering (EEEIC)",
+    "year": "2012",
+    "citation": "M. Z. Shams El-Dein, M. Kazerani and M. M. A. Salama, \"Optimal photovoltaic array reconfiguration to maximize power production under partial shading,\" 2012 11th International Conference on Environment and Electrical Engineering (EEEIC), pp. 255-260, 2012.",
+    "summary": "This paper examines how changing the electrical arrangement of solar modules can increase the power available under partial shade.",
+    "url": "https://doi.org/10.1109/EEEIC.2012.6221584",
+    "doi": "10.1109/EEEIC.2012.6221584",
+    "pages": [
+      "255",
+      "260"
+    ]
+  },
+  {
+    "slug": "photovoltaic-farm-configurations",
+    "kind": "Conference paper",
+    "title": "Novel configurations for photovoltaic farms to reduce partial shading losses",
+    "authors": [
+      "M. Z. Shams El-Dein",
+      "M. Kazerani",
+      "M. M. A. Salama"
+    ],
+    "source": "2011 IEEE Power and Energy Society General Meeting",
+    "year": "2011",
+    "citation": "M. Z. Shams El-Dein, M. Kazerani and M. M. A. Salama, \"Novel configurations for photovoltaic farms to reduce partial shading losses,\" 2011 IEEE Power and Energy Society General Meeting, pp. 1-5, 2011.",
+    "summary": "This study explores alternative electrical layouts for photovoltaic farms to reduce the loss of output when some parts of the farm receive less sunlight.",
+    "url": "https://doi.org/10.1109/PES.2011.6039636",
+    "doi": "10.1109/PES.2011.6039636",
+    "pages": [
+      "1",
+      "5"
+    ]
+  },
+  {
+    "slug": "wind-turbine-modelling",
+    "kind": "Conference paper",
+    "title": "Modelling and simulation of doubly fed induction generator varable speed wind turbine",
+    "authors": [
+      "A. A. El-Sattar",
+      "N. H. Saad",
+      "M. Z. Shams El-Dein"
+    ],
+    "source": "2006 Eleventh International Middle East Power Systems Conference",
+    "year": "2006",
+    "citation": "A. A. El-Sattar, N. H. Saad and M. Z. Shams El-Dein, \"Modelling and simulation of doubly fed induction generator varable speed wind turbine,\" 2006 Eleventh International Middle East Power Systems Conference, vol. 2, pp. 492-497, 2006.",
+    "summary": "This paper develops a simulation model for a variable-speed wind turbine using a doubly fed induction generator. It examines the electrical behaviour of the turbine and generator together.",
+    "pages": [
+      "492",
+      "497"
+    ],
+    "volume": "2"
+  },
+  {
+    "slug": "mvdc-energy-management",
+    "kind": "Book chapter",
+    "title": "Energy Management for Medium-Voltage Direct Current Networks",
+    "authors": [
+      "M. Z. Shamseldein",
+      "A. Y. Abdelaziz"
+    ],
+    "source": "Medium Voltage Direct Current Grid",
+    "year": "2019",
+    "citation": "M. Z. Shamseldein and A. Y. Abdelaziz, \"Energy Management for Medium-Voltage Direct Current Networks,\" in Medium Voltage Direct Current Grid, M. M. Eissa, Ed., Academic Press, pp. 43-57, 2019.",
+    "summary": "This book chapter examines how power sources and loads can be coordinated in medium-voltage direct current networks.",
+    "url": "https://doi.org/10.1016/B978-0-12-814560-9.00002-1",
+    "doi": "10.1016/B978-0-12-814560-9.00002-1",
+    "pages": [
+      "43",
+      "57"
+    ]
+  },
+  {
+    "slug": "grid-mind",
+    "kind": "Preprint",
+    "title": "Grid-Mind: An LLM-Orchestrated Multi-Fidelity Agent for Automated Connection Impact Assessment",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "arXiv",
+    "year": "2026",
+    "citation": "M. Shamseldein, \"Grid-Mind: An LLM-Orchestrated Multi-Fidelity Agent for Automated Connection Impact Assessment,\" arXiv:2602.20683, 2026. Preprint.",
+    "summary": "This preprint explores how a language model can coordinate power-system studies at different levels of detail during the assessment of a proposed grid connection.",
+    "url": "https://arxiv.org/abs/2602.20683"
+  },
+  {
+    "slug": "staged-data-centre-assessment",
+    "kind": "Accepted manuscript",
+    "title": "A Staged Assessment Workflow for Hyperscale Data-Centre Interconnection Studies",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "source": "CIGRE",
+    "year": "",
+    "citation": "M. Shamseldein, \"A Staged Assessment Workflow for Hyperscale Data-Centre Interconnection Studies,\" CIGRE, manuscript REF195. Accepted for publication.",
+    "summary": "The manuscript describes a staged approach to assessing a hyperscale data-centre connection. A worked example explains when an initial assessment calls for more detailed electromagnetic transient studies."
+  },
+  {
+    "slug": "waterloo-photovoltaic-thesis",
+    "kind": "Doctoral thesis",
+    "title": "Novel Designs for Photovoltaic Arrays to Reduce Partial Shading Losses and to Ease Series Arc Fault Detection",
+    "authors": [
+      "M. Z. Shams El-Dein"
+    ],
+    "source": "University of Waterloo",
+    "year": "2012",
+    "citation": "M. Z. Shams El-Dein, \"Novel Designs for Photovoltaic Arrays to Reduce Partial Shading Losses and to Ease Series Arc Fault Detection,\" Ph.D. thesis, University of Waterloo, 2012.",
+    "summary": "This doctoral thesis examines two problems in photovoltaic arrays. It proposes ways to reduce power losses under partial shading and to make series arc faults easier to detect.",
+    "url": "https://uwspace.uwaterloo.ca/items/85d301b5-a555-4e76-a328-fa7ba97141cb"
+  },
+  {
+    "slug": "reconfigurable-photovoltaic-structure",
+    "kind": "Patent application",
+    "title": "Reconfigurable Photovoltaic Structure",
+    "authors": [
+      "M. Z. Shamseldein",
+      "M. Kazerani",
+      "M. M. A. Salama"
+    ],
+    "source": "US 20120111391 A1",
+    "year": "2012",
+    "citation": "M. Z. Shamseldein, M. Kazerani and M. M. A. Salama, \"Reconfigurable Photovoltaic Structure,\" U.S. patent application 13/354,876, filed 2012.",
+    "summary": "This US patent application describes a photovoltaic structure whose electrical connections can be rearranged.",
+    "url": "https://patents.google.com/patent/US20120111391A1/en"
+  },
+  {
+    "slug": "photovoltaic-mismatch",
+    "kind": "Patent application",
+    "title": "System and Method for Reducing Mismatch in a Photovoltaic Structure",
+    "authors": [
+      "M. Z. Shamseldein",
+      "M. Kazerani",
+      "M. M. A. Salama"
+    ],
+    "source": "US 20120175965 A1",
+    "year": "2012",
+    "citation": "M. Z. Shamseldein, M. Kazerani and M. M. A. Salama, \"System and Method for Reducing Mismatch in a Photovoltaic Structure,\" U.S. patent application 13/354,622, filed 2012.",
+    "summary": "This US patent application describes a method for reducing electrical mismatch between parts of a photovoltaic structure.",
+    "url": "https://patents.google.com/patent/US20120175965A1/en"
+  }
+]
