@@ -48,4 +48,4 @@ Public PDFs retain email contact information and omit the mobile number. Applica
 
 Edit publications.json and run `python build_publications.py` with Python 3.10 or later. Commit the source and generated files together. The site deploys directly from dist. Keep existing publication slugs stable and keep public full-text PDFs in dist/downloads. The generator puts a copy beside the matching article page for Google Scholar. Only add PDFs cleared for public distribution.
 
-Keep the Google Search Console tag in dist/index.html. The sitemap lists canonical HTML pages. The statistics dashboard identifier in dist/assets/statistics.js must belong to the site owner. An empty value disables collection.
+Keep the Google Search Console tag in dist/index.html. The site-wide sitemap index links the main and course sitemaps. The main sitemap lists canonical HTML pages and the full-text URLs used in Scholar metadata. The statistics dashboard identifier in dist/assets/statistics.js must belong to the site owner. An empty value disables collection.
