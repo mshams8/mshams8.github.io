@@ -6,17 +6,16 @@ A responsive, dependency-free portfolio for engineering employers and research c
 
 Open `dist/index.html` directly, or run `python -m http.server 4173 --bind 127.0.0.1 --directory dist` and visit http://127.0.0.1:4173.
 
-## Publish on GitHub Pages
+## Learning resources and publishing
 
-1. Create a public repository named `mshams8.github.io` in the `mshams8` account. Keep the repository empty initially.
-2. Upload this project's files, preserving `dist/` and `.github/workflows/pages.yml`, or push this directory using Git. Do not upload `qa/`.
-3. In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source.
-4. In **Actions**, run **Deploy personal website to GitHub Pages** if the initial push has already occurred.
-5. After the workflow succeeds, open https://mshams8.github.io/.
+The December 7, 2026 edition links the illustrated book, companion course, interactive experiments, Python files, papers and video library. The book and course have their own deployment under `/data-center-grid-integration/`. A local preview of the portfolio alone needs that site mounted at the same path to follow relative links from the home page.
 
-The included workflow follows GitHub's static Pages deployment documentation: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+1. Edit the home page in `dist/index.html`. Maintain publication records in `publications.json`, videos in `videos.json` and the chapter and experiment mappings in `build_learning.py`. Use the archived edition DOI only for the book and the versioned course citation for the course.
+2. Run `python build_publications.py` to rebuild the catalogue, individual pages, learning resources and sitemap. This step uses the standard library. Keep the generated pages and their source together.
+3. Run `python check_release.py --network` using Python 3.10 or later with beautifulsoup4 and requests. This checks the site, teaching links, citation downloads, ten Python scripts and the 41 settings of the connection example. Check new video destinations, navigation, narrow screens and keyboard controls in a browser too.
+4. Push the tested changes to main. The Pages workflow publishes only `dist/`. Once it succeeds, run `python check_release.py --live` to compare the deployment with the build.
 
-No package installation or build command is needed. Only `dist/` is deployed. All internal assets use relative paths, so a project repository also works.
+GoatCounter tracks page views and labelled resource clicks on the portfolio. A click does not measure video viewing or course completion. Practice inputs stay in the browser.
 
 ## Website review — October 31, 2026
 
@@ -40,7 +39,7 @@ The website includes a keyboard skip link, visible focus indicators, semantic la
 
 ## Content provenance
 
-Website copy is adapted from the CV-derived draft approved in the conversation. Download files are public editions of the two-page industry résumé (BBA_3249_20261029) and seven-page academic CV (AUS_20261024_Research_Themes_Final), with the mobile number removed and neutral document metadata. Other document text and page counts are unchanged. The academic PDF's opening research summary differs slightly from the plain-text CV used for the earlier draft; the four research areas on the website are supported by both. Publication status and appointment descriptions follow the supplied CVs as of October 2026; they were not independently re-audited for this website build.
+The public academic CV and publication list include the book and course as distinct works. The campus cutaway, citations and Python calculations are from the author's open learning materials. The video library uses local images and links to the author's public YouTube videos.
 
 Public PDFs retain email contact information and omit the mobile number. Application originals remain separate. Versioned download links ensure browsers request the new public copies. This package contains no application cover letters or references' contact details.
 

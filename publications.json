@@ -1,5 +1,20 @@
 [
   {
+    "slug": "data-center-grid-integration",
+    "kind": "Book",
+    "title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "authors": [
+      "Mohamed Shamseldein"
+    ],
+    "year": "2026",
+    "online": "2026-12-07",
+    "source": "Illustrated edition 1.11 · 101 pages · Zenodo",
+    "doi": "10.5281/zenodo.24952483",
+    "url": "https://doi.org/10.5281/zenodo.24952483",
+    "summary": "An illustrated guide to data center reliability, grid connection assessment, mitigation and investment decisions, with a 40 MW case and a self-paced course.",
+    "citation": "M. Shamseldein, Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks, illustrated ed. 1.11, Dec. 7, 2026. doi: 10.5281/zenodo.24952483."
+  },
+  {
     "slug": "cigre-hydrogen-hubs",
     "kind": "Journal article",
     "title": "Grid Integration of Gigawatt-Scale Hydrogen Hubs: A Multi-Timescale Stability Analysis and Connection Requirements for Weak Grid Environments",

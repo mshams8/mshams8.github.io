@@ -1,6 +1,7 @@
 """Build the static publication catalogue from publications.json using Python 3.10+."""
 from html import escape as esc
 import json
+import build_learning as learning
 from pathlib import Path
 from shutil import copyfile
 
@@ -11,6 +12,7 @@ PUB = DIST / "publications"
 SITE = "Mohamed Shamseldein"
 RECORDS = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
 GROUPS = {
+    "Books": ("Book",),
     "Journal and magazine articles": ("Journal article", "Magazine article"),
     "Conference papers": ("Conference paper",),
     "Book chapter and thesis": ("Book chapter", "Doctoral thesis"),
@@ -44,14 +46,16 @@ def document(title, desc, canonical, head, body):
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css?v=20261031-3">
 <link rel="stylesheet" href="../assets/publications.css">
+<link rel="stylesheet" href="../assets/learning.css?v=1">
 {head}
-<script defer src="../assets/statistics.js"></script>
+<script defer src="../assets/statistics.js?v=2"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="library-bar">
   <nav class="library-wrap" aria-label="Main">
     <a href="../" class="identity">{SITE}</a>
+    <a href="../learn/" data-goatcounter-click="learning-home">Learning</a>
     <a href="{'../#research' if canonical.endswith('/') else './'}">{'Research' if canonical.endswith('/') else 'All publications'}</a>
   </nav>
 </header>
@@ -60,7 +64,7 @@ def document(title, desc, canonical, head, body):
 </main>
 <footer class="library-wrap library-footer">
   <a href="../">Home</a><a href="../#contact">Contact</a>
-  <a href="../downloads/Mohamed-Shamseldein-Academic-CV.pdf" data-goatcounter-click="download-academic-cv" download>Academic CV</a>
+  <a href="../downloads/Mohamed-Shamseldein-Academic-CV.pdf?v=20261207" data-goatcounter-click="download-academic-cv" download>Academic CV</a>
   <a href="../#site-statistics" class="stats-info" hidden>Visitor privacy</a>
 </footer>
 </body>
@@ -68,6 +72,10 @@ def document(title, desc, canonical, head, body):
 
 def metadata(r):
     kind = r["kind"]
+    if kind == "Book":
+        tags = {"title":r["title"],"author":"Shamseldein, Mohamed","publication_date":"2026/12/07",
+                "publisher":SITE, "language":"en","doi":r["doi"],"pdf_url":learning.B+"Data-Center-Grid-Integration.pdf"}
+        return "\n".join(f'<meta name="citation_{k}" content="{esc(v)}">' for k,v in tags.items()) + "\n" + schema({"@context":"https://schema.org",**learning.BOOK})
     work_type = {"Doctoral thesis": "Thesis", "Book chapter": "Chapter",
                  "Patent application": "CreativeWork", "Magazine article": "Article"}.get(kind, "ScholarlyArticle")
     work = {"@context": "https://schema.org", "@type": work_type, "url": url(r),
@@ -138,6 +146,8 @@ def source_links(r):
     return '<div class="source-links">' + " ".join(buttons) + "</div>"
 
 def detail(r):
+    if r["kind"] == "Book":
+        return document(r["title"],r["summary"],url(r),metadata(r),learning.book_detail())
     year = " · " + r["year"] if r["year"] else ""
     if r.get("online") and r["year"] != r["online"][:4]:
         year += " issue · Online " + r["online"][:4]
@@ -152,6 +162,7 @@ def detail(r):
   {source_links(r)}
   <section><h2>{heading}</h2><p>{esc(r['summary'])}</p></section>
   <section class="citation"><h2>Citation</h2><p>{esc(r['citation'])}</p>{doi}</section>
+  {learning.related(r["slug"])}
   <a class="secondary-link" href="./">← Browse all publications</a>
 </article>"""
     return document(r["title"],r["summary"][:235].rsplit(" ",1)[0]+"…" if len(r["summary"])>235 else r["summary"],url(r),metadata(r),body)
@@ -182,7 +193,7 @@ def catalogue(records):
 <div class="catalogue">
 <h1>Publications</h1>
 <div class="library-links">
-  <a href="../downloads/Mohamed-Shamseldein-Publications.txt" data-goatcounter-click="download-publications" download>Download publication list</a>
+  <a href="../downloads/Mohamed-Shamseldein-Publications.txt?v=20261207" data-goatcounter-click="download-publications" download>Download publication list</a>
   <a href="https://scholar.google.com/citations?user=W94On5EAAAAJ&amp;hl=en">Google Scholar ↗</a>
 </div>
 <div id="filters" hidden>
@@ -197,12 +208,13 @@ def catalogue(records):
 if __name__ == "__main__":
     assert len({r["slug"] for r in RECORDS}) == len(RECORDS)
     PUB.mkdir(exist_ok=True)
+    learning.build(RECORDS)
     for record in RECORDS:
         if "pdf" in record:
             copyfile(DIST / "downloads" / record["pdf"], PUB / record["pdf"])
         write(PUB / (record["slug"] + ".html"), detail(record))
     write(PUB / "index.html", catalogue(RECORDS))
-    urls = [BASE, BASE+"publications/"] + [url(r) for r in RECORDS]
+    urls = [BASE, BASE+"publications/", BASE+"learn/", BASE+"learn/videos.html"] + [url(r) for r in RECORDS]
     # Include one URL per public full-text file, using the Scholar citation URL.
     urls.extend(BASE+"publications/"+r["pdf"] for r in RECORDS if "pdf" in r)
     rows = "\n".join(f"  <url><loc>{esc(link)}</loc></url>" for link in urls)

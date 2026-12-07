@@ -1,0 +1,155 @@
+{
+  "Ce11BMWNuI8": {
+    "category": "Full course",
+    "title": "Data Center Grid Integration for Power Engineers | Full Course",
+    "date": "2026-11-23T16:51:57-08:00",
+    "image": "assets/lessons/Ce11BMWNuI8.jpg",
+    "description": "Follow a connection request from campus equipment to a decision about reliability and cost.",
+    "paper": "cigre-2026-large-loads",
+    "chapter": 13
+  },
+  "kATOO9KGCEo": {
+    "category": "Reliability",
+    "title": "What Happens to the Grid When a Data Center Switches to Battery?",
+    "date": "2026-11-21T13:44:37-08:00",
+    "image": "assets/lessons/kATOO9KGCEo.jpg",
+    "description": "Follow a transfer to battery power and compare the server load with the grid meter.",
+    "paper": "centralized-ups-control",
+    "chapter": 3
+  },
+  "OlHcY4dxCNQ": {
+    "category": "Grid planning",
+    "title": "AI Data Centers and the Grid: Risks, Costs and Flexibility",
+    "date": "2026-10-28T06:37:48-07:00",
+    "image": "assets/lessons/OlHcY4dxCNQ.jpg",
+    "description": "Compare reliability, investment and flexibility questions for a new facility.",
+    "paper": "large-electronic-loads",
+    "chapter": 1
+  },
+  "T0ImsvfRydY": {
+    "category": "AI and hydrogen",
+    "title": "AI Data Centers + Hydrogen: Can They Support the Grid?",
+    "date": "2026-10-25T15:49:13-07:00",
+    "image": "assets/lessons/T0ImsvfRydY.jpg",
+    "description": "Explore how computing, electrolysis and battery storage share a grid connection.",
+    "paper": "co-located-ai-hydrogen-storage",
+    "chapter": 7
+  },
+  "vJX-oZBIj8E": {
+    "category": "Grid planning",
+    "title": "Can AI Data Centers Make Electricity Cheaper?",
+    "date": "2026-10-27T17:11:11-07:00",
+    "image": "assets/lessons/vJX-oZBIj8E.jpg",
+    "description": "Examine when new demand could lower the cost per unit of electricity.",
+    "paper": "large-load-governance",
+    "chapter": 12
+  },
+  "FufHCR011O4": {
+    "category": "Models and measurement",
+    "title": "Does an EMT Model Need Every Switching Pulse?",
+    "date": "2026-10-17T17:28:29-07:00",
+    "image": "assets/lessons/FufHCR011O4.jpg",
+    "description": "Choose the model detail needed to answer a particular converter question.",
+    "paper": "lvrt-margin-screening",
+    "chapter": 8
+  },
+  "-LXX-BA4Mg0": {
+    "category": "Reliability",
+    "title": "Can a Stable Grid Still Damage a Generator? | Data Center Oscillations",
+    "date": "2026-10-17T18:27:44-07:00",
+    "image": "assets/lessons/-LXX-BA4Mg0.jpg",
+    "description": "Distinguish a stable system response from a safe level of mechanical stress.",
+    "paper": "load-modulation-resonance",
+    "chapter": 4
+  },
+  "4EMBF0CClxI": {
+    "category": "Grid planning",
+    "title": "Same Peak MW. Different Grid Risk. Why?",
+    "date": "2026-10-17T17:23:46-07:00",
+    "image": "assets/lessons/4EMBF0CClxI.jpg",
+    "description": "Compare load profiles with identical peak demand and different operating consequences.",
+    "paper": "cigre-2026-large-loads",
+    "chapter": 1
+  },
+  "TAWakKkTgx0": {
+    "category": "Reliability",
+    "title": "Backup Power Is Available. Why Can the Data Center Still Go Down?",
+    "date": "2026-10-17T17:25:47-07:00",
+    "image": "assets/lessons/TAWakKkTgx0.jpg",
+    "description": "Trace the switching path between the normal and standby sources.",
+    "paper": "split-station-architecture",
+    "chapter": 2
+  },
+  "QTV8g8y-1SM": {
+    "category": "Reliability",
+    "title": "Can a Data Center Look Like a Fault to a Relay?",
+    "date": "2026-10-17T17:21:38-07:00",
+    "image": "assets/lessons/QTV8g8y-1SM.jpg",
+    "description": "Examine why a change in load may challenge the assumptions behind a relay setting.",
+    "paper": "large-electronic-loads",
+    "chapter": 5
+  },
+  "dpONX557C8Q": {
+    "category": "Reliability",
+    "title": "Can AI Data Centers Stress Power-Plant Generators?",
+    "date": "2026-10-17T12:42:49-07:00",
+    "image": "assets/lessons/dpONX557C8Q.jpg",
+    "description": "Trace an electrical disturbance through a generating unit to its shaft.",
+    "paper": "wide-area-damping",
+    "chapter": 4
+  },
+  "QnW8Phwrq_8": {
+    "category": "Models and measurement",
+    "title": "How PMUs Work: From AC Waveforms to a Synchronized Grid View",
+    "date": "2026-10-13T17:01:05-07:00",
+    "image": "assets/lessons/QnW8Phwrq_8.jpg",
+    "description": "Follow a sampled waveform from the measurement window to a time-stamped phasor.",
+    "paper": "load-modulation-resonance",
+    "chapter": 4
+  },
+  "QWiNZH35qE0": {
+    "category": "Grid planning",
+    "title": "Can AI Data Centers Raise Your Electricity Bill?",
+    "date": "2026-10-02T17:16:16-07:00",
+    "image": "assets/lessons/QWiNZH35qE0.jpg",
+    "description": "Follow the cost of capacity from a utility investment to a customer bill.",
+    "paper": "large-load-governance",
+    "chapter": 11
+  },
+  "t6JOV_ugyxE": {
+    "category": "Grid planning",
+    "title": "Why AI Data Centers Are Waiting for Power",
+    "date": "2026-10-02T17:15:43-07:00",
+    "image": "assets/lessons/t6JOV_ugyxE.jpg",
+    "description": "Explore the constraints behind a delayed connection and the scope for staged service.",
+    "paper": "staged-data-centre-assessment",
+    "chapter": 10
+  },
+  "AL8zSkZFgDc": {
+    "category": "Models and measurement",
+    "title": "Why PMUs Can Underestimate Data Center Oscillations | Updated",
+    "date": "2026-10-01T14:11:27-07:00",
+    "image": "assets/lessons/sampling.svg",
+    "description": "Compare the frequencies reported by a phasor measurement unit and a waveform recorder.",
+    "paper": "load-modulation-resonance",
+    "chapter": 4
+  },
+  "7Iptuisx2Zc": {
+    "category": "AI and hydrogen",
+    "title": "Can AI Run a Grid Connection Study? | Grid-Mind",
+    "date": "2026-09-30T04:44:48-07:00",
+    "image": "assets/lessons/7Iptuisx2Zc.png",
+    "description": "See how Grid-Mind coordinates a study and where an engineer must check its conclusions.",
+    "paper": "grid-mind",
+    "chapter": 5
+  },
+  "musX54OY90g": {
+    "category": "AI and hydrogen",
+    "title": "Can We Trust AI to Control the Power Grid?",
+    "date": "2026-09-30T12:19:21-07:00",
+    "image": "assets/lessons/musX54OY90g.png",
+    "description": "Consider the evidence needed to trust an AI-assisted grid decision.",
+    "paper": "dsa-safetybench",
+    "chapter": 9
+  }
+}
