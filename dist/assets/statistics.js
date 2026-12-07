@@ -1,7 +1,7 @@
 'use strict';
 
 // Only send statistics to a dashboard whose ownership has been confirmed.
-const dashboard = '';
+const dashboard = 'mshams8';
 if (dashboard && location.hostname === 'mshams8.github.io') {
   for (const note of document.querySelectorAll('.stats-info')) note.hidden = false;
   if (!navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
