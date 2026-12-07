@@ -64,7 +64,10 @@ def verify(url):
   if '--live' in sys.argv and url.startswith(BASE) and not url.startswith(B):
    f=dist/dest.path.lstrip('/')
    if f.is_dir():f=f/'index.html'
-   if req.content!=f.read_bytes() and (f.suffix not in ('.css','.js','.xml','.html','.txt','.bib','.ris','.json','.py') or req.content.replace(b'\r\n',b'\n')!=f.read_bytes().replace(b'\r\n',b'\n')):return(url,'different file')
+   local=f.read_bytes()
+   if req.content!=local:
+    if f.suffix not in ('.css','.js','.xml','.svg','.html','.txt','.bib','.ris','.json','.py'):return(url,'different file')
+    if req.content.replace(b'\r\n',b'\n')!=local.replace(b'\r\n',b'\n'):return(url,'different file')
  except Exception as e:return (url,str(e)[:95])
 if '--network' in sys.argv or '--live' in sys.argv:
  urls=sorted(resources|{'https://doi.org/'+D}) if '--network' in sys.argv else [canonical(f) for f in dist.rglob('*') if f.is_file() and f.name!='.nojekyll']
