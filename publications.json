@@ -8,11 +8,11 @@
     ],
     "year": "2026",
     "online": "2026-12-07",
-    "source": "Illustrated edition 1.11 · 101 pages · Zenodo",
-    "doi": "10.5281/zenodo.24952483",
-    "url": "https://doi.org/10.5281/zenodo.24952483",
+    "source": "Illustrated web edition 1.12 · 107 pages",
+    "prior_edition_doi": "10.5281/zenodo.24952483",
+    "url": "https://mshams8.github.io/data-center-grid-integration/",
     "summary": "An illustrated guide to data centre reliability, grid connection assessment, mitigation and investment decisions, with an adjustable connection case and a self-paced course.",
-    "citation": "M. Shamseldein, Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks, illustrated ed. 1.11, Dec. 7, 2026. doi: 10.5281/zenodo.24952483."
+    "citation": "M. Shamseldein, Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks, illustrated web ed. 1.12, Dec. 7, 2026. https://mshams8.github.io/data-center-grid-integration/"
   },
   {
     "slug": "cigre-hydrogen-hubs",

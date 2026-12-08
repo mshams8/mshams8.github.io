@@ -52,8 +52,9 @@ for f in programs:
  if f.stem=='connection-40mw':assert '3 | 5 | 35 | 10' in x.stdout
 for x in ['bib','ris','json']:
  assert D in (dist/f'downloads/book-1-11.{x}').read_text('utf8')
- assert D not in (dist/f'downloads/course-2-0.{x}').read_text('utf8')
-print('Passed:',len(html),'pages,',len(targets),'local references,',len(events),'event labels,',len(schemas),'structured records,',len(LINKS),'research pathways,',len(VIDEOS),'videos and 10 Python programs.',flush=True)
+ for name in ['course-2-1','book-1-12']:
+  assert D not in (dist/f'downloads/{name}.{x}').read_text('utf8')
+print('Passed:',len(html),'pages,',len(targets),'local references,',len(events),'event labels,',len(schemas),'structured records,',len(LINKS),'research pathways,',len(VIDEOS),'videos and 13 Python programs.',flush=True)
 def verify(url):
  try:
   dest=urlsplit(url)

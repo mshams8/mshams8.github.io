@@ -74,7 +74,7 @@ def metadata(r):
     kind = r["kind"]
     if kind == "Book":
         tags = {"title":r["title"],"author":"Shamseldein, Mohamed","publication_date":"2026/12/07",
-                "publisher":SITE, "language":"en","doi":r["doi"],"pdf_url":learning.B+"Data-Center-Grid-Integration.pdf"}
+                "publisher":SITE, "language":"en","pdf_url":learning.B+"Data-Center-Grid-Integration.pdf"}
         return "\n".join(f'<meta name="citation_{k}" content="{esc(v)}">' for k,v in tags.items()) + "\n" + schema({"@context":"https://schema.org",**learning.BOOK})
     work_type = {"Doctoral thesis": "Thesis", "Book chapter": "Chapter",
                  "Patent application": "CreativeWork", "Magazine article": "Article"}.get(kind, "ScholarlyArticle")
