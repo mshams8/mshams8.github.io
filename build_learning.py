@@ -31,7 +31,7 @@ TITLE='Data Center Grid Integration'
 SUB='Assessing and Mitigating Reliability and Affordability Risks'
 PAPER='data-center-grid-integration'
 AUTHOR={'@type':'Person','@id':BASE+'#author','name':'Mohamed Shamseldein','url':BASE,'sameAs':'https://orcid.org/0000-0001-9062-2329'}
-BOOK={'@type':'Book','@id':B+'#book','name':TITLE+': '+SUB,'url':B,'bookEdition':BOOK_ED,'creativeWorkStatus':'Provisional; independent human technical review pending','author':AUTHOR,'datePublished':RELEASE['date'],'numberOfPages':PAGES,'inLanguage':'en','isAccessibleForFree':True,'image':BASE+'assets/campus-cutaway.webp','encoding':{'@type':'MediaObject','contentUrl':B+'Data-Center-Grid-Integration.pdf','encodingFormat':'application/pdf'}}
+BOOK={'@type':'Book','@id':B+'#book','name':TITLE+': '+SUB,'url':B,'bookEdition':BOOK_ED,'creativeWorkStatus':RELEASE['status'].capitalize(),'author':AUTHOR,'datePublished':RELEASE['date'],'numberOfPages':PAGES,'inLanguage':'en','isAccessibleForFree':True,'image':BASE+'assets/campus-cutaway.webp','encoding':{'@type':'MediaObject','contentUrl':B+'Data-Center-Grid-Integration.pdf','encodingFormat':'application/pdf'}}
 COURSE={'@type':'Course','@id':C+'#course','name':TITLE,'description':f'A free, self-paced course with {LESSONS} lessons and {EXPERIMENTS} interactive Python experiments on reliability, planning and cost recovery.','provider':AUTHOR,'author':AUTHOR,'version':COURSE_ED,'url':C,'datePublished':RELEASE['course_date'],'inLanguage':'en','isAccessibleForFree':True,'isBasedOn':{'@id':B+'#book'},'hasCourseInstance':{'@type':'CourseInstance','courseMode':'online, self-paced','url':C}}
 if D:
     BOOK['identifier']='https://doi.org/'+D
@@ -116,7 +116,7 @@ def related(slug):
 def book_detail():
     return f"""<article class="study"><p class="eyebrow">Book · 2026 · Illustrated edition {BOOK_ED}</p>
     <h1>{TITLE}: {SUB}</h1><p class="byline">Mohamed Shamseldein</p>
-    <p class="venue">{BOOK_DATE} · {PAGES} pages · Free to read · Independent human technical review pending</p>
+    <p class="venue">{BOOK_DATE} · {PAGES} pages · Free to read</p>
     <div class="source-links">{a(B,'Read the book →','book-open',False,'button button-dark')}{a(B+'Data-Center-Grid-Integration.pdf','Download PDF','book-pdf',True)}{a(C,'Take the course','course-open')}</div>
     <section><h2>From a voltage dip to a connection decision</h2><p>Follow power from the grid to the servers, compare field observations with simulated behaviour and assess alternatives to a network upgrade. In the closing case, a new campus competes for capacity with rising demand from other customers. How much load could connect now, and what must the site guarantee in later years?</p></section>
     <section class="citation" id="cite"><h2>Cite the book</h2><p>M. Shamseldein, <i>{TITLE}: {SUB}</i>, illustrated ed. {BOOK_ED}, {BOOK_DATE}. {archive_link('DOI '+D) if D else a(B,B,'book-open')}</p>

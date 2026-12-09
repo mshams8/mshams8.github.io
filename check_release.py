@@ -58,7 +58,7 @@ for x in ['bib','ris','json']:
  if D: assert D in book_text and D in course_text
 assert len(LABS)==RELEASE['experiments']
 assert all(item['bookEdition']==RELEASE['book'] and item['numberOfPages']==RELEASE['pages']
-           and item.get('identifier') == ('https://doi.org/'+D if D else None) and 'provisional' in item['creativeWorkStatus'].lower() for item in schemas if item['@type']=='Book')
+           and item.get('identifier') == ('https://doi.org/'+D if D else None) and item['creativeWorkStatus'].lower() == RELEASE['status'].lower() for item in schemas if item['@type']=='Book')
 assert all(item['version']==RELEASE['course'] for item in schemas if item['@type']=='Course')
 if '--network' in sys.argv:
  from sync_learning_release import release_data

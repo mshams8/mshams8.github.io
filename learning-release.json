@@ -1,12 +1,12 @@
 {
-  "book": "2.0-provisional.1",
-  "course": "2.3-provisional.1",
-  "doi": "10.5281/zenodo.25025821",
+  "book": "2.0",
+  "course": "2.3",
+  "doi": "10.5281/zenodo.25026207",
   "archive": {
     "edition": "1.13",
     "doi": "10.5281/zenodo.24990934"
   },
-  "status": "published provisional",
+  "status": "published",
   "date": "2026-12-09",
   "course_date": "2026-12-09",
   "pages": 128,
