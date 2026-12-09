@@ -11,6 +11,10 @@ DIST = ROOT / "dist"
 PUB = DIST / "publications"
 SITE = "Mohamed Shamseldein"
 RECORDS = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
+for record in RECORDS:
+    if record["slug"] == learning.PAPER:
+        record.update(source=f"Illustrated web edition {learning.BOOK_ED} · {learning.PAGES} pages",
+                      online=learning.RELEASE["date"], doi=learning.D)
 GROUPS = {
     "Books": ("Book",),
     "Journal and magazine articles": ("Journal article", "Magazine article"),
@@ -73,7 +77,7 @@ def document(title, desc, canonical, head, body):
 def metadata(r):
     kind = r["kind"]
     if kind == "Book":
-        tags = {"title":r["title"],"author":"Shamseldein, Mohamed","publication_date":"2026/12/07",
+        tags = {"title":r["title"],"author":"Shamseldein, Mohamed","publication_date":learning.RELEASE["date"].replace("-","/"), "doi":learning.D,
                 "publisher":SITE, "language":"en","pdf_url":learning.B+"Data-Center-Grid-Integration.pdf"}
         return "\n".join(f'<meta name="citation_{k}" content="{esc(v)}">' for k,v in tags.items()) + "\n" + schema({"@context":"https://schema.org",**learning.BOOK})
     work_type = {"Doctoral thesis": "Thesis", "Book chapter": "Chapter",

@@ -5,7 +5,7 @@ from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree as ET
 from bs4 import BeautifulSoup as Soup
 import requests
-from build_learning import BASE,B,C,LABS,LINKS,VIDEOS,lab,source,D,watch
+from build_learning import BASE,B,C,LABS,LINKS,VIDEOS,lab,source,D,watch,BOOK_STEM,COURSE_STEM,RELEASE
 from build_publications import RECORDS
 dist=Path(__file__).parent/'dist'
 siteurls={x.text for x in ET.parse(dist/'sitemap.xml').iter() if x.tag.endswith('}loc')}
@@ -51,10 +51,23 @@ for f in programs:
  assert x.returncode==0 and x.stdout.strip(),(f,x.stderr)
  if f.stem=='connection-40mw':assert '3 | 5 | 35 | 10' in x.stdout
 for x in ['bib','ris','json']:
- assert D in (dist/f'downloads/book-1-11.{x}').read_text('utf8')
- for name in ['course-2-1','book-1-12']:
-  assert D not in (dist/f'downloads/{name}.{x}').read_text('utf8')
-print('Passed:',len(html),'pages,',len(targets),'local references,',len(events),'event labels,',len(schemas),'structured records,',len(LINKS),'research pathways,',len(VIDEOS),'videos and 13 Python programs.',flush=True)
+ book_text=(dist/f'downloads/{BOOK_STEM}.{x}').read_text('utf8')
+ course_text=(dist/f'downloads/{COURSE_STEM}.{x}').read_text('utf8')
+ assert D in book_text and RELEASE['book'] in book_text
+ assert C in course_text and RELEASE['course'] in course_text
+assert len(LABS)==RELEASE['experiments']
+assert all(item['bookEdition']==RELEASE['book'] and item['numberOfPages']==RELEASE['pages']
+           and item['identifier']=='https://doi.org/'+D for item in schemas if item['@type']=='Book')
+assert all(item['version']==RELEASE['course'] for item in schemas if item['@type']=='Course')
+if '--network' in sys.argv:
+ from sync_learning_release import release_data
+ def public_file(path):
+  response=requests.get(urljoin(B,path),timeout=30)
+  response.raise_for_status()
+  return response.content
+ live,_=release_data(public_file)
+ assert live==RELEASE,('Refresh learning-release.json from the published edition',live,RELEASE)
+print('Passed:',len(html),'pages,',len(targets),'local references,',len(events),'event labels,',len(schemas),'structured records,',len(LINKS),'research pathways,',len(VIDEOS),'videos and',len(programs),'Python programs.',flush=True)
 def verify(url):
  try:
   dest=urlsplit(url)

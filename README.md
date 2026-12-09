@@ -47,6 +47,10 @@ Public PDFs retain email contact information and omit the mobile number. Applica
 
 ## Update the publication catalogue
 
+For a new book and course release, run `python sync_learning_release.py "PATH_TO_PUBLISHED_BOOK_CHECKOUT"` (requires pypdf). It reads both published edition indexes, counts the chapters, lessons, PDF pages and bundled experiments, and copies the official citations and Python programs. Keep the dated citation downloads for previous editions.
+
+Run `python build_publications.py` and `python check_release.py --network` before deploying. The network check compares the portfolio snapshot with the public book and course, and tests their links and target anchors. The course citation uses its own edition and URL. The archive DOI identifies the book and course bundle.
+
 Edit publications.json and run `python build_publications.py` with Python 3.10 or later. Commit the source and generated files together. The site deploys directly from dist. Keep existing publication slugs stable and keep public full-text PDFs in dist/downloads. The generator puts a copy beside the matching article page for Google Scholar. Only add PDFs cleared for public distribution.
 
 Keep the Google Search Console tag in dist/index.html. The site-wide sitemap index links the main and course sitemaps. The main sitemap lists canonical HTML pages and the full-text URLs used in Scholar metadata. The statistics dashboard identifier in dist/assets/statistics.js must belong to the site owner. An empty value disables collection.
