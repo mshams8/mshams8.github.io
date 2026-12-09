@@ -12,7 +12,7 @@ The December 7, 2026 edition links the illustrated book, companion course, inter
 
 1. Edit the home page in `dist/index.html`. Maintain publication records in `publications.json`, videos in `videos.json` and the chapter and experiment mappings in `build_learning.py`. Use the archived edition DOI only for the book and the versioned course citation for the course.
 2. Run `python build_publications.py` to rebuild the catalogue, individual pages, learning resources and sitemap. This step uses the standard library. Keep the generated pages and their source together.
-3. Run `python check_release.py --network` using Python 3.10 or later with beautifulsoup4 and requests. This checks the site, teaching links, citation downloads, ten Python scripts and the 41 settings of the connection example. Check new video destinations, navigation, narrow screens and keyboard controls in a browser too.
+3. Run `python check_release.py --network` using Python 3.10 or later with beautifulsoup4 and requests. This checks the site, teaching links, citation downloads, the bundled Python scripts and the 41 settings of the connection example. Check new video destinations, navigation, narrow screens and keyboard controls in a browser too.
 4. Push the tested changes to main. The Pages workflow publishes only `dist/`. Once it succeeds, run `python check_release.py --live` to compare the deployment with the build.
 
 The connection lab uses connection_lab.html and the scripts and styles in dist/assets. After rebuilding, run `python sync_connection_lab.py <book-checkout>` and `python check_connection_lab.py <book-checkout>` with Node.js available. This updates the two offline copies and checks the browser calculations against the Python model. The four graded steps keep the fixed 40 MW example.
@@ -54,3 +54,10 @@ Run `python build_publications.py` and `python check_release.py --network` befor
 Edit publications.json and run `python build_publications.py` with Python 3.10 or later. Commit the source and generated files together. The site deploys directly from dist. Keep existing publication slugs stable and keep public full-text PDFs in dist/downloads. The generator puts a copy beside the matching article page for Google Scholar. Only add PDFs cleared for public distribution.
 
 Keep the Google Search Console tag in dist/index.html. The site-wide sitemap index links the main and course sitemaps. The main sitemap lists canonical HTML pages and the full-text URLs used in Scholar metadata. The statistics dashboard identifier in dist/assets/statistics.js must belong to the site owner. An empty value disables collection.
+
+
+## Research programs and technical resources
+
+Edit the four programs, nine technical notes and illustrative checks in `research_content.py`. The generator in `build_portfolio.py` uses the existing publication, video and laboratory identifiers. The homepage remains hand-maintained. The knowledge centre lives at `/learn/`.
+
+By default, `python build_publications.py` targets the published learning edition and its existing jurisdictional comparison, experiments and decision rubric. For an isolated coordinated book preview, use `python build_publications.py --next-learning` and `python check_portfolio.py --next-learning --chrome PATH_TO_CHROME`. That mode points to the candidate requirements tracker, labs index, model comparison and 300 MW capstone. Regenerate the default before a standalone portfolio release. Check `WEBSITE_QUALITY_REVIEW.md` for deployment and source-validation details.

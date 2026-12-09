@@ -52,7 +52,13 @@ def main():
         _, _, suffix = path.stem.partition("-")
         local = suffix + ".py" if suffix in advanced else name
         (downloads / "python" / local).write_bytes(data)
-    SNAPSHOT.write_text(json.dumps(editions, indent=2) + "\n", encoding="utf8")
+    # Local candidate metadata has no public edition identifier and never enters citation exports.
+    snapshot = dict(editions)
+    if SNAPSHOT.exists():
+        candidate = json.loads(SNAPSHOT.read_text(encoding="utf8")).get("candidate")
+        if candidate is not None:
+            snapshot["candidate"] = candidate
+    SNAPSHOT.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf8")
     print(editions)
 
 

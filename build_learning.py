@@ -9,7 +9,8 @@ DIST=ROOT/'dist'
 BASE='https://mshams8.github.io/'
 B=BASE+'data-center-grid-integration/'
 C=B+'course/'
-RELEASE=json.loads((ROOT/'learning-release.json').read_text('utf8'))
+REGISTRY=json.loads((ROOT/'learning-release.json').read_text('utf8'))
+RELEASE={key:value for key,value in REGISTRY.items() if key != 'candidate'}
 BOOK_ED=RELEASE['book']
 COURSE_ED=RELEASE['course']
 PAGES=RELEASE['pages']
@@ -117,15 +118,15 @@ def case():
             .replace('LAB_TITLE','Can the grid accommodate a new data centre?')
             .replace('LAB_LINKS',links).replace('Data center demand','Data centre demand'))
 
-def hub():
+def hub(resources):
     items=[]
     for n,(_,_,q,blurb) in LABS.items():
         ch=study_chapter.get(n,n)
         items.append(f"""<article class="lab-card"><p class="eyebrow">Lesson {ch:02}</p><h3>{esc(q)}</h3><p>{esc(blurb)}</p><div class="small-links">{a(lab(n),'Try it →',f'lab-{n:02d}')}{a(source(n),'Python ↓',f'python-{n:02d}',True)}{a(B+f'chapter-{ch:02d}.html'+('#'+LABS[n][1] if n in study_chapter else ''),'Chapter '+str(ch),f'book-chapter-{n:02d}')}</div></article>""")
     return f"""<section class="container learn-start">
-    <p class="eyebrow">Power systems · Learning resources</p><h1>Data Center Grid Integration</h1>
+    <p class="eyebrow">Engineering Knowledge Centre</p><h1>Data Center Grid Integration</h1>
     <p class="intro-copy">Start with the equipment, test a grid disturbance or assess a new connection. Choose the format that fits your question.</p>
-    <div class="topic-links">{a('#books','Books')}{a('#courses','Courses')}{a('#lab','Engineering lab')}{a(B+'studies.html','Field studies and films')}{a('videos.html','Video library →','video-library')}</div></section>
+    <div class="topic-links">{a('#resources','Resource guide')}{a('#books','Books')}{a('#courses','Courses')}{a('#lab','Engineering lab')}{a(B+'studies.html','Field studies and films')}{a('videos.html','Video library →','video-library')}</div></section>
     <section id="books" class="container learn-book"><figure><img src="../assets/campus-cutaway.webp" width="1536" height="1024" alt="Numbered data centre cutaway with the grid intake, UPS and batteries, server racks, cooling and standby generators."><figcaption>1 Grid intake · 2 UPS and batteries · 3 Servers · 4 Cooling · 5 Standby generators<br>Book figure 1.1 · AI-assisted illustration</figcaption></figure>
     <div><p class="eyebrow">Illustrated book · Edition {BOOK_ED}</p><h2>What changes at the grid connection?</h2>
     <p class="intro-copy">Follow the equipment inside a campus through a disturbance. Then use field records and worked examples to weigh reliability, flexibility and the cost of new capacity.</p>
@@ -133,7 +134,7 @@ def hub():
     <section id="courses" class="container course-pair"><h2>Choose a course</h2><div>
     <article><p class="eyebrow">Free · Self-paced · Interactive Engineering Edition {COURSE_ED}</p><h3>Data Center Grid Integration</h3><p>Test {EXPERIMENTS} engineering questions across {LESSONS} lessons, run Python in your browser and write a recommendation for a campus connection.</p>{a(C,'Start the interactive course →','course-open')}</article>
     <article><p class="eyebrow">Professional course · Udemy</p><h3>Data Center Grid Integration for Power Engineers</h3><p>Prefer a guided video course? Preview the lectures, syllabus and current price on Udemy.</p>{a('https://www.udemy.com/course/data-center-grid-integration-for-power-engineers/','View the Udemy course ↗','udemy-course')}</article></div></section>
-    {case()}<section class="container experiment-section" id="experiments"><p class="eyebrow">Interactive experiments</p><h2>{EXPERIMENTS} questions to test in your browser</h2>
+    {resources}{case()}<section class="container experiment-section" id="experiments"><p class="eyebrow">Interactive experiments</p><h2>{EXPERIMENTS} questions to test in your browser</h2>
     <p class="intro-copy">Predict the answer, change one input and explain the result. Each experiment includes editable Python. You can also {a(B+'assets/Python-experiments.zip',f'download all {EXPERIMENTS} scripts','python-all',True)}.</p>
     <div class="lab-grid">{''.join(items)}</div></section>
     <section class="watch-band"><div class="container"><div><p class="eyebrow">Video library</p><h2>See the studies in action</h2><p>Choose a short explanation or watch the full course, then follow the links to the research.</p></div>{a('videos.html','Browse 17 videos →','video-library',False,'button button-light')}</div></section>"""
@@ -165,7 +166,7 @@ def learning_page(name,title,desc,main,graph):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Mohamed Shamseldein</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{path}"><meta property="og:url" content="{path}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{BASE}assets/campus-cutaway.webp"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{BASE}assets/campus-cutaway.webp"><meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/styles.css?v=20261031-3">
 <link rel="stylesheet" href="../assets/learning.css?v=2">
 <link rel="stylesheet" href="../assets/connection-lab.css?v=1"><script defer src="../assets/connection-lab.js?v=1"></script>
@@ -177,12 +178,12 @@ def learning_page(name,title,desc,main,graph):
 <footer class="container learn-foot"><a href="../">← Personal website</a><a href="../#teaching">Teaching</a><a href="../#site-statistics" class="stats-info" hidden>Visitor privacy</a><a href="../#contact">Get in touch</a></footer></body></html>"""
     (DIST/'learn'/name).write_text(html.strip()+'\n','utf8',newline='\n')
 
-def build(records):
+def build(records, resources):
     refresh_homepage()
     (DIST/'learn').mkdir(exist_ok=True)
     ids={r['slug'] for r in records}
     assert set(LINKS)<=ids
-    learning_page('index.html','Data Center Grid Integration · Book, courses and engineering lab',f'Explore a free book, {LESSONS} self-paced lessons, an adjustable connection case and {EXPERIMENTS} interactive Python experiments.',hub(),[BOOK,COURSE])
+    learning_page('index.html','Data Center Grid Integration — Engineering Knowledge Centre',f'Explore a free book, {LESSONS} self-paced lessons, an adjustable connection case and {EXPERIMENTS} interactive Python experiments.',hub(resources),[BOOK,COURSE])
     h,g=video_page(ids)
     learning_page('videos.html','Power systems video library','Watch Mohamed Shamseldein explain data centre reliability, load modelling, grid costs, AI and hydrogen. Find the related research, book chapters and labs.',h,g)
     # An original sampling diagram. Two illustrative sinusoids pass through the same samples.

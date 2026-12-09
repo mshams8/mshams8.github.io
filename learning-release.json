@@ -7,5 +7,19 @@
   "pages": 113,
   "chapters": 13,
   "lessons": 13,
-  "experiments": 15
+  "experiments": 15,
+  "candidate": {
+    "status": "private release candidate",
+    "book": "2.0-rc.1",
+    "course": "2.3-rc.1",
+    "date": "2026-12-09",
+    "course_date": "2026-12-09",
+    "pages": 128,
+    "chapters": 13,
+    "lessons": 13,
+    "experiments": 20,
+    "pdf": "assets/engineering/Technical-reader-candidate.pdf",
+    "doi": null,
+    "public_url": null
+  }
 }

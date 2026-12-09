@@ -1,7 +1,9 @@
 """Build the static publication catalogue from publications.json using Python 3.10+."""
 from html import escape as esc
 import json
+import argparse
 import build_learning as learning
+import build_portfolio as portfolio
 from pathlib import Path
 from shutil import copyfile
 
@@ -46,6 +48,8 @@ def document(title, desc, canonical, head, body):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{BASE}assets/campus-cutaway.webp">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="{'website' if canonical.endswith('/') else 'article'}">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css?v=20261031-3">
@@ -60,7 +64,7 @@ def document(title, desc, canonical, head, body):
   <nav class="library-wrap" aria-label="Main">
     <a href="../" class="identity">{SITE}</a>
     <a href="../learn/" data-goatcounter-click="learning-home">Learning</a>
-    <a href="{'../#research' if canonical.endswith('/') else './'}">{'Research' if canonical.endswith('/') else 'All publications'}</a>
+    <a href="../research/">Research</a><a href="../publications/">All publications</a>
   </nav>
 </header>
 <main class="library-wrap" id="main" tabindex="-1">
@@ -167,9 +171,17 @@ def detail(r):
   <section><h2>{heading}</h2><p>{esc(r['summary'])}</p></section>
   <section class="citation"><h2>Citation</h2><p>{esc(r['citation'])}</p>{doi}</section>
   {learning.related(r["slug"])}
+  {program_context(r["slug"])}
   <a class="secondary-link" href="./">← Browse all publications</a>
 </article>"""
     return document(r["title"],r["summary"][:235].rsplit(" ",1)[0]+"…" if len(r["summary"])>235 else r["summary"],url(r),metadata(r),body)
+
+def program_context(slug):
+    matches = [(f"../research/{key}.html", p.title) for key,p in portfolio.PROGRAMS.items() if slug in p.evidence]
+    topics = [(f"../topics/{key}.html", t.title) for key,t in portfolio.TOPICS.items() if slug == t.paper]
+    if not matches and not topics:
+        return ""
+    return "<section><h2>Engineering context</h2>"+portfolio.links(matches+topics)+"</section>"
 
 def catalogue(records):
     groups, options = [], []
@@ -212,7 +224,12 @@ def catalogue(records):
 if __name__ == "__main__":
     assert len({r["slug"] for r in RECORDS}) == len(RECORDS)
     PUB.mkdir(exist_ok=True)
-    learning.build(RECORDS)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--next-learning", action="store_true",
+                        help="Use the coordinated next-edition book links in an isolated private build.")
+    args = parser.parse_args()
+    learning.build(RECORDS, portfolio.knowledge_resources(args.next_learning))
+    program_urls = portfolio.build(RECORDS)
     for record in RECORDS:
         if "pdf" in record:
             copyfile(DIST / "downloads" / record["pdf"], PUB / record["pdf"])
@@ -220,6 +237,7 @@ if __name__ == "__main__":
     write(PUB / "index.html", catalogue(RECORDS))
     urls = [BASE, BASE+"publications/", BASE+"learn/", BASE+"learn/videos.html"] + [url(r) for r in RECORDS]
     # Include one URL per public full-text file, using the Scholar citation URL.
+    urls.extend(program_urls)
     urls.extend(BASE+"publications/"+r["pdf"] for r in RECORDS if "pdf" in r)
     rows = "\n".join(f"  <url><loc>{esc(link)}</loc></url>" for link in urls)
     write(DIST / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows+'\n</urlset>')
