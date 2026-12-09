@@ -17,6 +17,8 @@ for record in RECORDS:
     if record["slug"] == learning.PAPER:
         record.update(source=f"Illustrated web edition {learning.BOOK_ED} · {learning.PAGES} pages",
                       online=learning.RELEASE["date"])
+        if learning.D:
+            record["doi"] = learning.D
 GROUPS = {
     "Books": ("Book",),
     "Journal and magazine articles": ("Journal article", "Magazine article"),

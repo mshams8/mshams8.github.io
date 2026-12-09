@@ -16,6 +16,8 @@ def release_data(read):
         raise ValueError("Expected matching public release statuses")
     if book.get("public_archive") != course.get("public_archive"):
         raise ValueError("Archive provenance differs")
+    if course.get("archive_doi") != book.get("edition_doi"):
+        raise ValueError("Book and course must reference the same deposited archive")
     from pypdf import PdfReader
     pages = len(PdfReader(io.BytesIO(read("Data-Center-Grid-Integration.pdf"))).pages)
     with ZipFile(io.BytesIO(read("assets/Python-experiments.zip"))) as archive:

@@ -55,9 +55,10 @@ for x in ['bib','ris','json']:
  course_text=(dist/f'downloads/{COURSE_STEM}.{x}').read_text('utf8')
  assert B in book_text and ARCHIVE["doi"] not in book_text and RELEASE['book'] in book_text
  assert C in course_text and RELEASE['course'] in course_text
+ if D: assert D in book_text and D in course_text
 assert len(LABS)==RELEASE['experiments']
 assert all(item['bookEdition']==RELEASE['book'] and item['numberOfPages']==RELEASE['pages']
-           and 'identifier' not in item and 'provisional' in item['creativeWorkStatus'].lower() for item in schemas if item['@type']=='Book')
+           and item.get('identifier') == ('https://doi.org/'+D if D else None) and 'provisional' in item['creativeWorkStatus'].lower() for item in schemas if item['@type']=='Book')
 assert all(item['version']==RELEASE['course'] for item in schemas if item['@type']=='Course')
 if '--network' in sys.argv:
  from sync_learning_release import release_data
@@ -84,6 +85,6 @@ def verify(url):
     if req.content.replace(b'\r\n',b'\n')!=local.replace(b'\r\n',b'\n'):return(url,'different file')
  except Exception as e:return (url,str(e)[:95])
 if '--network' in sys.argv or '--live' in sys.argv:
- urls=sorted(resources|{'https://doi.org/'+ARCHIVE['doi']}) if '--network' in sys.argv else [canonical(f) for f in dist.rglob('*') if f.is_file() and f.name!='.nojekyll']
+ urls=sorted(resources|{'https://doi.org/'+s for s in (D,ARCHIVE['doi']) if s}) if '--network' in sys.argv else [canonical(f) for f in dist.rglob('*') if f.is_file() and f.name!='.nojekyll']
  with futures.ThreadPoolExecutor(6) as pool:errors=[a for a in pool.map(verify,urls) if a]
  print('Remote checks',len(urls),'problems',len(errors),errors[:12]);sys.exit(int(bool(errors)))
