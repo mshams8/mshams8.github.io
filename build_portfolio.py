@@ -74,7 +74,7 @@ def public_targets(next_learning=False):
     if next_learning:
         return {"labs":BOOK+"labs/","requirements":BOOK+"requirements/","capstone":COURSE+"capstone-300.html",
                 "comparison":BOOK+"research/model-comparison/"}
-    return {"labs":"#experiments","requirements":BOOK+"appendix-d.html","capstone":COURSE+"connection-decision.html#decision-rubric",
+    return {"labs":"#experiments","requirements":BOOK+"requirements/","capstone":COURSE+"connection-decision.html#decision-rubric",
             "comparison":learning.lab(19)}
 
 def knowledge_resources(next_learning):
