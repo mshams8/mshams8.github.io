@@ -1,25 +1,16 @@
 {
-  "book": "1.13",
-  "course": "2.2",
-  "doi": "10.5281/zenodo.24990934",
-  "date": "2026-12-07",
-  "course_date": "2026-12-07",
-  "pages": 113,
+  "book": "2.0-provisional.1",
+  "course": "2.3-provisional.1",
+  "doi": null,
+  "archive": {
+    "edition": "1.13",
+    "doi": "10.5281/zenodo.24990934"
+  },
+  "status": "published provisional",
+  "date": "2026-12-09",
+  "course_date": "2026-12-09",
+  "pages": 128,
   "chapters": 13,
   "lessons": 13,
-  "experiments": 15,
-  "candidate": {
-    "status": "private release candidate",
-    "book": "2.0-rc.1",
-    "course": "2.3-rc.1",
-    "date": "2026-12-09",
-    "course_date": "2026-12-09",
-    "pages": 128,
-    "chapters": 13,
-    "lessons": 13,
-    "experiments": 20,
-    "pdf": "assets/engineering/Technical-reader-candidate.pdf",
-    "doi": null,
-    "public_url": null
-  }
+  "experiments": 20
 }

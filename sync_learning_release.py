@@ -12,17 +12,17 @@ SNAPSHOT = ROOT / "learning-release.json"
 def release_data(read):
     book = json.loads(read("agent-index.json"))
     course = json.loads(read("course/agent-index.json"))
-    if book["status"] != "published" or course["status"] != "published":
-        raise ValueError("Both editions must be published")
-    if book["edition_doi"] != course["archive_doi"]:
-        raise ValueError("The book and course refer to different archives")
+    if book["status"] not in ("published","published provisional") or book["status"] != course["status"]:
+        raise ValueError("Expected matching public release statuses")
+    if book.get("public_archive") != course.get("public_archive"):
+        raise ValueError("Archive provenance differs")
     from pypdf import PdfReader
     pages = len(PdfReader(io.BytesIO(read("Data-Center-Grid-Integration.pdf"))).pages)
     with ZipFile(io.BytesIO(read("assets/Python-experiments.zip"))) as archive:
         scripts = {Path(p).name: archive.read(p) for p in archive.namelist() if p.endswith(".py")}
     editions = {
         "book": book["edition"], "course": course["edition"], "doi": book["edition_doi"],
-        "date": book["datePublished"], "course_date": course["datePublished"], "pages": pages,
+        "archive": book["public_archive"], "status": book["status"], "date": book["datePublished"], "course_date": course["datePublished"], "pages": pages,
         "chapters": sum(e["label"].startswith("Chapter ") for e in book["entries"]),
         "lessons": sum(e["label"].startswith("Lesson ") for e in course["entries"]),
         "experiments": len(scripts),
@@ -50,15 +50,9 @@ def main():
     for name, data in scripts.items():
         path = Path(name)
         _, _, suffix = path.stem.partition("-")
-        local = suffix + ".py" if suffix in advanced else name
+        local = suffix + ".py" if suffix in advanced or (downloads / "python" / (suffix + ".py")).is_file() else name
         (downloads / "python" / local).write_bytes(data)
-    # Local candidate metadata has no public edition identifier and never enters citation exports.
-    snapshot = dict(editions)
-    if SNAPSHOT.exists():
-        candidate = json.loads(SNAPSHOT.read_text(encoding="utf8")).get("candidate")
-        if candidate is not None:
-            snapshot["candidate"] = candidate
-    SNAPSHOT.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf8")
+    SNAPSHOT.write_text(json.dumps(editions, indent=2) + "\n", encoding="utf8")
     print(editions)
 
 

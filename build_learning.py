@@ -17,6 +17,7 @@ PAGES=RELEASE['pages']
 LESSONS=RELEASE['lessons']
 EXPERIMENTS=RELEASE['experiments']
 D=RELEASE['doi']
+ARCHIVE=RELEASE['archive']
 BOOK_STEM='book-'+BOOK_ED.replace('.', '-')
 COURSE_STEM='course-'+COURSE_ED.replace('.', '-')
 
@@ -30,7 +31,7 @@ TITLE='Data Center Grid Integration'
 SUB='Assessing and Mitigating Reliability and Affordability Risks'
 PAPER='data-center-grid-integration'
 AUTHOR={'@type':'Person','@id':BASE+'#author','name':'Mohamed Shamseldein','url':BASE,'sameAs':'https://orcid.org/0000-0001-9062-2329'}
-BOOK={'@type':'Book','@id':B+'#book','name':TITLE+': '+SUB,'url':B,'bookEdition':BOOK_ED,'identifier':'https://doi.org/'+D,'author':AUTHOR,'datePublished':RELEASE['date'],'numberOfPages':PAGES,'inLanguage':'en','isAccessibleForFree':True,'image':BASE+'assets/campus-cutaway.webp','encoding':{'@type':'MediaObject','contentUrl':B+'Data-Center-Grid-Integration.pdf','encodingFormat':'application/pdf'}}
+BOOK={'@type':'Book','@id':B+'#book','name':TITLE+': '+SUB,'url':B,'bookEdition':BOOK_ED,'creativeWorkStatus':'Provisional; independent human technical review pending','author':AUTHOR,'datePublished':RELEASE['date'],'numberOfPages':PAGES,'inLanguage':'en','isAccessibleForFree':True,'image':BASE+'assets/campus-cutaway.webp','encoding':{'@type':'MediaObject','contentUrl':B+'Data-Center-Grid-Integration.pdf','encodingFormat':'application/pdf'}}
 COURSE={'@type':'Course','@id':C+'#course','name':TITLE,'description':f'A free, self-paced course with {LESSONS} lessons and {EXPERIMENTS} interactive Python experiments on reliability, planning and cost recovery.','provider':AUTHOR,'author':AUTHOR,'version':COURSE_ED,'url':C,'datePublished':RELEASE['course_date'],'inLanguage':'en','isAccessibleForFree':True,'isBasedOn':{'@id':B+'#book'},'hasCourseInstance':{'@type':'CourseInstance','courseMode':'online, self-paced','url':C}}
 VIDEOS=json.loads((ROOT/'videos.json').read_text('utf8'))
 LABS={
@@ -52,6 +53,8 @@ LABS.update({
  18:('connection-assessment','voltage-screen','Does the site meet the voltage and recovery criteria?','Compare the test trace against the selected screening thresholds.'),
  19:('models-and-validation','held-out-dip','Can a fitted model predict another dip?','Use a second disturbance to distinguish settings that fit the first.')})
 study_chapter={14:4,15:4,16:6,17:3,18:5,19:8}
+LABS.update({20: ('', 'dc-hold-up', 'How long can the DC link support the PSU?', 'Change DC capacitance and load to compare stored energy and hold-up time.'), 21: ('', 'sampled-spectrum', 'Which oscillation survives the reporting rate?', 'Adjust the signal and reporting rate to see the observed frequency.'), 22: ('', 'weak-grid', 'When does a steady-state voltage solution disappear?', 'Compare the voltage solutions as the loading changes.'), 23: ('', 'frequency-response', 'How fast does frequency rise after demand falls?', 'Explore the initial frequency response to an imbalance.'), 24: ('', 'risk-deferral', 'How much delivery risk can a deferral tolerate?', 'Test how delivery probability changes the value of deferral.')})
+workbench_chapter={20: 2, 21: 4, 22: 5, 23: 3, 24: 12}
 # A related exercise is an instructional analogy, not a replication of a paper.
 LINKS={
 'centralized-ups-control':(3,'kATOO9KGCEo'),'data-centre-frequency-response':(7,'kATOO9KGCEo'),
@@ -71,7 +74,9 @@ def a(href,label,key='',dl=False,cls='under'):
 def cite(course=False):
     f=COURSE_STEM if course else BOOK_STEM
     return ' '.join(a('../downloads/'+f+'.'+ext,label,f+'-'+ext,True) for ext,label in [('bib','BibTeX'),('ris','RIS'),('json','CSL JSON')])
-def lab(n):return C+LABS[n][0]+'.html#'+(LABS[n][1] if n in study_chapter else 'experiment')
+def lab(n):
+    if n in workbench_chapter:return B+'labs/bench.html?lab='+LABS[n][1]
+    return C+LABS[n][0]+'.html#'+(LABS[n][1] if n in study_chapter else 'experiment')
 def source(n):return '../downloads/python/'+LABS[n][1]+'.py'
 def watch(i):return 'https://www.youtube.com/watch?v='+i
 
@@ -104,11 +109,11 @@ def related(slug):
 def book_detail():
     return f"""<article class="study"><p class="eyebrow">Book · 2026 · Illustrated edition {BOOK_ED}</p>
     <h1>{TITLE}: {SUB}</h1><p class="byline">Mohamed Shamseldein</p>
-    <p class="venue">{BOOK_DATE} · {PAGES} pages · Free to read</p>
+    <p class="venue">{BOOK_DATE} · {PAGES} pages · Free to read · Independent human technical review pending</p>
     <div class="source-links">{a(B,'Read the book →','book-open',False,'button button-dark')}{a(B+'Data-Center-Grid-Integration.pdf','Download PDF','book-pdf',True)}{a(C,'Take the course','course-open')}</div>
     <section><h2>From a voltage dip to a connection decision</h2><p>Follow power from the grid to the servers, compare field observations with simulated behaviour and assess alternatives to a network upgrade. In the closing case, a new campus competes for capacity with rising demand from other customers. How much load could connect now, and what must the site guarantee in later years?</p></section>
     <section class="citation" id="cite"><h2>Cite the book</h2><p>M. Shamseldein, <i>{TITLE}: {SUB}</i>, illustrated ed. {BOOK_ED}, {BOOK_DATE}. {a(B,B,'book-open')}</p>
-    <div class="small-links">{cite()}{a('https://doi.org/'+D,f'Archive and DOI for edition {BOOK_ED}','book-doi')}</div></section>
+    <div class="small-links">{cite()}{a('https://doi.org/'+ARCHIVE['doi'],f"Archived edition {ARCHIVE['edition']} and DOI",'book-doi')}</div></section>
     <section><h2>Cite the companion course</h2><p>M. Shamseldein, <i>{TITLE}</i>, self-paced course {COURSE_ED}, {COURSE_DATE}. {a(C,C,'course-open')}</p><div class="small-links">{cite(True)}</div></section>
     <div class="small-links">{a('../learn/','Explore the labs')}{a('./','All publications')}</div></article>"""
 def case():
@@ -121,16 +126,16 @@ def case():
 def hub(resources):
     items=[]
     for n,(_,_,q,blurb) in LABS.items():
-        ch=study_chapter.get(n,n)
+        ch=workbench_chapter.get(n,study_chapter.get(n,n))
         items.append(f"""<article class="lab-card"><p class="eyebrow">Lesson {ch:02}</p><h3>{esc(q)}</h3><p>{esc(blurb)}</p><div class="small-links">{a(lab(n),'Try it →',f'lab-{n:02d}')}{a(source(n),'Python ↓',f'python-{n:02d}',True)}{a(B+f'chapter-{ch:02d}.html'+('#'+LABS[n][1] if n in study_chapter else ''),'Chapter '+str(ch),f'book-chapter-{n:02d}')}</div></article>""")
     return f"""<section class="container learn-start">
     <p class="eyebrow">Engineering Knowledge Centre</p><h1>Data Center Grid Integration</h1>
     <p class="intro-copy">Start with the equipment, test a grid disturbance or assess a new connection. Choose the format that fits your question.</p>
     <div class="topic-links">{a('#resources','Resource guide')}{a('#books','Books')}{a('#courses','Courses')}{a('#lab','Engineering lab')}{a(B+'studies.html','Field studies and films')}{a('videos.html','Video library →','video-library')}</div></section>
-    <section id="books" class="container learn-book"><figure><img src="../assets/campus-cutaway.webp" width="1536" height="1024" alt="Numbered data centre cutaway with the grid intake, UPS and batteries, server racks, cooling and standby generators."><figcaption>1 Grid intake · 2 UPS and batteries · 3 Servers · 4 Cooling · 5 Standby generators<br>Book figure 1.1 · AI-assisted illustration</figcaption></figure>
+    <section id="books" class="container learn-book"><figure><img src="../assets/campus-cutaway.webp" width="1536" height="1024" alt="Numbered campus power-path diagram with the grid intake, UPS and batteries, server racks, cooling and standby generators."><figcaption>1 Grid intake · 2 UPS and batteries · 3 Servers · 4 Cooling · 5 Standby generators<br>Book figure 1.1 · Original power-path diagram</figcaption></figure>
     <div><p class="eyebrow">Illustrated book · Edition {BOOK_ED}</p><h2>What changes at the grid connection?</h2>
     <p class="intro-copy">Follow the equipment inside a campus through a disturbance. Then use field records and worked examples to weigh reliability, flexibility and the cost of new capacity.</p>
-    <div class="link-row">{a(B,'Read the free book →','book-open',False,'button button-dark')}{a(B+'Data-Center-Grid-Integration.pdf',f'PDF · {PAGES} pages','book-pdf',True)}</div><div class="small-links">{a('../publications/data-center-grid-integration.html#cite','Cite this book')}{a('https://doi.org/'+D,f'Zenodo archive · {BOOK_ED} ↗','book-doi')}</div></div></section>
+    <div class="link-row">{a(B,'Read the free book →','book-open',False,'button button-dark')}{a(B+'Data-Center-Grid-Integration.pdf',f'PDF · {PAGES} pages','book-pdf',True)}</div><div class="small-links">{a('../publications/data-center-grid-integration.html#cite','Cite this book')}{a('https://doi.org/'+ARCHIVE['doi'],f"Zenodo archive · {ARCHIVE['edition']} ↗",'book-doi')}</div></div></section>
     <section id="courses" class="container course-pair"><h2>Choose a course</h2><div>
     <article><p class="eyebrow">Free · Self-paced · Interactive Engineering Edition {COURSE_ED}</p><h3>Data Center Grid Integration</h3><p>Test {EXPERIMENTS} engineering questions across {LESSONS} lessons, run Python in your browser and write a recommendation for a campus connection.</p>{a(C,'Start the interactive course →','course-open')}</article>
     <article><p class="eyebrow">Professional course · Udemy</p><h3>Data Center Grid Integration for Power Engineers</h3><p>Prefer a guided video course? Preview the lectures, syllabus and current price on Udemy.</p>{a('https://www.udemy.com/course/data-center-grid-integration-for-power-engineers/','View the Udemy course ↗','udemy-course')}</article></div></section>

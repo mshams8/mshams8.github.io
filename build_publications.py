@@ -16,7 +16,7 @@ RECORDS = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
 for record in RECORDS:
     if record["slug"] == learning.PAPER:
         record.update(source=f"Illustrated web edition {learning.BOOK_ED} · {learning.PAGES} pages",
-                      online=learning.RELEASE["date"], doi=learning.D)
+                      online=learning.RELEASE["date"])
 GROUPS = {
     "Books": ("Book",),
     "Journal and magazine articles": ("Journal article", "Magazine article"),
@@ -83,7 +83,7 @@ def metadata(r):
     if kind == "Book":
         tags = {"title":r["title"],"author":"Shamseldein, Mohamed","publication_date":learning.RELEASE["date"].replace("-","/"), "doi":learning.D,
                 "publisher":SITE, "language":"en","pdf_url":learning.B+"Data-Center-Grid-Integration.pdf"}
-        return "\n".join(f'<meta name="citation_{k}" content="{esc(v)}">' for k,v in tags.items()) + "\n" + schema({"@context":"https://schema.org",**learning.BOOK})
+        return "\n".join(f'<meta name="citation_{k}" content="{esc(v)}">' for k,v in tags.items() if v) + "\n" + schema({"@context":"https://schema.org",**learning.BOOK})
     work_type = {"Doctoral thesis": "Thesis", "Book chapter": "Chapter",
                  "Patent application": "CreativeWork", "Magazine article": "Article"}.get(kind, "ScholarlyArticle")
     work = {"@context": "https://schema.org", "@type": work_type, "url": url(r),
@@ -228,7 +228,7 @@ if __name__ == "__main__":
     parser.add_argument("--next-learning", action="store_true",
                         help="Use the coordinated next-edition book links in an isolated private build.")
     args = parser.parse_args()
-    learning.build(RECORDS, portfolio.knowledge_resources(args.next_learning))
+    learning.build(RECORDS, portfolio.knowledge_resources(True))
     program_urls = portfolio.build(RECORDS)
     for record in RECORDS:
         if "pdf" in record:

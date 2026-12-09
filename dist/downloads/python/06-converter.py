@@ -10,8 +10,10 @@ def solve(case):
     active = 0
     energy = case["usable_MWh"]
     if case["device"] == 0 and energy > 0:
-        active = min(request, capability)
-    # Active current has priority in this example.
+        reserve = 0.8 * capability if case.get("priority", 0) else 0.0
+        active_limit = max(0, capability ** 2 - reserve ** 2) ** 0.5
+        active = min(request, active_limit)
+    # The remainder is the reactive headroom at this active operating point.
     reactive = max(0, capability ** 2 - active ** 2) ** 0.5
     available = max(0, case["window_s"] - case["delay_ms"] / 1000)
     delivered = min(energy, active * available / 3600)
