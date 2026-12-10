@@ -18,6 +18,10 @@ for f in html:
  assert doc.select_one('link[rel=canonical]')['href']==path and len(doc.select('h1'))==1,f
  assert doc.select_one('script[src*="statistics.js"]')
  assert not doc.select_one('meta[name=robots][content*=noindex]')
+ for cutaway in doc.select('img[src$="campus-cutaway.webp"]'):
+  assert 'cutaway' in cutaway.get('alt', '').casefold(), (f, 'Describe the campus cutaway in the image alternative')
+  caption = cutaway.find_parent('figure').find('figcaption')
+  assert caption and 'power-path diagram' not in caption.get_text(' ', strip=True).casefold(), (f, 'Caption describes the previous schematic')
  names=[t['id'] for t in doc.select('[id]')]
  assert len(names)==len(set(names)),f;ids[path]=set(names)
  for tag in doc.select('script[type="application/ld+json"]'):
