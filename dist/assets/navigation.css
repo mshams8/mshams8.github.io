@@ -1,0 +1,147 @@
+/* Shared portfolio navigation. The reading environments have their own controls. */
+.ms-header {
+  --nav-ink: #102c3a;
+  --nav-accent: #08625b;
+  --nav-line: #d3e1dc;
+  position: sticky;
+  top: 0;
+  z-index: 18;
+  background: #fafbf8;
+  color: var(--nav-ink);
+  border-bottom: 1px solid var(--nav-line);
+  font: 600 .94rem/1.35 "Segoe UI", Arial, sans-serif;
+}
+.ms-bar {
+  max-width: 76rem;
+  margin: auto;
+  padding: 0 1.5rem;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+.ms-header a, .ms-header summary, .ms-menu {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ms-header .ms-name {
+  margin-right: auto;
+  gap: .85rem;
+  font: 400 1.3rem/1.12 Georgia, serif;
+  letter-spacing: -.035em;
+}
+.ms-mark {font: 400 2.05rem/1 Georgia,serif;letter-spacing:-.085em}
+.ms-mark span {color:var(--nav-accent)}
+.ms-header .ms-book {
+  background: var(--nav-accent);
+  color: white;
+  gap: .5rem;
+  padding: .6rem 1rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.ms-book span {font: 400 1.16em/1 Arial,sans-serif}
+.ms-header .ms-book:hover {background:#064840}
+.ms-header .ms-name:hover {color:var(--nav-accent)}
+.ms-header :focus-visible {outline:3px solid #a35412;outline-offset:3px}
+#ms-links {
+  display:flex;
+  align-items:center;
+  gap:clamp(.85rem,1.8vw,1.65rem);
+  width:auto;
+  padding:0;
+  flex-wrap:nowrap;
+}
+#ms-links details {position:relative}
+#ms-links summary {list-style:none;gap:.56rem}
+#ms-links summary::-webkit-details-marker {display:none}
+#ms-links summary::after {
+  content:"";
+  width:.4rem;
+  height:.4rem;
+  border:solid currentColor;
+  border-width:0 1.6px 1.6px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+#ms-links details[open] summary::after {transform:translateY(2px) rotate(225deg)}
+#ms-links :is(summary,a):hover, #ms-links details[open] summary {color:var(--nav-accent)}
+#ms-links [aria-current] {
+  color:var(--nav-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .48rem;
+}
+#ms-links details>div {
+  position:absolute;
+  top:calc(100% + 6px);
+  left:-1rem;
+  z-index:1;
+  width:16rem;
+  max-height:calc(100dvh - 92px);
+  overflow:auto;
+  background:white;
+  padding:.45rem;
+  border:1px solid var(--nav-line);
+  border-radius:9px;
+  box-shadow:0 12px 30px #102c3a17;
+}
+#ms-links details a {padding:.25rem .7rem;font-weight:500;border-radius:4px}
+#ms-links details a:hover, #ms-links details a:focus-visible {background:#e8f3ef}
+.ms-header .ms-menu {display:none}
+html:has(.ms-header) {scroll-padding-top:90px}
+body .skip:focus,body .skip-link:focus {position:fixed;z-index:30}
+.library-wrap .catalogue, .library-wrap .study, .learn-page .learn-start,
+.ms-header + main > .hero .hero-grid {padding-top:clamp(24px,3vw,42px)}
+.ms-header + main:has(> .intro) {padding-top:clamp(24px,3vw,42px)}
+.library-wrap .catalogue h1 {font-size:clamp(2.5rem,5vw,3.8rem)}
+@media(max-width:66rem) {
+  .ms-bar {padding:0 4vw;min-height:66px;gap:12px;flex-wrap:wrap}
+  .ms-header .ms-menu:not([hidden]) {
+    display:flex;order:3;gap:7px;justify-content:center;
+    padding:0 6px;min-width:42px;border:0;background:transparent;
+  }
+  .ms-header .ms-book {order:2;min-height:42px;padding:.5rem .85rem}
+  #ms-links {
+    order:4;
+    align-items:stretch;
+    width:100%;
+    flex-direction:column;
+    gap:0;
+    padding:6px 0 14px;
+    background:#fafbf8;
+    border-top:1px solid var(--nav-line);
+  }
+  #ms-links > * {border-bottom:1px solid var(--nav-line)}
+  #ms-links summary {justify-content:space-between;padding-right:10px}
+  #ms-links details>div {position:static;width:auto;box-shadow:none;border:0;background:#eff5f2;max-height:none}
+  .ms-header:has(.ms-menu[hidden]) {position:static;padding-top:10px}
+  .ms-menu:not([hidden]) + #ms-links {
+    position:absolute;top:100%;left:0;padding:6px 4vw 14px;
+    max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);
+    overflow:auto;box-shadow:0 12px 20px #102c3a15;
+  }
+  .ms-menu[aria-expanded=false]:not([hidden]) + #ms-links {display:none}
+  .ms-menu[aria-expanded=true] path {d:path("M5 5L19 19M5 19L19 5")}
+  html:has(.ms-header) {scroll-padding-top:78px}
+}
+@media(max-width:38rem) {
+  .ms-header .ms-menu span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ms-header .ms-name {font-size:1.13rem;gap:8px}
+  .ms-mark {font-size:1.6rem}
+  .ms-header .ms-book {font-size:.86rem;padding:.4rem .65rem;gap:4px}
+  .ms-bar {gap:6px}
+}
+@media(max-width:26rem) {
+  .ms-header .ms-name {font-size:1.05rem;max-width:8.6rem}
+  .ms-bar {padding-inline:3vw;gap:3px}
+}
+@media(max-width:20.9rem) {
+  .ms-mark {display:none}
+  .ms-header .ms-name {max-width:6.5rem}
+}
+@media print {.ms-header {display:none}}

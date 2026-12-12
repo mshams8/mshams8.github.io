@@ -1,5 +1,6 @@
 """Build the learning hub, video library and research cross-links. No network needed."""
 from pathlib import Path
+import site_header
 import json, math, re
 from datetime import date
 from html import escape as esc
@@ -93,6 +94,7 @@ def refresh_homepage():
     # The homepage is maintained by hand. Preserve its existing line endings.
     with page.open(encoding='utf8', newline='') as stream:
         html = stream.read()
+    html = re.sub(r'<header\b[^>]*>.*?</header>', lambda _: site_header.header("index.html"), html, count=1, flags=re.S)
     fields = {
         'book-edition': f'Free illustrated book · Edition {BOOK_ED}',
         'book-facts': (f"{RELEASE['chapters']} chapters <span>·</span> {PAGES} pages "
@@ -185,9 +187,8 @@ def learning_page(name,title,desc,main,graph):
 <link rel="stylesheet" href="../assets/learning.css?v=2">
 <link rel="stylesheet" href="../assets/connection-lab.css?v=1"><script defer src="../assets/connection-lab.js?v=1"></script>
 <script type="application/ld+json">{ld}</script>
-<script defer src="../assets/learning.js?v=2"></script><script defer src="../assets/statistics.js?v=2"></script></head>
-<body class="learn-page"><a class="skip-link" href="#main">Skip to content</a><header class="learn-mast"><div class="container"><a href="../" class="brand"><span class="monogram" aria-hidden="true">MS<span>.</span></span>Mohamed Shamseldein</a>
-<div class="study-nav"><a href="./">Learning</a><a href="./#lab">Lab</a><a href="videos.html">Videos</a><a href="../publications/">Publications</a></div></div></header>
+<script defer src="../assets/learning.js?v=2"></script><script defer src="../assets/statistics.js?v=2"></script>{site_header.assets('learn/' + name)}</head>
+<body class="learn-page"><a class="skip-link" href="#main">Skip to content</a>{site_header.header('learn/' + name)}
 <main id="main" tabindex="-1">{main}</main>
 <footer class="container learn-foot"><a href="../">← Personal website</a><a href="../#teaching">Teaching</a><a href="../#site-statistics" class="stats-info" hidden>Visitor privacy</a><a href="../#contact">Get in touch</a></footer></body></html>"""
     (DIST/'learn'/name).write_text(html.strip()+'\n','utf8',newline='\n')

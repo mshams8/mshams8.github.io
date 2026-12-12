@@ -6,6 +6,10 @@ A responsive, dependency-free portfolio for engineering employers and research c
 
 Open `dist/index.html` directly, or run `python -m http.server 4173 --bind 127.0.0.1 --directory dist` and visit http://127.0.0.1:4173.
 
+## Shared navigation
+
+Edit the header in `site_header.py` and run `python site_header.py` to refresh only the shared navigation across the static pages. The stylesheet and behaviour live in `dist/assets/navigation.css` and `dist/assets/navigation.js`. The book and course have separate reading controls.
+
 ## Learning resources and publishing
 
 The December 7, 2026 edition links the illustrated book, companion course, interactive experiments, Python files, papers and video library. The book and course have their own deployment under `/data-center-grid-integration/`. A local preview of the portfolio alone needs that site mounted at the same path to follow relative links from the home page.

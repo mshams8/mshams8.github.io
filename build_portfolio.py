@@ -2,6 +2,7 @@
 import json
 from html import escape
 from pathlib import Path
+import site_header
 
 import build_learning as learning
 from research_content import CHECKS, PROGRAMS, TOPICS
@@ -24,15 +25,13 @@ def part(title, text):
     return f'<section><h2>{escape(title)}</h2><p>{escape(text)}</p></section>'
 
 def block(title, markup):
-    return f'<section><h2>{escape(title)}</h2>{markup}</section>'
+    anchor = ' id="awards"' if title == 'Research awards' else ''
+    return f'<section><h2{anchor}>{escape(title)}</h2>{markup}</section>'
 
 def page(path, title, description, contents, kind="WebPage"):
     url = SITE + path.removesuffix("index.html")
     graph = {"@context":"https://schema.org","@type":kind,"@id":url,"name":title,
              "description":description,"author":{"@id":SITE+"#author"},"inLanguage":"en","url":url,"isAccessibleForFree":True}
-    nav = [("../#about","About"),("../professional/experience.html","Experience"),("../research/","Research"),
-           ("../publications/","Publications"),("../learn/","Learning"),("../learn/#experiments","Engineering labs"),
-           ("../professional/speaking.html","Speaking and recognition"),("../#contact","Contact")]
     html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} | Mohamed Shamseldein</title><meta name="description" content="{escape(description,quote=True)}">
@@ -41,9 +40,8 @@ def page(path, title, description, contents, kind="WebPage"):
 <meta property="og:type" content="{'article' if kind == 'TechArticle' else 'website'}"><meta property="og:image" content="{SITE}assets/campus-cutaway.webp">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/portfolio.css"><script defer src="../assets/topics.js"></script>
-<script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace("<", chr(92)+"u003c")}</script><script defer src="../assets/statistics.js?v=2"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="mast"><a class="name" href="../">Mohamed Shamseldein</a>
-<nav aria-label="Main navigation">{''.join(link(href, label) for href,label in nav)}</nav></div></header>
+<script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace("<", chr(92)+"u003c")}</script><script defer src="../assets/statistics.js?v=2"></script>{site_header.assets(path)}</head>
+<body><a class="skip" href="#main">Skip to content</a>{site_header.header(path)}
 <main id="main" tabindex="-1"><div class="intro"><h1>{escape(title)}</h1><p>{escape(description)}</p></div>{contents}</main>
 <footer>{link("../learn/#scope","Educational use and evidence")} · {link("../","Personal website")} · {link("../#contact","Contact")} · {link("../learn/","Engineering Knowledge Centre")}</footer></body></html>'''
     output = DIST / path

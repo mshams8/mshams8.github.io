@@ -5,6 +5,7 @@ import argparse
 import build_learning as learning
 import build_portfolio as portfolio
 from pathlib import Path
+import site_header
 from shutil import copyfile
 
 BASE = "https://mshams8.github.io/"
@@ -59,16 +60,10 @@ def document(title, desc, canonical, head, body):
 <link rel="stylesheet" href="../assets/learning.css?v=1">
 {head}
 <script defer src="../assets/statistics.js?v=2"></script>
-</head>
+{site_header.assets(canonical.removeprefix(BASE))}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="library-bar">
-  <nav class="library-wrap" aria-label="Main">
-    <a href="../" class="identity">{SITE}</a>
-    <a href="../learn/" data-goatcounter-click="learning-home">Learning</a>
-    <a href="../research/">Research</a><a href="../publications/">All publications</a>
-  </nav>
-</header>
+{site_header.header(canonical.removeprefix(BASE))}
 <main class="library-wrap" id="main" tabindex="-1">
 {body}
 </main>
