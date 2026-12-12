@@ -1,0 +1,65 @@
+.catalogue .collection:first-of-type {margin-top:24px}
+.collection li.pub-feature {
+  grid-template-columns:clamp(145px,19vw,194px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(24px,3vw,44px);
+  padding:26px 0 32px;
+}
+.pub-cover {
+  display:block;
+  color:#fff;
+  background:#0b3e4c;
+  box-shadow:0 4px 0 -2px #e4eee8,0 6px 0 -2px #285566,0 10px 20px -9px #0f324c7a;
+  border-radius:2px 6px 6px 2px;
+  overflow:hidden;
+}
+.pub-cover > figure {border-left:6px solid #082f3b}
+.pub-cover b {
+  display:block;
+  font:400 clamp(18px,2.1vw,24px)/1.07 Georgia,serif;
+  letter-spacing:-.03em;
+  padding:15px 9px 13px;
+  color:white;
+}
+.pub-cover img {display:block;width:100%;height:auto;background:white}
+.pub-cover figcaption {display:block;font:600 .72rem/1.3 var(--sans);padding:10px;color:#c9e6de}
+.pub-feature .pub-tag {
+  font:700 .75rem/1.5 var(--sans);
+  letter-spacing:.11em;
+  color:#14625e;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.pub-feature h3 {font:400 clamp(1.48rem,2.75vw,2rem)/1.16 var(--serif);letter-spacing:-.022em}
+.pub-feature p {margin-top:10px}
+.pub-feature .pub-doi {margin-top:3px;font-size:.89rem}
+.pub-doi a {color:#075b59;text-decoration:underline;text-underline-offset:.2em}
+.pub-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pub-actions a {
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#095955;background:white;border:1px solid #8daea7;
+  font:600 .9rem/1.25 var(--sans);padding:8px 14px;min-height:44px;
+  border-radius:5px;text-align:center;
+}
+.pub-actions a:first-child {background:#075e58;color:white;border-color:#075e58}
+.pub-actions a:hover {box-shadow:0 0 0 1px #075e58}
+@media(max-width:680px) {
+  .collection li.pub-feature {display:block;padding:18px 0 22px}
+  .pub-cover {width:112px;float:left;margin:0 17px 14px 0}
+  .pub-cover > figure {border-width:4px}
+  .pub-cover b {font-size:14px;padding:8px 5px}
+  .pub-cover figcaption {font-size:9px;padding:6px 4px}
+  .pub-feature .pub-tag {font-size:11px;letter-spacing:.06em}
+  .pub-feature h3 {font-size:clamp(1.25rem,5vw,1.5rem)}
+  .pub-feature p:first-of-type {clear:both;text-wrap:balance}
+  .pub-feature h3 {display:flow-root}
+  .pub-actions {display:grid;grid-template-columns:1fr 1fr}
+  .pub-actions a {padding:8px 4px;font-size:.86rem}
+}
+@media(max-width:355px) {
+  .pub-cover {width:90px;margin-right:12px}
+  .pub-cover b {font-size:11px}
+  .pub-cover figcaption {font-size:8px}
+  .pub-feature .pub-tag {font-size:10px}
+}
+@media print {.pub-actions,.pub-cover {display:none}.collection li.pub-feature {display:block}}

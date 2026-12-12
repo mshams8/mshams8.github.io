@@ -24,7 +24,8 @@ GROUPS = {
     "Books": ("Book",),
     "Journal and magazine articles": ("Journal article", "Magazine article"),
     "Conference papers": ("Conference paper",),
-    "Book chapter and thesis": ("Book chapter", "Doctoral thesis"),
+    "Book chapters": ("Book chapter",),
+    "Doctoral thesis": ("Doctoral thesis",),
     "Accepted manuscripts and preprints": ("Accepted manuscript", "Preprint"),
     "Patent applications": ("Patent application",),
 }
@@ -180,6 +181,32 @@ def program_context(slug):
         return ""
     return "<section><h2>Engineering context</h2>"+portfolio.links(matches+topics)+"</section>"
 
+def featured_book(r):
+    slug = esc(r["slug"])
+    doi = esc(r["doi"])
+    return f"""<li class="pub-feature" data-keywords="{esc(' '.join(r['authors']))} {doi} Book {r['year']}">
+  <a class="pub-cover" href="{slug}.html" aria-label="View Data Center Grid Integration book details">
+    <figure>
+      <b>Data Center<br>Grid Integration</b>
+      <img src="../assets/campus-cutaway.webp" alt="Data center cutaway showing the grid intake, UPS, server racks, rooftop cooling and standby generators." width="1536" height="1024">
+      <figcaption>Mohamed Shamseldein</figcaption>
+    </figure>
+  </a>
+  <div class="pub-feature-copy">
+    <div class="pub-tag">Featured book · {r['year']}</div>
+    <h3><a href="{slug}.html">{esc(r['title'])}</a></h3>
+    <p>Edition {learning.BOOK_ED} · {learning.PAGES} pages · {learning.EXPERIMENTS}&nbsp;interactive&nbsp;experiments · Free access</p>
+    <p class="pub-doi"><a href="https://doi.org/{doi}" data-goatcounter-click="current-archive">DOI {doi}</a></p>
+    <div class="pub-actions">
+      <a href="{learning.B}" data-goatcounter-click="book-open">Read book</a>
+      <a href="{learning.B}Data-Center-Grid-Integration.pdf" data-goatcounter-click="book-pdf" download>Download PDF</a>
+      <a href="{learning.C}" data-goatcounter-click="course-open">Interactive course</a>
+      <a href="{slug}.html#cite" data-goatcounter-click="book-cite">Cite</a>
+    </div>
+  </div>
+</li>"""
+
+
 def catalogue(records):
     groups, options = [], []
     for group,kinds in GROUPS.items():
@@ -188,6 +215,9 @@ def catalogue(records):
         options.append(f'<option>{esc(group)}</option>')
         rows = []
         for r in items:
+            if r["slug"] == learning.PAPER:
+                rows.append(featured_book(r))
+                continue
             subtitle = r["source"]
             if r["kind"] in ("Accepted manuscript", "Preprint", "Patent application"):
                 subtitle = r["kind"] + " · " + subtitle
@@ -201,12 +231,12 @@ def catalogue(records):
                    "url":BASE+"publications/","mainEntity":{"@type":"ItemList","itemListElement":[
                        {"@type":"ListItem","position":i,"url":url(r),"name":r["title"]}
                        for i,r in enumerate(records,1)]}})
-    head += '\n<script defer src="../assets/catalogue.js"></script>'
+    head += '\n<link rel="stylesheet" href="../assets/featured-book.css"><script defer src="../assets/catalogue.js"></script>'
     body = f"""
 <div class="catalogue">
 <h1>Publications</h1>
 <div class="library-links">
-  <a href="../downloads/Mohamed-Shamseldein-Publications.txt?v=20261207" data-goatcounter-click="download-publications" download>Download publication list</a>
+  <a href="../downloads/Mohamed-Shamseldein-Publications.txt?v=20261212" data-goatcounter-click="download-publications" download>Download publication list</a>
   <a href="https://scholar.google.com/citations?user=W94On5EAAAAJ&amp;hl=en">Google Scholar ↗</a>
 </div>
 <div id="filters" hidden>
