@@ -58,6 +58,8 @@ LABS.update({
 study_chapter={14:4,15:4,16:6,17:3,18:5,19:8}
 LABS.update({20: ('', 'dc-hold-up', 'How long can the DC link support the PSU?', 'Change DC capacitance and load to compare stored energy and hold-up time.'), 21: ('', 'sampled-spectrum', 'Which oscillation survives the reporting rate?', 'Adjust the signal and reporting rate to see the observed frequency.'), 22: ('', 'weak-grid', 'When does a steady-state voltage solution disappear?', 'Compare the voltage solutions as the loading changes.'), 23: ('', 'frequency-response', 'How fast does frequency rise after demand falls?', 'Explore the initial frequency response to an imbalance.'), 24: ('', 'risk-deferral', 'How much delivery risk can a deferral tolerate?', 'Test how delivery probability changes the value of deferral.')})
 workbench_chapter={20: 2, 21: 4, 22: 5, 23: 3, 24: 12}
+LABS.update({25: ('', 'import-recovery', 'Why charge a battery after a voltage dip?', 'Compare the grid meter with and without charging while the UPS returns.'), 26: ('', 'voltage-fluctuation', 'Does a voltage swing predict flicker?', 'Change repetition frequency and grid strength. Decide which measurement is still needed.'), 27: ('', 'storage-coordination', 'Can two storage devices amplify a swing?', 'Share a command between a battery and a fast buffer, then introduce delay.')})
+workbench_chapter.update({25:3,26:4,27:6})
 # A related exercise is an instructional analogy, not a replication of a paper.
 LINKS={
 'centralized-ups-control':(3,'kATOO9KGCEo'),'data-centre-frequency-response':(7,'kATOO9KGCEo'),
