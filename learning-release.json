@@ -1,14 +1,14 @@
 {
-  "book": "2.0",
-  "course": "2.3",
-  "doi": "10.5281/zenodo.25026207",
+  "book": "2.1",
+  "course": "2.4",
+  "doi": "10.5281/zenodo.25118687",
   "archive": {
-    "edition": "1.13",
-    "doi": "10.5281/zenodo.24990934"
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25026207"
   },
   "status": "published",
-  "date": "2026-12-09",
-  "course_date": "2026-12-09",
+  "date": "2026-12-12",
+  "course_date": "2026-12-12",
   "pages": 134,
   "chapters": 13,
   "lessons": 13,
