@@ -61,6 +61,8 @@ LABS.update({20: ('', 'dc-hold-up', 'How long can the DC link support the PSU?',
 workbench_chapter={20: 2, 21: 4, 22: 5, 23: 3, 24: 12}
 LABS.update({25: ('', 'import-recovery', 'Why charge a battery after a voltage dip?', 'Compare the grid meter with and without charging while the UPS returns.'), 26: ('', 'voltage-fluctuation', 'Does a voltage swing predict flicker?', 'Change repetition frequency and grid strength. Decide which measurement is still needed.'), 27: ('', 'storage-coordination', 'Can two storage devices amplify a swing?', 'Share a command between a battery and a fast buffer, then introduce delay.')})
 workbench_chapter.update({25:3,26:4,27:6})
+LABS.update({28: ('', 'ohio-dips', 'Why did two Ohio sites respond differently?', 'Compare three Ohio field events and change the timing of a simulated dip counter.'), 29: ('', 'recovery-clock', 'When does the recovery clock start?', 'Distinguish retained power from recovery after voltage returns to normal.'), 30: ('', 'shared-connection', 'Could a campus become a power exporter?', 'Test loss of load, loss of generation and battery limits behind one meter.')})
+workbench_chapter.update({28:3,29:5,30:9})
 # A related exercise is an instructional analogy, not a replication of a paper.
 LINKS={
 'centralized-ups-control':(3,'kATOO9KGCEo'),'data-centre-frequency-response':(7,'kATOO9KGCEo'),
