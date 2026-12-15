@@ -46,8 +46,9 @@ def header(path):
         <summary{current("Learning")}>Learning</summary>
         <div>
           <a href="{root}learn/" data-goatcounter-click="learning-home">Learning overview</a>
-          <a href="{BOOK}" data-goatcounter-click="book-open">Interactive book</a>
-          <a href="{BOOK}course/" data-goatcounter-click="course-open">Interactive course</a>
+          <a href="{BOOK}" data-goatcounter-click="book-open">Read the book</a>
+          <a href="{BOOK}course/" data-goatcounter-click="course-open">Explore the course</a>
+          <a href="{BOOK}teach/" data-goatcounter-click="teach-open">Teach</a>
           <a href="{root}learn/#courses">All courses</a>
           <a href="{root}learn/#experiments">Engineering labs</a>
           <a href="{root}learn/#lab">Grid connection lab</a>
