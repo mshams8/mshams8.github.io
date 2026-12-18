@@ -63,6 +63,8 @@ LABS.update({25: ('', 'import-recovery', 'Why charge a battery after a voltage d
 workbench_chapter.update({25:3,26:4,27:6})
 LABS.update({28: ('', 'ohio-dips', 'Why did two Ohio sites respond differently?', 'Compare three Ohio field events and change the timing of a simulated dip counter.'), 29: ('', 'recovery-clock', 'When does the recovery clock start?', 'Distinguish retained power from recovery after voltage returns to normal.'), 30: ('', 'shared-connection', 'Could a campus become a power exporter?', 'Test loss of load, loss of generation and battery limits behind one meter.')})
 workbench_chapter.update({28:3,29:5,30:9})
+LABS.update({31: ('', 'impedance-scan', 'When can converter controls destabilize the bus?', 'Predict whether bypass will change damping. Sweep the same bus with two assumed load admittances, then change grid strength.'), 32: ('', 'model-holdout', 'Can a model fitted to one dip predict another?', 'Start with the 200 ms calibration dip. Predict the 400 ms holdout before opening it. Compare two simplified recovery rules against a balanced averaged EMT reference.'), 33: ('', 'ringdown', 'Forced oscillation or negative damping?', 'A large oscillation can occur even with positive damping. Turn off a sinusoidal input and inspect the next two seconds.'), 34: ('', 'cooling-shift', 'How long can cooling demand be reduced?', 'Reduce cooling power at a 100 MW campus. Check both the temperature during dispatch and the import peak needed to remove stored heat.')})
+workbench_chapter.update({31:4,32:8,33:4,34:7})
 # A related exercise is an instructional analogy, not a replication of a paper.
 LINKS={
 'centralized-ups-control':(3,'kATOO9KGCEo'),'data-centre-frequency-response':(7,'kATOO9KGCEo'),
