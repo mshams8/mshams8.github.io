@@ -6,6 +6,7 @@ import build_learning as learning
 import build_portfolio as portfolio
 from pathlib import Path
 import site_header
+import publication_links
 from shutil import copyfile
 
 BASE = "https://mshams8.github.io/"
@@ -236,7 +237,7 @@ def catalogue(records):
 <div class="catalogue">
 <h1>Publications</h1>
 <div class="library-links">
-  <a href="../downloads/Mohamed-Shamseldein-Publications.txt?v=20261212" data-goatcounter-click="download-publications" download>Download publication list</a>
+  <a href="../downloads/Mohamed-Shamseldein-Publications.txt?v={publication_links.publication_date():%Y%m%d}" data-goatcounter-click="download-publications" download>Download publication list</a>
   <a href="https://scholar.google.com/citations?user=W94On5EAAAAJ&amp;hl=en">Google Scholar ↗</a>
 </div>
 <div id="filters" hidden>
@@ -262,6 +263,7 @@ if __name__ == "__main__":
             copyfile(DIST / "downloads" / record["pdf"], PUB / record["pdf"])
         write(PUB / (record["slug"] + ".html"), detail(record))
     write(PUB / "index.html", catalogue(RECORDS))
+    publication_links.sync(write=True)
     urls = [BASE, BASE+"publications/", BASE+"learn/", BASE+"learn/videos.html"] + [url(r) for r in RECORDS]
     # Include one URL per public full-text file, using the Scholar citation URL.
     urls.extend(program_urls)

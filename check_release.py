@@ -7,6 +7,8 @@ from bs4 import BeautifulSoup as Soup
 import requests
 from build_learning import BASE,B,C,LABS,LINKS,VIDEOS,lab,source,D,ARCHIVE,watch,BOOK_STEM,COURSE_STEM,RELEASE
 from build_publications import RECORDS
+import publication_links
+publication_links.sync()
 dist=Path(__file__).parent/'dist'
 siteurls={x.text for x in ET.parse(dist/'sitemap.xml').iter() if x.tag.endswith('}loc')}
 assert {x.text for x in ET.parse(dist/'sitemap-index.xml').iter() if x.tag.endswith('}loc')}=={BASE+'sitemap.xml',B+'sitemap.xml'}
