@@ -50,14 +50,6 @@ h1.hero-name span{font-family:var(--sans);font-size:13px;line-height:1.6;letter-
 .footer-meta a{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
 .site-footer{display:block}
 .footer-disclaimer{max-width:850px;line-height:1.7;padding-top:16px}
-.featured-paper{display:grid;grid-template-columns:220px 1fr;gap:45px;padding-block:38px;border-bottom:1px solid var(--line)}
-.featured-paper-label .eyebrow{margin-bottom:12px}
-.featured-paper-label>p:last-child{font-size:13px;color:var(--muted);margin-top:0}
-.featured-paper h2{font-family:var(--serif);font-size:27px;line-height:1.3;letter-spacing:-.4px}
-.featured-paper h2 a:hover{text-decoration:underline;text-underline-offset:4px}
-.featured-paper h2 .icon{width:19px;height:19px}
-.featured-paper-content>p{font-size:15px;color:var(--text);margin-top:14px;max-width:750px}
-.featured-paper .text-link{margin-top:14px;min-height:44px}
 .about-profile{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
 .about-portrait{display:block;width:clamp(208px,19vw,256px);max-width:100%;height:auto;aspect-ratio:1;border-radius:6px}
 @media(max-width:600px){
@@ -67,5 +59,45 @@ h1.hero-name span{font-family:var(--sans);font-size:13px;line-height:1.6;letter-
   .about-portrait{width:100%}
 }
 @media print{.about-portrait{width:135px}}
-@media(max-width:980px){.featured-paper{grid-template-columns:150px 1fr;gap:28px}.featured-paper h2{font-size:25px}}
-@media(max-width:600px){.featured-paper{grid-template-columns:1fr;gap:18px;padding-block:30px}.featured-paper h2{font-size:24px}.footer-meta{flex-wrap:wrap;gap:10px}.footer-meta>p:first-child{width:100%}.footer-disclaimer{font-size:12px}}
+@media(max-width:600px){.footer-meta{flex-wrap:wrap;gap:10px}.footer-meta>p:first-child{width:100%}.footer-disclaimer{font-size:12px}}
+
+/* Home page: the current edition, field cases and selected research. */
+#book .routebox, #book .routepack {max-width:none; margin-inline:0}
+#book .routepack {padding:0; margin-block:1.75rem 0}
+#book #nerc-talk {display:flex; align-items:baseline; flex-wrap:wrap; gap:0 1.25rem; line-height:1.5}
+#nerc-talk strong {color:var(--teal)}
+#nerc-talk a {display:inline-block; padding-block:.6rem}
+#research {border-top:1px solid var(--line)}
+.research-highlights {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1.2rem,2.5vw,2.5rem);
+  margin:1.6rem 0 2.5rem;
+}
+.research-highlights article {display:flex; flex-direction:column; align-items:flex-start}
+.research-highlights img {display:block; width:100%; height:auto; border-radius:8px}
+.research-highlights h3 {
+  font:normal clamp(1.45rem,2vw,1.85rem)/1.16 var(--serif);
+  text-wrap:balance; letter-spacing:-.025em; margin:1.1rem 0 .7rem;
+}
+.research-highlights h3 a {display:block; min-height:44px}
+.research-highlights h3 a:hover {text-decoration:underline; text-underline-offset:.14em}
+.research-highlights p {color:var(--text); line-height:1.55; margin-bottom:.55rem}
+.research-highlights .paper-link {
+  display:inline-flex; align-items:center; gap:.6rem; min-height:44px;
+  margin-top:auto; color:#005a56; font-weight:600; text-decoration:underline;
+  text-underline-offset:.23em;
+}
+.research-highlights .paper-link:hover {text-decoration-thickness:2px}
+#research .areas-heading {margin-bottom:1rem}
+@media (min-width:761px) {
+  @supports (grid-template-rows:subgrid) {
+    .research-highlights article {display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; justify-items:start}
+  }
+}
+@media (max-width:760px) {
+  .research-highlights {grid-template-columns:1fr; gap:1.45rem; margin-bottom:1.8rem}
+  .research-highlights article+article {border-top:1px solid var(--line); padding-top:1.45rem}
+  .research-highlights h3 {font-size:1.65rem}
+  .research-highlights img {max-width:440px; align-self:center}
+}
