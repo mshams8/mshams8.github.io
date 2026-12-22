@@ -1,14 +1,14 @@
 Mohamed Shamseldein — Publications and Research Outputs
-Updated December 21, 2026
+Updated December 22, 2026
 
 Book and companion course
 
-[B2] M. Shamseldein, Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks, illustrated web edition 2.4, 166 pages, 2026.
-https://doi.org/10.5281/zenodo.25489257
+[B2] M. Shamseldein, Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks, illustrated web edition 2.5, 160 pages, 2026.
+https://doi.org/10.5281/zenodo.25516140
 Edition, DOI and citation files — https://mshams8.github.io/publications/data-center-grid-integration.html#cite
 Read online — https://mshams8.github.io/data-center-grid-integration/
 
-[E1] M. Shamseldein, Data Center Grid Integration, self-paced online course, edition 2.7, with 38 interactive experiments and Python calculations.
+[E1] M. Shamseldein, Data Center Grid Integration, self-paced online course, edition 2.7, with 40 interactive experiments and Python calculations.
 https://mshams8.github.io/data-center-grid-integration/course/
 
 Published journal and magazine articles

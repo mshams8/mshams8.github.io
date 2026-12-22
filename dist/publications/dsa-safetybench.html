@@ -1,88 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems | Mohamed Shamseldein</title>
-<meta name="description" content="A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment.">
-<link rel="canonical" href="https://mshams8.github.io/publications/dsa-safetybench.html">
-<meta property="og:title" content="DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems">
-<meta property="og:description" content="A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment.">
-<meta property="og:url" content="https://mshams8.github.io/publications/dsa-safetybench.html">
-<meta property="og:image" content="https://mshams8.github.io/assets/campus-cutaway.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:type" content="article">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=20261031-3">
-<link rel="stylesheet" href="../assets/publications.css">
-<link rel="stylesheet" href="../assets/learning.css?v=1">
-<meta name="citation_title" content="DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems">
-<meta name="citation_author" content="Mohamed Shamseldein">
-<meta name="citation_publication_date" content="2026">
-<meta name="citation_language" content="en">
-<meta name="citation_journal_title" content="Energy and AI">
-<meta name="citation_volume" content="25">
-<meta name="citation_doi" content="10.1016/j.egyai.2026.100811">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","url":"https://mshams8.github.io/publications/dsa-safetybench.html","name":"DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems","headline":"DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems","inLanguage":"en","description":"A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment.","creativeWorkStatus":"Published","author":[{"@type":"Person","name":"Mohamed Shamseldein","@id":"https://mshams8.github.io/#author","url":"https://mshams8.github.io/"}],"sameAs":"https://doi.org/10.1016/j.egyai.2026.100811","datePublished":"2026","isPartOf":{"@type":"Periodical","name":"Energy and AI"},"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1016/j.egyai.2026.100811"}}</script>
-<script defer src="../assets/statistics.js?v=2"></script>
-<link rel="stylesheet" href="../assets/navigation.css"><script defer src="../assets/navigation.js"></script></head>
+<meta content="A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment." name="description"/>
+
+<meta content="DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems" property="og:title"/>
+<meta content="A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment." property="og:description"/>
+<meta content="https://mshams8.github.io/publications/dsa-safetybench.html" property="og:url"/>
+<meta content="https://mshams8.github.io/assets/campus-cutaway.webp" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="article" property="og:type"/>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/styles.css?v=20261031-3" rel="stylesheet"/>
+<link href="../assets/publications.css" rel="stylesheet"/>
+<link href="../assets/learning.css?v=1" rel="stylesheet"/>
+
+
+
+
+
+
+
+
+<link href="../assets/navigation.css" rel="stylesheet"/><script defer="" src="../assets/navigation.js"></script><link href="https://mshams8.github.io/publications/dsa-safetybench.html" rel="canonical"/><meta content="DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems" name="citation_title"/><meta content="Mohamed Shamseldein" name="citation_author"/><meta content="2026" name="citation_publication_date"/><meta content="en" name="citation_language"/><meta content="Energy and AI" name="citation_journal_title"/><meta content="25" name="citation_volume"/><meta content="10.1016/j.egyai.2026.100811" name="citation_doi"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","url":"https://mshams8.github.io/publications/dsa-safetybench.html","name":"DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems","headline":"DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems","inLanguage":"en","description":"A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment.","creativeWorkStatus":"Published","author":[{"@type":"Person","name":"Mohamed Shamseldein","@id":"https://mshams8.github.io/#author","url":"https://mshams8.github.io/"}],"sameAs":"https://doi.org/10.1016/j.egyai.2026.100811","datePublished":"2026","isPartOf":{"@type":"Periodical","name":"Energy and AI"},"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1016/j.egyai.2026.100811"}}</script><script defer="" src="../assets/statistics.js?v=2"></script></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="ms-header">
-  <div class="ms-bar">
-    <a class="ms-name" href="../" aria-label="Mohamed Shamseldein, home"><span class="ms-mark" aria-hidden="true">MS<span>.</span></span><span>Mohamed Shamseldein</span></a>
-    <button class="ms-menu" type="button" aria-expanded="false" aria-controls="ms-links" hidden><span>Menu</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
-    <nav id="ms-links" aria-label="Main navigation">
-      <details>
-        <summary>About</summary>
-        <div>
-          <a href="../#about">About Mohamed</a>
-          <a href="../professional/experience.html">Professional experience</a>
-          <a href="../professional/speaking.html#awards">Awards and recognition</a>
-          <a href="../#downloads">Résumé and CV</a>
-        </div>
-      </details>
-      <a href="../research/">Research</a>
-      <a href="../publications/" aria-current="location">Publications</a>
-      <details>
-        <summary>Learning</summary>
-        <div>
-          <a href="../learn/" data-goatcounter-click="learning-home">Learning overview</a>
-          <a href="https://mshams8.github.io/data-center-grid-integration/" data-goatcounter-click="book-open">Read the book</a>
-          <a href="https://mshams8.github.io/data-center-grid-integration/course/" data-goatcounter-click="course-open">Explore the course</a>
-          <a href="https://mshams8.github.io/data-center-grid-integration/teach/" data-goatcounter-click="teach-open">Teach</a>
-          <a href="../learn/#courses">All courses</a>
-          <a href="../learn/#experiments">Engineering labs</a>
-          <a href="../learn/#lab">Grid connection lab</a>
-          <a href="../topics/">Technical guides</a>
-          <a href="../learn/videos.html">Video library</a>
-        </div>
-      </details>
-      <a href="../professional/speaking.html">Speaking</a>
-      <a href="../#contact">Contact</a>
-    </nav>
-    <a class="ms-book" href="https://mshams8.github.io/data-center-grid-integration/" data-goatcounter-click="book-open">Free book <span aria-hidden="true">↗</span></a>
-  </div>
+<div class="ms-bar">
+<a aria-label="Mohamed Shamseldein, home" class="ms-name" href="../"><span aria-hidden="true" class="ms-mark">MS<span>.</span></span><span>Mohamed Shamseldein</span></a>
+<button aria-controls="ms-links" aria-expanded="false" class="ms-menu" hidden="" type="button"><span>Menu</span><svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="21"><path d="M3 5h18M3 12h18M3 19h18"></path></svg></button>
+<nav aria-label="Main navigation" id="ms-links">
+<details>
+<summary>About</summary>
+<div>
+<a href="../#about">About Mohamed</a>
+<a href="../professional/experience.html">Professional experience</a>
+<a href="../professional/speaking.html#awards">Awards and recognition</a>
+<a href="../#downloads">Résumé and CV</a>
+</div>
+</details>
+<a href="../research/">Research</a>
+<a aria-current="location" href="../publications/">Publications</a>
+<details>
+<summary>Learning</summary>
+<div>
+<a data-goatcounter-click="learning-home" href="../learn/">Learning overview</a>
+<a data-goatcounter-click="book-open" href="/data-center-grid-integration/">Read the book</a>
+<a data-goatcounter-click="course-open" href="/data-center-grid-integration/course/">Explore the course</a>
+<a data-goatcounter-click="teach-open" href="/data-center-grid-integration/teach/">Teach</a>
+<a href="../learn/#courses">All courses</a>
+<a href="../learn/#experiments">Engineering labs</a>
+<a href="../learn/#lab">Grid connection lab</a>
+<a href="../topics/">Technical guides</a>
+<a href="../learn/videos.html">Video library</a>
+</div>
+</details>
+<a href="../professional/speaking.html">Speaking</a>
+<a href="../#contact">Contact</a>
+</nav>
+<a class="ms-book" data-goatcounter-click="book-open" href="/data-center-grid-integration/">Free book <span aria-hidden="true">↗</span></a>
+</div>
 </header>
 <main class="library-wrap" id="main" tabindex="-1">
-
 <article class="study">
-  <p class="eyebrow">Journal article · 2026</p>
-  <h1>DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems</h1>
-  <p class="byline">Mohamed Shamseldein</p>
-  <p class="venue">Energy and AI</p>
-  <div class="source-links"><a class="button button-dark" href="https://doi.org/10.1016/j.egyai.2026.100811" data-goatcounter-click="source-dsa-safetybench">View publication</a></div>
-  <section><h2>Research summary</h2><p>A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment.</p></section>
-  <section class="citation"><h2>Citation</h2><p>M. Shamseldein, &quot;DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems,&quot; Energy and AI, vol. 25, article 100811, 2026.</p><p class="identifier">DOI 10.1016/j.egyai.2026.100811</p></section>
-  <section class="related-study"><h2>Explore the engineering question</h2><p>These resources explain related concepts. The teaching examples use their own assumptions.</p><div><a class="under" href="https://www.youtube.com/watch?v=musX54OY90g" data-goatcounter-click="video-musX54OY90g">Watch · Can We Trust AI to Control the Power Grid?</a><a class="under" href="https://mshams8.github.io/data-center-grid-integration/chapter-09.html" data-goatcounter-click="book-chapter-09">Read Chapter 9 · Operating decisions</a></div></section>
-  <section><h2>Engineering context</h2><ul class="route-list"><li><a href="../research/ai-for-power-systems.html">AI for power systems</a></li></ul></section>
-  <a class="secondary-link" href="./">← Browse all publications</a>
+<p class="eyebrow">Journal article · 2026</p>
+<h1>DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems</h1>
+<p class="byline">Mohamed Shamseldein</p>
+<p class="venue">Energy and AI</p>
+<div class="source-links"><a class="button button-dark" data-goatcounter-click="source-dsa-safetybench" href="https://doi.org/10.1016/j.egyai.2026.100811">View publication</a></div>
+<section><h2>Research summary</h2><p>A model that labels an insecure operating point as safe can mislead an operator. This benchmark evaluates how machine-learning methods handle such errors in dynamic security assessment.</p></section>
+<section class="citation"><h2>Citation</h2><p>M. Shamseldein, "DSA-SafetyBench: A safety-aware benchmark for artificial-intelligence-based dynamic security assessment in energy systems," Energy and AI, vol. 25, article 100811, 2026.</p><p class="identifier">DOI 10.1016/j.egyai.2026.100811</p></section>
+<section class="related-study"><h2>Explore the engineering question</h2><p>These resources explain related concepts. The teaching examples use their own assumptions.</p><div><a class="under" data-goatcounter-click="video-musX54OY90g" href="https://www.youtube.com/watch?v=musX54OY90g">Watch · Can We Trust AI to Control the Power Grid?</a><a class="under" data-goatcounter-click="book-chapter-09" href="/data-center-grid-integration/chapter-09.html">Read Chapter 9 · Operating decisions</a></div></section>
+<section><h2>Engineering context</h2><ul class="route-list"><li><a href="../research/ai-for-power-systems.html">AI for power systems</a></li></ul></section>
+<a class="secondary-link" href="./">← Browse all publications</a>
 </article>
 </main>
 <footer class="library-wrap library-footer">
-  <a href="../">Home</a><a href="../#contact">Contact</a>
-  <a href="../downloads/Mohamed-Shamseldein-Academic-CV.pdf?v=20261207" data-goatcounter-click="download-academic-cv" download>Academic CV</a>
-  <a href="../#site-statistics" class="stats-info" hidden>Visitor privacy</a>
+<a href="../">Home</a><a href="../#contact">Contact</a>
+<a data-goatcounter-click="download-academic-cv" download="" href="../downloads/Mohamed-Shamseldein-Academic-CV.pdf?v=20261207">Academic CV</a>
+<a class="stats-info" hidden="" href="../#site-statistics">Visitor privacy</a>
 </footer>
 </body>
 </html>
