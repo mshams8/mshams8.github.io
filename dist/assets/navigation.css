@@ -3,7 +3,7 @@
   --nav-ink: #102c3a;
   --nav-accent: #08625b;
   --nav-line: #d3e1dc;
-  position: sticky;
+  position: relative;
   top: 0;
   z-index: 18;
   background: #fafbf8;
@@ -99,7 +99,7 @@ body .skip:focus,body .skip-link:focus {position:fixed;z-index:30}
 .ms-header + main > .hero .hero-grid {padding-top:clamp(24px,3vw,42px)}
 .ms-header + main:has(> .intro) {padding-top:clamp(24px,3vw,42px)}
 .library-wrap .catalogue h1 {font-size:clamp(2.5rem,5vw,3.8rem)}
-@media(max-width:66rem) {
+@media(max-width:46rem) {
   .ms-bar {padding:0 4vw;min-height:66px;gap:12px;flex-wrap:wrap}
   .ms-header .ms-menu:not([hidden]) {
     display:flex;order:3;gap:7px;justify-content:center;

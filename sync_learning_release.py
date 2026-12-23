@@ -19,7 +19,7 @@ def release_data(read):
     if course.get("archive_doi") != book.get("edition_doi"):
         raise ValueError("Book and course must reference the same deposited archive")
     from pypdf import PdfReader
-    pages = len(PdfReader(io.BytesIO(read("Data-Center-Grid-Integration.pdf"))).pages)
+    pages = len(PdfReader(io.BytesIO(read(book["reader_pdf"]))).pages)
     with ZipFile(io.BytesIO(read("assets/Python-experiments.zip"))) as archive:
         scripts = {Path(p).name: archive.read(p) for p in archive.namelist() if p.endswith(".py")}
     editions = {

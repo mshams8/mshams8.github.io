@@ -3,7 +3,7 @@
   const menu = header.querySelector('.ms-menu');
   const nav = header.querySelector('nav');
   const groups = [...nav.querySelectorAll('details')];
-  const small = window.matchMedia('(max-width: 66rem)');
+  const small = window.matchMedia('(max-width: 46rem)');
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
 
@@ -49,9 +49,9 @@
   const items = [...nav.children].map(el => el.querySelector('summary') || el);
   const links = Object.fromEntries(items.map(el => [el.textContent, el]));
   const sections = {book:'Learning','featured-paper':'Research',about:'About',
-    research:'Research',publications:'Publications',downloads:'About',contact:'Contact'};
+    research:'Research',publications:'Publications',downloads:'Contact',contact:'Contact'};
   function highlight() {
-    const marker = header.getBoundingClientRect().bottom + 85;
+    const marker = 130;
     let current;
     for (const [id,label] of Object.entries(sections)) {
       if (document.getElementById(id)?.getBoundingClientRect().top <= marker) current = label;
@@ -74,3 +74,13 @@
   window.addEventListener('load', schedule);
   highlight();
 })();
+
+for (const button of document.querySelectorAll('.copy-cite')) {
+ button.hidden=false;
+ button.onclick=async()=>{
+   const p=button.closest('.citation').querySelector('p');
+   try {await navigator.clipboard.writeText([...p.parentElement.querySelectorAll(':scope > p')].map(el=>el.textContent.trim()).join(' '));button.textContent='Copied';}
+   catch {getSelection().selectAllChildren(p); button.textContent='Selected · copy manually'}
+   setTimeout(()=>button.textContent='Copy citation',3000);
+ };
+}
