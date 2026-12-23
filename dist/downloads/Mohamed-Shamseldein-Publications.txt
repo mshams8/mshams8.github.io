@@ -76,7 +76,8 @@ https://doi.org/10.1016/j.ijepes.2026.112287
 https://doi.org/10.1049/stg2.70090
 
 [J23] M. Shamseldein, "Solver-Consistent Neural Surrogate for EMT Grade LVRT Margin Screening of Inverter Dominated Large-Load Interconnections," Journal of Modern Power Systems and Clean Energy, early access, pp. 1–11, November 6, 2026.
-https://doi.org/10.35833/MPCE.2026.000612
+DOI: 10.35833/MPCE.2026.000612
+https://ieeexplore.ieee.org/document/11781214/
 
 Accepted manuscripts
 
