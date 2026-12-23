@@ -1,0 +1,24 @@
+# Mohamed Shamseldein
+
+> Power systems research and teaching on data center grid integration, reliability and affordability.
+
+## Research and teaching
+
+- [Author](https://mshams8.github.io/)
+- [Research](https://mshams8.github.io/research/)
+- [Publications](https://mshams8.github.io/publications/)
+- [Learning resources](https://mshams8.github.io/learn/)
+- [Book 2.6](https://mshams8.github.io/data-center-grid-integration/)
+- [Course 2.9](https://mshams8.github.io/data-center-grid-integration/course/)
+- [Archived book and course](https://doi.org/10.5281/zenodo.25557620)
+- [Structured publication and lesson index](https://mshams8.github.io/data-center-grid-integration/agent-index.json)
+
+## Online supplements
+
+- [25 engineering questions and sources](https://mshams8.github.io/data-center-grid-integration/questions/index.md)
+- [40 worked experiments](https://mshams8.github.io/data-center-grid-integration/experiments/)
+- [Inputs, outputs, code links and limitations](https://mshams8.github.io/data-center-grid-integration/experiments/index.json)
+- [Connection requirements and official sources](https://mshams8.github.io/data-center-grid-integration/requirements/compare/)
+- [Syllabus and sample assignment](https://mshams8.github.io/data-center-grid-integration/teach/syllabus.txt)
+
+Cite web additions by their page URLs. For rules, cite the relevant official instrument and confirm its scope and effective date. Teaching scenarios use illustrative inputs.

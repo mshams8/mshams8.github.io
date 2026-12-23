@@ -22,7 +22,7 @@ for f in html:
  assert not doc.select_one('meta[name=robots][content*=noindex]')
  for cutaway in doc.select('img[src$="campus-cutaway.webp"]'):
   assert 'cutaway' in cutaway.get('alt', '').casefold(), (f, 'Describe the campus cutaway in the image alternative')
-  caption = cutaway.find_parent('figure').find('figcaption')
+  caption = cutaway.find_parent('figure').select_one('figcaption, a[href*=Figure_1_1] > span')
   assert caption and 'power-path diagram' not in caption.get_text(' ', strip=True).casefold(), (f, 'Caption describes the previous schematic')
  names=[t['id'] for t in doc.select('[id]')]
  assert len(names)==len(set(names)),f;ids[path]=set(names)
@@ -59,7 +59,7 @@ for f in programs:
 for x in ['bib','ris','json']:
  book_text=(dist/f'downloads/{BOOK_STEM}.{x}').read_text('utf8')
  course_text=(dist/f'downloads/{COURSE_STEM}.{x}').read_text('utf8')
- assert B in book_text and ARCHIVE["doi"] not in book_text and RELEASE['book'] in book_text
+ assert B in book_text and (ARCHIVE["doi"] == D or ARCHIVE["doi"] not in book_text) and RELEASE['book'] in book_text
  assert C in course_text and RELEASE['course'] in course_text
  if D: assert D in book_text and D in course_text
 assert len(LABS)==RELEASE['experiments']
