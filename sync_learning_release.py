@@ -51,12 +51,24 @@ def main():
     advanced = {Path(e["python"]).stem for e in course["engineering_experiments"]}
     for name, data in scripts.items():
         path = Path(name)
-        _, _, suffix = path.stem.partition("-")
-        local = suffix + ".py" if suffix in advanced or (downloads / "python" / (suffix + ".py")).is_file() else name
-        (downloads / "python" / local).write_bytes(data)
+        number, _, suffix = path.stem.partition("-")
+        if not number.isdigit():
+            suffix = path.stem
+        # Preserve established chapter-based public filenames when lab numbers differ.
+        folder = downloads / "python"
+        choices = [folder / (suffix + ".py"), *folder.glob("[0-9][0-9]-" + suffix + ".py")]
+        targets = [item for item in choices if item.is_file()]
+        if len(targets) != 1:
+            raise ValueError(f"Check download mapping for {name}: {targets}")
+        dest = targets[0]
+        if dest.stem == "cooling-shift":
+            data = data.replace("°C".encode(), b"deg C")
+        if dest.read_bytes().replace(b"\r\n",b"\n") != data.replace(b"\r\n",b"\n"):
+            dest.write_bytes(data)
     SNAPSHOT.write_text(json.dumps(editions, indent=2) + "\n", encoding="utf8")
     print(editions)
 
 
 if __name__ == "__main__":
     main()
+
