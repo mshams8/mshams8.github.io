@@ -65,3 +65,9 @@ Keep the Google Search Console tag in dist/index.html. The site-wide sitemap ind
 Edit the four programs, nine technical notes and illustrative checks in `research_content.py`. The generator in `build_portfolio.py` uses the existing publication, video and laboratory identifiers. The homepage remains hand-maintained. The knowledge centre lives at `/learn/`.
 
 By default, `python build_publications.py` targets the published learning edition and the published requirements tracker, experiments and decision rubric. For an isolated coordinated book preview, use `python build_publications.py --next-learning` and `python check_portfolio.py --next-learning --chrome PATH_TO_CHROME`. That mode points to the public tracker plus the candidate labs index, model comparison and 300 MW capstone. Regenerate the default before a standalone portfolio release. Check `WEBSITE_QUALITY_REVIEW.md` for deployment and source-validation details.
+
+## Testing without traffic
+
+Use a local preview or an isolated browser profile for tests. Before opening other pages in a live review, load [review mode](https://mshams8.github.io/?qa=all) in that profile. This turns off both counters in the profile across the portfolio, book and course. Reload any tabs that were already open. Visit [resume counting](https://mshams8.github.io/?qa=0) when finished. For a single tab, append ?qa=1 (or &qa=1 after existing parameters). With storage disabled, apply the switch on each request. For automated runs also block external analytics requests. Avoid visiting archive downloads in repeated tests.
+
+The automatic checks exclude WebDriver, common headless and crawler signatures and embedded pages. As a fallback, six page loads within eight seconds in the same tab suspend counting from the sixth load until a minute of inactivity. This heuristic can miss unmarked tests or exclude rapid navigation.
