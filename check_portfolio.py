@@ -1,5 +1,6 @@
 """Exercise the teaching resources and dossier pages in an isolated headless browser."""
 import argparse
+from urllib.parse import urljoin
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import threading
@@ -26,10 +27,12 @@ def audit_html(next_learning):
             value = item.get("href",item.get("src","")).strip().lower()
             assert not value.startswith(("file:", "localhost", "http://", "c:\\", "d:\\")),(path,value)
     hub=BeautifulSoup((DIST/"learn/index.html").read_text(encoding="utf8"),"html.parser")
-    actual={x["href"] for x in hub.select("#resources a")}
-    assert set(targets.values())<=actual
+    base="https://mshams8.github.io/learn/"
+    actual={urljoin(base,x["href"]) for x in hub.select("main .paths a[href],main .route-list a[href],main #resources a[href]")}
+    expected={urljoin(base,url) for url in targets.values()}
+    assert expected<=actual,expected-actual
     opposite=set(public_targets(not next_learning).values())-set(targets.values())
-    assert not opposite.intersection(actual)
+    assert not {urljoin(base,u) for u in opposite}.intersection(actual)
     assert len(TOPICS)==9 and len(PROGRAMS)==4
 
 def main():

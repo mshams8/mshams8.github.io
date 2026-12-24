@@ -53,7 +53,7 @@ def document(title, desc, canonical, head, body):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{BASE}assets/campus-cutaway.webp">
+<meta property="og:image" content="{BASE}assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{BASE}assets/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="{'website' if canonical.endswith('/') else 'article'}">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">

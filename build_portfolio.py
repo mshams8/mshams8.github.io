@@ -37,7 +37,7 @@ def page(path, title, description, contents, kind="WebPage"):
 <title>{escape(title)} | Mohamed Shamseldein</title><meta name="description" content="{escape(description,quote=True)}">
 <link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}">
-<meta property="og:type" content="{'article' if kind == 'TechArticle' else 'website'}"><meta property="og:image" content="{SITE}assets/campus-cutaway.webp">
+<meta property="og:type" content="{'article' if kind == 'TechArticle' else 'website'}"><meta property="og:image" content="{SITE}assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{SITE}assets/social.jpg">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/portfolio.css"><script defer src="../assets/topics.js"></script>
 <script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace("<", chr(92)+"u003c")}</script><script defer src="../assets/statistics.js?v=2"></script>{site_header.assets(path)}</head>

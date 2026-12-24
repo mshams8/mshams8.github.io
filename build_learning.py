@@ -192,7 +192,7 @@ def learning_page(name,title,desc,main,graph):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Mohamed Shamseldein</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{path}"><meta property="og:url" content="{path}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{BASE}assets/campus-cutaway.webp"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{BASE}assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{BASE}assets/social.jpg"><meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/styles.css?v=20261031-3">
 <link rel="stylesheet" href="../assets/learning.css?v=2">
 <link rel="stylesheet" href="../assets/connection-lab.css?v=1"><script defer src="../assets/connection-lab.js?v=1"></script>

@@ -51,7 +51,10 @@ if (dashboard && location.protocol === 'https:' && location.hostname === 'mshams
         ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'],
         ['perplexity.ai', 'perplexity'], ['www.perplexity.ai', 'perplexity'],
         ['claude.ai', 'claude'], ['gemini.google.com', 'gemini'],
-        ['copilot.microsoft.com', 'copilot'], ['grok.com', 'grok']
+        ['copilot.microsoft.com', 'copilot'], ['grok.com', 'grok'],
+        ['deepseek.com', 'deepseek'], ['chat.deepseek.com', 'deepseek'],
+        ['kagi.com', 'kagi'], ['you.com', 'you'],
+        ['notebooklm.google.com', 'notebooklm'], ['phind.com', 'phind'], ['meta.ai', 'metaai']
       ]);
       try {
         const ref = new URL(document.referrer);
