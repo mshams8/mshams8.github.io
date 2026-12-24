@@ -8,9 +8,9 @@
 - [Research](https://mshams8.github.io/research/)
 - [Publications](https://mshams8.github.io/publications/)
 - [Learning resources](https://mshams8.github.io/learn/)
-- [Book 2.6](https://mshams8.github.io/data-center-grid-integration/)
-- [Course 2.9](https://mshams8.github.io/data-center-grid-integration/course/)
-- [Archived book and course](https://doi.org/10.5281/zenodo.25557620)
+- [Book 2.7](https://mshams8.github.io/data-center-grid-integration/)
+- [Course 2.10](https://mshams8.github.io/data-center-grid-integration/course/)
+- [Archived book and course](https://doi.org/10.5281/zenodo.25589123)
 - [Structured publication and lesson index](https://mshams8.github.io/data-center-grid-integration/agent-index.json)
 
 ## Online supplements
