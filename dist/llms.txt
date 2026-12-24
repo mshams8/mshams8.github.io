@@ -10,7 +10,7 @@
 - [Learning resources](https://mshams8.github.io/learn/)
 - [Book 2.8](https://mshams8.github.io/data-center-grid-integration/)
 - [Course 2.11](https://mshams8.github.io/data-center-grid-integration/course/)
-- [Online book and course](https://mshams8.github.io/data-center-grid-integration/)
+- [Archived book and course](https://doi.org/10.5281/zenodo.25593363)
 - [Structured publication and lesson index](https://mshams8.github.io/data-center-grid-integration/agent-index.json)
 
 ## Online supplements

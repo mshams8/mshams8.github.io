@@ -4,7 +4,7 @@ Updated December 23, 2026
 Book and companion course
 
 [B2] M. Shamseldein, Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks, illustrated web edition 2.8, 180 pages, 2026.
-https://mshams8.github.io/data-center-grid-integration/
+https://doi.org/10.5281/zenodo.25593363
 Editions and citation files — https://mshams8.github.io/publications/data-center-grid-integration.html#cite
 Read online — https://mshams8.github.io/data-center-grid-integration/
 
