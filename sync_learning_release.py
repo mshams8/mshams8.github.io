@@ -56,6 +56,9 @@ def main():
             suffix = path.stem
         # Preserve established chapter-based public filenames when lab numbers differ.
         folder = downloads / "python"
+        if name.endswith("-explorer.py"):
+            (folder / name).write_bytes(data)
+            continue
         choices = [folder / (suffix + ".py"), *folder.glob("[0-9][0-9]-" + suffix + ".py")]
         targets = [item for item in choices if item.is_file()]
         if len(targets) != 1:

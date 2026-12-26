@@ -93,7 +93,9 @@ def archive_link(label):
 def cite(course=False):
     f=COURSE_STEM if course else BOOK_STEM
     return ' '.join(a('../downloads/'+f+'.'+ext,label,f+'-'+ext,True) for ext,label in [('bib','BibTeX'),('ris','RIS'),('json','CSL JSON')])
+LABS.update({45: ('', '41-explorer', 'PERC1 and PERC2 recovery timers', 'Predict grid demand 300 ms after voltage recovery. Compare two simplified rules with the same dip and the same 80 MW UPS input and 20 MW cooling load.'), 46: ('', '42-explorer', 'Who supports the UPS DC link?', 'The UPS feeds 80 MW of IT equipment while 20 MW of cooling stays grid-fed. Follow the capacitor and battery during the first 2 ms of a dip on the 80 MVA rectifier base.'), 47: ('', '43-explorer', 'Reactive support during a voltage dip', 'Compare a static var compensator (SVC) with a static synchronous compensator (STATCOM) at their capacitive limits.'), 48: ('', '44-explorer', 'When does battery support end?', 'A battery energy storage system (BESS) supports a 100 MW site. Follow discharge, the reserve floor and recharge with 90% efficiency in each direction.'), 49: ('', '45-explorer', 'Grid-forming control at the current limit', 'A grid-forming (GFM) source initially delivers 80 MW on a 100 MVA base. Compare two ways of limiting active and reactive current.')})
 def lab(n):
+    if 45<=n<=49:return B+"models/"+str(n-4)+".html"
     if n in workbench_chapter:return B+'labs/bench.html?lab='+LABS[n][1]
     return C+LABS[n][0]+'.html#'+(LABS[n][1] if n in study_chapter else 'experiment')
 def source(n):return '../downloads/python/'+LABS[n][1]+'.py'

@@ -7,8 +7,8 @@ root=Path(__file__).resolve().parent/'dist'
 def render(index):
     items=json.loads(index.read_text('utf8'))
     legacy={lab(i):i for i in LABS}
-    assert len(items)==len(legacy)==40
-    result=['<details class="container" style="margin:1.25rem auto"><summary style="cursor:pointer;font-weight:650">Experiment directory and Python files · 40 labs</summary><p>Choose a worked guide, run a model in your browser or download its Python calculation. The numbers follow the course catalogue.</p><ol style="list-style:none;padding:0">']
+    assert len(items)==len(legacy)==45
+    result=['<details class="container" style="margin:1.25rem auto"><summary style="cursor:pointer;font-weight:650">Experiment directory and Python files · 45 labs</summary><p>Choose a worked guide, run a model in your browser or download its Python calculation. The numbers follow the course catalogue.</p><ol style="list-style:none;padding:0">']
     for j,item in enumerate(items,1):
         assert j==item['number']
         i=legacy[item['experiment']]

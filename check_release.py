@@ -53,7 +53,7 @@ for guarantee in range(41):
  rows=screen(105,40,guarantee,[70,80,90,100])
  assert rows==[(i,40-need,need,max(need-guarantee,0)) for i,need in enumerate([5,15,25,35])]
 for f in programs:
- x=subprocess.run([sys.executable,'-I',str(f)],capture_output=True,text=True,encoding='utf8',timeout=8)
+ x=subprocess.run([sys.executable,'-I','-X','utf8',str(f)],capture_output=True,text=True,encoding='utf8',timeout=8)
  assert x.returncode==0 and x.stdout.strip(),(f,x.stderr)
  if f.stem=='connection-40mw':assert '3 | 5 | 35 | 10' in x.stdout
 for x in ['bib','ris','json']:
