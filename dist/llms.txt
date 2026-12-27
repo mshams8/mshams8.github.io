@@ -24,3 +24,5 @@
 Cite web additions by their page URLs. For rules, cite the relevant official instrument and confirm its scope and effective date. Teaching scenarios use illustrative inputs.
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
+
+[Book 2.9 and Course 2.12 on Zenodo](https://doi.org/10.5281/zenodo.25683893)
