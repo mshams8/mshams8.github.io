@@ -8,8 +8,8 @@
 - [Research](https://mshams8.github.io/research/)
 - [Publications](https://mshams8.github.io/publications/)
 - [Learning resources](https://mshams8.github.io/learn/)
-- [Book 2.9](https://mshams8.github.io/data-center-grid-integration/)
-- [Course 2.12](https://mshams8.github.io/data-center-grid-integration/course/)
+- [Book 2.10](https://mshams8.github.io/data-center-grid-integration/)
+- [Course 2.13](https://mshams8.github.io/data-center-grid-integration/course/)
 - [Online book and course](https://mshams8.github.io/data-center-grid-integration/)
 - [Structured publication and lesson index](https://mshams8.github.io/data-center-grid-integration/agent-index.json)
 
@@ -25,4 +25,4 @@ Cite web additions by their page URLs. For rules, cite the relevant official ins
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-[Book 2.9 and Course 2.12 on Zenodo](https://doi.org/10.5281/zenodo.25683893)
+[Book 2.10 and Course 2.13 on Zenodo](https://doi.org/10.5281/zenodo.25688018)
