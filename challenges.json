@@ -3,17 +3,15 @@
     "opening",
     "Can both halls open together?",
     "Capacity",
-    "Hall A",
-    "Hall B",
-    "A station can import 96 MW at the meter. Existing customers need 24 MW at the evening peak. Two halls each request 38 MW, including cooling. The developer proposes staggering their work.",
-    "What can the utility offer at that peak under the signed controls?",
+    "The station’s 96 MW import limit covers both existing customers and the new halls. Neglect losses. Existing customers need 24 MW at the evening peak. Two halls each request 38 MW, including cooling. The developer proposes staggering their work.",
+    "Which option fits the station limit at that peak under the signed controls?",
     [
-      "Last month’s average",
-      "Average campus import was 48 MW. No maximum is recorded."
+      "Trial average",
+      "During a trial the two halls averaged 48 MW together. No maximum is recorded."
     ],
     [
       "Enforced schedule",
-      "The controls hold one hall at 31 MW whenever the other reaches 38 MW. The two modes cover all allowed peak operation."
+      "An interlock caps one hall at 38 MW and the other at 31 MW. The halls can swap limits without an overlap."
     ],
     [
       "Both halls at 38 MW",
@@ -30,9 +28,7 @@
     "recovery",
     "How much demand actually returned?",
     "Restoration",
-    "IT supply",
-    "Cooling",
-    "Before a dip the campus imported 120 MW. A contract requires at least 90% of that import by second 5, with battery charging excluded from qualifying demand. The meter reads 114 MW then.",
+    "Before a dip the campus imported 120 MW with no battery charging. At exactly 5 seconds after voltage recovery, the contract requires at least 90% of the original import, excluding battery charging. The meter reads 114 MW at that instant.",
     "What does the qualifying demand show?",
     [
       "Charger channel",
@@ -57,9 +53,7 @@
     "reserve",
     "Can the campus deliver a second call?",
     "Flexibility",
-    "Campus",
-    "Storage",
-    "The store begins with 10 MWh available above reserve at the AC meter. It must supply 12 MW for each of two 30-minute calls. Its converter can supply 15 MW. A charging window separates the calls.",
+    "The battery begins with 10 MWh available above reserve at the AC meter. It must supply 12 MW for each of two 30-minute calls. Its converter can supply 15 MW continuously. Assume no other use of stored energy. A charging window separates the calls.",
     "How much energy is still available above reserve after both calls?",
     [
       "Converter specification",
@@ -84,8 +78,6 @@
     "voltage",
     "Which setting crosses the voltage floor?",
     "Voltage",
-    "IT load",
-    "Compensation",
     "At a fixed operating point, the exercise uses V = 1.01 − 0.002 × Q with Q in Mvar imported at the meter. Demand is 35 Mvar before compensation. The required minimum is 0.96 pu. Two equal banks are available.",
     "How many banks must be connected to meet this illustrative floor?",
     [
@@ -109,10 +101,8 @@
   ],
   [
     "delay",
-    "What does a late opening cost?",
+    "What is the bill after a late opening?",
     "Cost allocation",
-    "Hall A",
-    "Hall B",
     "A site reserves 65 MW. Its opening is delayed. Recorded demand peaks at 18 MW during the first billed month. The illustrative agreement charges $8 per kW of billing demand. Ignore energy charges, taxes and fixed fees.",
     "What is the demand charge for that month?",
     [
@@ -138,9 +128,7 @@
     "isolation",
     "What changes during maintenance?",
     "Redundancy",
-    "Train A",
-    "Train B",
-    "Two trains must serve 36 MW and 29 MW respectively during a maintenance window. Each has 34 MW available at its output after isolation. A transfer path is installed. Assume ideal transfer with no losses.",
+    "During maintenance, loads A and B require 36 MW and 29 MW respectively. Each supply train has 34 MW available at its output after isolation. A transfer path is installed. Assume ideal transfer with no losses.",
     "Which recommendation is supported by the permitted transfer?",
     [
       "Transfer permit",

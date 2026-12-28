@@ -38,13 +38,14 @@ article p{margin:0 0 .6rem;max-width:60ch}
 .pill{display:inline-block;font-size:.88rem;color:#12544d;background:#dfeee9;border-radius:4px;padding:.22rem .6rem;font-weight:600}
 .list{margin-bottom:2rem}
 .case,.contactbox{max-width:48rem;margin:1.5rem auto;background:#fff;border:1px solid var(--line);padding:clamp(1rem,4vw,2.4rem)}
-.case svg{background:#0b3040;width:100%;display:block;border-radius:.4rem;max-height:205px}
+.case svg{background:#0b3040;width:100%;display:block;border-radius:.4rem;max-height:280px}
 .case fieldset{padding:.75rem 0 1.2rem;min-width:0;border:none;margin:0}
 .case button{margin:.2rem .45rem .2rem 0}
 .case legend{color:var(--teal);padding:0;font-size:1.12rem}
 .case label{display:flex;align-items:center;gap:.75rem;cursor:pointer;font-weight:500;border-bottom:1px solid var(--line)}
 .case input{margin:0;accent-color:var(--teal);width:1.15rem;flex-shrink:0}
 .case label:last-of-type{margin-bottom:1rem}
+.returned,.verdict,.case [data-record]{scroll-margin-top:8rem}
 .returned:not(:empty),.verdict{background:#e6f1ed;border-left:4px solid var(--teal);padding:1rem;margin:0 0 1rem}
 .solution{margin-bottom:1rem}
 summary{cursor:pointer;font-weight:bold;padding:.5rem 0}
@@ -52,6 +53,13 @@ summary{cursor:pointer;font-weight:bold;padding:.5rem 0}
 #draft textarea{resize:vertical}
 @media(max-width:55rem){#filter{grid-template-columns:1fr 1fr}.local{gap:.25rem 1rem}}
 @media(max-width:42rem){article,#filter,#picker{grid-template-columns:1fr;gap:.85rem}.local{display:grid;grid-template-columns:1fr 1fr;font-size:.92rem;padding:.5rem 0}.case button{width:100%}#filter,#picker{padding:1rem}.links{gap:.15rem 1rem}.local a[aria-current]{text-underline-offset:4px}h1{font-size:2.55rem}.case,.contactbox{margin:1rem 0}.contactbox button{width:100%;margin-top:.4rem}}
+@media(max-width:42rem){
+  #picker{grid-template-columns:1fr auto;gap:.55rem;padding:.7rem}
+  #picker button{font-size:.9rem;padding-inline:.6rem}
+  #picker select{padding-inline:.4rem}
+  .case button{margin-inline:0}
+}
+@media(max-width:34rem){#picker{grid-template-columns:1fr}#picker button{padding:.3rem;min-height:44px}}
 @media print{.ms-header,.local,form,.again,.jump{display:none!important}article{break-inside:avoid}body{font-size:11pt}}
 
 .ms-mark{white-space:nowrap;flex-shrink:0}

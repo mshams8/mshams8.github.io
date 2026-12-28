@@ -10,7 +10,7 @@ BOOK = "/data-center-grid-integration/"
 pages = {
     "tools": ("Engineering tools", "Find a tool for your grid study", "Choose a study and the access you have. Each entry links to the official documentation and a related exercise you can run in your browser."),
     "research/data-centers": ("Research hub", "Data center grid research", "Read the public evidence behind a connection study. Follow each source to a related chapter and worked example."),
-    "challenges": ("Monthly challenge", "Make a connection decision", "Choose one record to request, make a recommendation and check your reasoning. The featured case rotates monthly. All six are available for practice."),
+    "challenges": ("Monthly challenge", "Make a connection decision", "Request one record, make a decision and check your reasoning. Try any of six cases or start with this month’s pick."),
     "collaborate": ("Collaborate", "Work with Mohamed", "Propose a classroom trial, contribute an open model or suggest a research question about data center grid integration.")
 }
 def write(path, text):
@@ -31,7 +31,7 @@ def directory(key):
         choices=''.join(f'<option>{e(v)}</option>' for v in sorted({r[field] for r in rows}))
         return f'<label>{label}<select name="{field}"><option value="">All</option>{choices}</select></label>'
     intro = ('Model references describe behavior implemented in a simulator. Check the host software licence separately. '
-             f'<a href="{BOOK}models/">Compare five live models →</a>' if tools else
+             f'<a href="{BOOK}models/">Explore five interactive model studies →</a>' if tools else
              f'<a href="{BOOK}requirements/compare/">Compare international sources</a> · <a href="{BOOK}events.html">Field cases</a> · <a href="{BOOK}research-library.html">Research library</a>')
     result=f'''<div class="context">{intro}</div><form id="filter" hidden role="search">
     <label>Search by keyword<input type="search" name="q" placeholder="{'Try PSCAD or storage' if tools else 'Try recovery or planning'}"></label>
@@ -42,32 +42,91 @@ def directory(key):
         result+=f'''<article id="{anchor}" data-topic="{e(r['topic'])}" data-type="{e(r['type'])}">
         <div><span class="kicker">{e(r['topic'])}</span><h2>{e(r['name'])}</h2><span class="pill">{e(r['type'])}</span></div>
         <div><p>{e(r['description'])}</p><p class="limit">{e(r['limit'])}</p>
-        <div class="links"><a href="{e(r['url'])}">Official source ↗</a>{lesson(r['chapter'], r['lab'])}</div>
+        <div class="links"><a href="{e(r['url'])}" aria-label="Official source for {e(r['name'])}">Official source ↗</a>{lesson(r['chapter'], r['lab'])}</div>
         <small>Source checked <time>{r['checked']}</time></small></div></article>\n'''
     write(DIST/('tools' if tools else 'research/data-centers')/'catalogue.json',json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
     return result+f'''</div><p class="context">Entries are selected by the author. Check current terms and revisions at the source. <a href="/collaborate/?topic=resource">Suggest a resource</a> · <a href="catalogue.json">Download catalogue (JSON)</a></p>'''
+
+def diagram(key):
+    """Draw only the initial evidence. Keep record-dependent values out of the prompt."""
+    parts=[]
+    def path(d):
+        parts.append(f'<path d="{d}" stroke="#84dccc" stroke-width="2" fill="none"/>')
+    def label(x,y,t,accent=False):
+        color='#ffce8b' if accent else 'white'
+        parts.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-size="15" fill="{color}">{e(t)}</text>')
+    def box(x,y,w,title,value=''):
+        h=46 if value else 34
+        parts.append(f'<rect x="{x-w/2}" y="{y-h/2}" width="{w}" height="{h}" rx="5" fill="#164856" stroke="#8fd8c9"/>')
+        label(x,y-4 if value else y+5,title)
+        if value: label(x,y+15,value,True)
+    if key=='opening':
+        alt='The 96 MW station meter includes the existing 24 MW load and both proposed 38 MW halls.'
+        path('M90 83H187M187 29V137M187 29H218M187 83H218M187 137H218')
+        box(85,83,148,'Station meter','96 MW limit')
+        for y,t,v in [(29,'Existing','24 MW'),(83,'Hall A','38 MW'),(137,'Hall B','38 MW')]:
+            box(269,y,120,t,v)
+    elif key=='isolation':
+        alt='Each train has 34 MW available. A transfer path links the two outputs upstream of loads A and B.'
+        path('M83 35V130M257 35V130M83 83H257')
+        for x,t,v in [(83,'A','36 MW'),(257,'B','29 MW')]:
+            box(x,30,139,'Train '+t,'34 MW limit')
+            box(x,136,139,'Load '+t,v)
+        box(170,83,115,'Transfer path')
+    elif key=='recovery':
+        alt='At second 5 the 114 MW meter reading includes IT, cooling and battery charging.'
+        path('M100 83H172M172 32V134M172 32H206M172 83H206M172 134H206')
+        box(81,83,146,'Meter at 5 s','114 MW')
+        for y,t in [(32,'IT supply'),(83,'Cooling'),(134,'Charger')]:
+            box(259,y,142,t)
+    elif key=='reserve':
+        alt='Start with 10 MWh above reserve. Recharge between two 12 MW calls of 30 minutes each.'
+        label(170,30,'Start with 10 MWh above reserve')
+        path('M60 83H290')
+        for x in (114,234): path(f'M{x-6} 78l6 5-6 5')
+        box(55,83,94,'Call 1','12 MW')
+        box(170,83,104,'Recharge')
+        box(285,83,94,'Call 2','12 MW')
+        for x in (55,285): label(x,135,'30 min',True)
+    elif key=='delay':
+        alt='Reserved capacity is 65 MW. The metered peak is 18 MW. The contract determines billing demand.'
+        for y,t,v in [(30,'Reserved',65),(105,'Peak',18)]:
+            label(170,y,f'{t} · {v} MW')
+            parts.append(f'<rect x="27" y="{y+12}" width="{286*v/65:.2f}" height="20" rx="3" fill="#84dccc"/>')
+    elif key=='voltage':
+        alt='The meter sees net reactive import. A 35 Mvar load and two switchable banks share the bus.'
+        path('M70 49H270M170 49V105M70 145V105H270V145')
+        box(80,49,142,'Meter','Net Q import')
+        box(260,49,142,'Load','35 Mvar')
+        box(70,140,112,'Bank 1')
+        box(270,140,112,'Bank 2')
+    else:
+        raise ValueError(key)
+    return f'<svg viewBox="0 0 340 166" role="img" aria-label="{e(alt)}">{"".join(parts)}</svg>'
+
+
 
 def casebook():
     cases=json.loads((ROOT/'challenges.json').read_text('utf8'))
     options=''.join(f'<option value="{k}">{e(title)}</option>' for k,title,*_ in cases)
     html=f'''<form id="picker" hidden><label>Choose a case<select name="case">{options}</select></label>
     <button type="button" id="month">This month</button></form>
-    <p id="featured" role="status"></p><p class="fine">Fictional projects and illustrative limits. One record per attempt. Your answers stay on this page.</p>'''
-    for k,title,topic,a,b,brief,ask,r1,r2,choices,correct,solution,lab,ch,key in cases:
+    <p id="featured" role="status"></p><p class="fine">These are fictional projects. Your answers stay on this page.</p>'''
+    for k,title,topic,brief,ask,r1,r2,choices,correct,solution,lab,ch,key in cases:
         records=''.join(f'<button type="button" data-record="{i}" data-evidence="{e(r[1])}">{e(r[0])}</button>' for i,r in enumerate((r1,r2)))
         choices_html=''.join(f'<label><input type="radio" required name="answer" value="{i}"> {e(v)}</label>' for i,v in enumerate(choices))
         html+=f'''<section class="case" id="{k}" data-correct="{correct}" data-key="{key}">
         <span class="kicker">{topic}</span><h2>{e(title)}</h2>
-        <svg viewBox="0 0 360 105" role="img" aria-label="Grid through meter to {a} and {b}">
-        <path d="M38 52 H200 V24 H260 M200 52 V80 H260" fill="none" stroke="#76dfc8" stroke-width="2"/>
-        <circle cx="200" cy="52" r="4" fill="#ffbe73"/>
-        {''.join(f'<g transform="translate({x} {y})"><rect x="-{width/2}" y="-17" width="{width}" height="34" rx="4" fill="#164856" stroke="#8fd8c9"/><text text-anchor="middle" y="5" font-size="13" fill="white">{text}</text></g>' for x,y,width,text in [(39,52,58,'Grid'),(135,52,69,'Meter'),(292,24,118,a),(292,80,118,b)])}</svg>
+        {diagram(k)}
         <p>{e(brief)}</p><p><strong>{e(ask)}</strong></p>
+        <noscript><p>Choose one record before answering.</p>
+        <details><summary>{e(r1[0])}</summary><p>{e(r1[1])}</p></details>
+        <details><summary>{e(r2[0])}</summary><p>{e(r2[1])}</p></details>
+        <ul>{''.join(f'<li>{e(v)}</li>' for v in choices)}<li>The record is insufficient</li></ul></noscript>
         <form class="attempt" hidden><fieldset><legend>1 · Which record would you request?</legend>{records}</fieldset>
-        <div class="returned" role="status"></div><fieldset hidden><legend>2 · Choose a recommendation</legend>{choices_html}<label><input type="radio" name="answer" value="unknown"> The record is insufficient</label><button>Check my answer</button></fieldset></form>
+        <div class="returned" tabindex="-1"></div><fieldset hidden><legend>2 · What does the evidence support?</legend>{choices_html}<label><input type="radio" name="answer" value="unknown"> The record is insufficient</label><button>Check my answer</button></fieldset></form>
         <p class="verdict" tabindex="-1" hidden></p>
         <details class="solution"><summary>Worked solution</summary><p>{e([r1,r2][key][1])}</p><p>{e(solution)}</p><div class="links">{lesson(ch,lab)}</div></details>
-        <noscript><p>{e(r1[1])} {e(r2[1])}</p></noscript>
         <div class="links"><button class="again" hidden>Try again</button><a href="?case={k}">Link to this case</a><a href="/collaborate/?topic=case">Suggest a case</a></div></section>'''
     return html
 
@@ -80,7 +139,7 @@ def collaboration():
     <option value="validation">Independently reproduce a result</option><option value="model">Contribute an open model or dataset</option>
     <option value="resource">Suggest a resource or correction</option><option value="case">Suggest a fictional challenge</option>
     <option value="talk">Invite Mohamed to speak</option></select></label>
-    <label>Public reference (optional)<input type="url" name="source" pattern="https://.+" placeholder="https://" maxlength="260"></label>
+    <label>Public link (optional, https://)<input type="url" name="source" pattern="https://.+" placeholder="https://" maxlength="260"></label>
     <label>Proposal<textarea name="proposal" rows="4" required maxlength="600" placeholder="What would you like to work on together?"></textarea></label>
     <div class="links"><button>Open email draft</button><button type="button" id="copy">Copy draft</button></div><p role="status"></p>
     <textarea aria-label="Draft to copy" readonly hidden></textarea></form>
@@ -102,10 +161,10 @@ def render(route):
 <meta name="description" content="{desc}"><meta property="og:type" content="website"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}assets/social.jpg">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
-<link rel="stylesheet" href="/assets/resources.css">{assets(path)}
+<link rel="stylesheet" href="/assets/resources.css?v=2">{assets(path)}
 <link rel="stylesheet" href="/shared26.css"><link rel="stylesheet" href="/assets/portfolio26.css">
 <script defer src="/shared26.js"></script>
-<script src="/assets/resources.js" defer></script><script src="/assets/statistics.js?v=2" defer></script></head>
+<script src="/assets/resources.js?v=2" defer></script><script src="/assets/statistics.js?v=2" defer></script></head>
 <body><a class="jump skip-link" href="#main">Skip to content</a>{header(path)}
 <main id="main" tabindex="-1"><nav class="local" aria-label="Engineering resources">{links}</nav>
 <div class="mast"><span class="kicker">Data Center Grid Integration</span><h1>{title}</h1><p>{desc}</p></div>

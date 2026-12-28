@@ -48,7 +48,7 @@ with sync_playwright() as api:
         context=b.new_context(viewport={'width':width,'height':850},is_mobile=mobile,has_touch=mobile)
         context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(host+'/') else r.abort())
         p=context.new_page()
-        p.set_default_timeout(5000)
+        p.set_default_timeout(15000 if live else 5000)
         p.on('pageerror',lambda ex:errors.append(str(ex)))
         p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
         for path in paths+['/','/learn/','/research/']:
@@ -56,6 +56,11 @@ with sync_playwright() as api:
             if width in [1440,390]:p.screenshot(path=proof/f'{width}-{path.strip("/").replace("/","-") or "home"}.png')
             if path in paths[:2]:
                 assert p.locator('article:visible').count()==(16 if path==paths[0] else 8)
+                queries = ['PSS/E','PSSE','PERC 2','PERC-1','CMLD','PSCAD','storage'] if path=='/tools/' else ['planning','recovery','ride through']
+                for term in queries:
+                    p.locator('#filter input').fill(term)
+                    n=p.locator('article:visible').count()
+                    assert n>0 and (path!='/tools/' or n==1), (term,n)
                 p.locator('#filter input').fill('unlikely-keyword')
                 assert p.locator('article:visible').count()==0
                 p.locator('#filter button').click()
@@ -81,16 +86,34 @@ with sync_playwright() as api:
                 p.locator('#picker select').select_option(case)
                 c=p.locator('.case:visible')
                 assert c.get_attribute('id')==case
+                assert 'case='+case in p.url and 'qa=1' in p.url
+                assert c.locator('svg').get_attribute('aria-label')
+                assert c.locator('svg').evaluate("""svg=>Array.from(svg.querySelectorAll('text')).every(t=>{
+                    const b=t.getBBox(), r=t.previousElementSibling;
+                    if(b.x<0 || b.x+b.width>340)return false;
+                    if(!r||r.tagName!=='rect')return true;
+                    const box=r.getBBox();
+                    return b.x>=box.x && b.x+b.width<=box.x+box.width;
+                })"""),case
+                if not live and width==390:
+                    c.locator('svg').screenshot(path=proof/f'diagram-{case}.png')
                 for rec,value,success in [(key,answer,True),(key,(answer+1)%3,False),(1-key,'unknown',True),(1-key,answer,False)]:
                     c.locator('[data-record]').nth(rec).click()
                     assert c.locator('button:disabled').count()==2
+                    assert c.locator('.returned:focus').count()==1
+                    p.keyboard.press('Tab')
+                    assert c.locator('input:focus').count()==1
                     c.locator('input[value="'+str(value)+'"]').check()
                     c.locator('button',has_text='Check my answer').click()
                     assert c.locator('details[open]').count()==1
                     assert c.locator('.verdict').inner_text().startswith('Supported')==success
                     check(p)
+                    c.locator('input:not(:checked)').first.check()
+                    assert c.locator('.verdict').is_hidden() and c.locator('.solution').is_hidden()
                     c.locator('.again').click()
                     assert c.locator('.solution').is_hidden()
+            p.reload(wait_until='domcontentloaded')
+            assert p.locator('.case:visible').get_attribute('id')=='isolation'
             p.locator('#month').click()
             assert 'Featured' in p.locator('#featured').inner_text()
             goto(p,'/collaborate/?topic=model')
@@ -110,6 +133,9 @@ with sync_playwright() as api:
     for path in paths:
         goto(p,path)
         assert p.locator('main a:visible').count()>=4
+        if path=='/challenges/':
+            assert p.locator('.case:visible').count()==6
+            assert p.locator('.case details:visible').count()==18
     b.close()
 server.shutdown()
 assert not errors,errors[:5]

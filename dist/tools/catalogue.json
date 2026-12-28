@@ -186,7 +186,7 @@
     "type": "Model reference",
     "chapter": "8",
     "lab": "15-held-out-dip",
-    "description": "Represent composite demand with a feeder, motors and electronic components.",
+    "description": "Study a composite load model (CMLD) with a feeder, motors and electronic components.",
     "limit": "Validate the fractions and avoid counting a separately modeled UPS load twice.",
     "url": "https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20CMPLDW.htm",
     "checked": "2026-12-28"

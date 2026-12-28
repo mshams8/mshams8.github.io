@@ -4,14 +4,19 @@
   const filter = document.querySelector('#filter');
   if (filter) {
     const cards = [...document.querySelectorAll('[data-topic]')];
+    const normalize = text => text.toLowerCase()
+      .replace(/pss[®/\s-]*e\b/g, 'psse')
+      .replace(/perc[\s-]*([12])\b/g, 'perc$1')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+    const index = new Map(cards.map(c => [c, normalize(c.innerText)]));
     const update = () => {
       const {q, topic, type} = filter.elements;
-      const words = q.value.toLowerCase().trim().split(/\s+/);
+      const words = normalize(q.value).split(/\s+/);
       let matches = 0;
       for (const card of cards) {
         card.hidden = Boolean((topic.value && topic.value !== card.dataset.topic)
           || (type.value && type.value !== card.dataset.type)
-          || words.some(w => !card.textContent.toLowerCase().includes(w)));
+          || words.some(w => !index.get(card).includes(w)));
         if (!card.hidden) matches++;
       }
       document.querySelector('#count').textContent = matches
@@ -38,8 +43,15 @@
         : 'Practice case';
     };
     picker.hidden = false;
-    select.onchange = () => show(select.value);
-    document.querySelector('#month').onclick = () => show(featured.id);
+    const choose = id => {
+      show(id);
+      const url = new URL(location.href);
+      url.searchParams.set('case', select.value);
+      url.hash = '';
+      if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
+    };
+    select.onchange = () => choose(select.value);
+    document.querySelector('#month').onclick = () => choose(featured.id);
     picker.onsubmit = e => e.preventDefault();
     for (const c of cases) {
       const form = c.querySelector('form');
@@ -66,7 +78,12 @@
         returned.textContent = r.textContent + ' — ' + r.dataset.evidence;
         for (const other of records) other.disabled = true;
         decision.hidden = again.hidden = false;
-        decision.querySelector('input').focus({preventScroll:true});
+        returned.focus({preventScroll:true});
+        returned.scrollIntoView({block:'start'});
+      };
+      decision.onchange = () => {
+        verdict.hidden = solution.hidden = true;
+        solution.open = false;
       };
       form.onsubmit = e => {
         e.preventDefault();
@@ -74,12 +91,13 @@
         const choice = form.elements.answer.value;
         const insufficient = choice === 'unknown';
         const right = resolved ? choice === c.dataset.correct : insufficient;
-        verdict.textContent = (right ? 'Supported. ' : 'Reconsider. ') + (resolved
+        verdict.textContent = (right ? 'Supported by your record. ' : 'Reconsider. ') + (resolved
           ? 'Your record supplies the missing evidence. Check the calculation below.'
           : 'This record cannot settle the decision. Request “' + records[Number(c.dataset.key)].textContent + '”.');
         verdict.hidden = solution.hidden = false;
         solution.open = true;
-        verdict.focus();
+        verdict.focus({preventScroll:true});
+        verdict.scrollIntoView({block:'start'});
       };
     }
     show(params.get('case'));

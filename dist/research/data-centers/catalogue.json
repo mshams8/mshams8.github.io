@@ -6,7 +6,7 @@
     "type": "NERC",
     "chapter": "3",
     "lab": "03-dip-counter",
-    "description": "Compare the consequences of losing grid demand and restoring it after a disturbance.",
+    "description": "Compare the consequences of a drop in grid demand and the subsequent load recovery.",
     "limit": "White paper. Identify which response is measured and which is a study assumption before choosing timers.",
     "url": "https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf",
     "checked": "2026-12-28"
