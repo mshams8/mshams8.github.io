@@ -35,7 +35,7 @@ if book:
             targets.add(a['href'])
     print(len(targets),'book routes verified',flush=True)
     doc=BeautifulSoup((book/'updates.html').read_text('utf8'),'html.parser')
-    for v,n in [('2.8','25593363'),('2.9','25683893'),('2.10','25688018')]:
+    for v,n in [('2.8','25593363'),('2.9','25683893'),('2.10','25688018'),('2.11','25722344')]:
         h=next(t for t in doc.select('h2') if t.text.startswith('Book '+v+' '))
         assert h.find_next('p').select_one('a[href*="doi.org"]')['href'].endswith(n)
 proof=root/'qa'
@@ -95,10 +95,10 @@ with sync_playwright() as api:
             goto(p,'/data-center-grid-integration/search.html')
             p.locator('#query').fill('monthly challenge')
             p.wait_for_selector('li[data-type=resource]')
-            assert p.locator('#results li').first.locator('a').get_attribute('href')=='/challenges/'
+            assert p.locator('#results li').first.locator('a').get_attribute('href')=='/data-center-grid-integration/challenges/'
             assert p.locator('li[data-type=resource]').count()==7
             p.locator('[data-scope=resource]').click()
-            for term,link in [('Engineering tools','/tools/'),('PSS/E','/tools/#pss-e'),('How many banks meet the voltage floor','/challenges/?case=voltage'),('decision template','/downloads/connection-decision-record.md'),('300 MW capstone','/data-center-grid-integration/course/capstone-300.html')]:
+            for term,link in [('Engineering tools','/tools/'),('PSS/E','/tools/#pss-e'),('How many banks meet the voltage floor','/data-center-grid-integration/chapter-05.html#engineering-challenge'),('decision template','/downloads/connection-decision-record.md'),('300 MW capstone','/data-center-grid-integration/course/capstone-300.html')]:
                 p.locator('#query').fill(term)
                 assert p.locator('#results a').first.get_attribute('href')==link,(width,term,p.locator('#results').inner_text()[:180])
                 check(p)

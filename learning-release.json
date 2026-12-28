@@ -1,18 +1,18 @@
 {
-  "book": "2.10",
-  "course": "2.13",
-  "doi": "10.5281/zenodo.25688018",
+  "book": "2.11",
+  "course": "2.14",
+  "doi": "10.5281/zenodo.25722344",
   "archive": {
-    "edition": "2.10",
-    "book": "2.10",
-    "course": "2.13",
-    "doi": "10.5281/zenodo.25688018",
-    "datePublished": "2026-12-27"
+    "edition": "2.11",
+    "book": "2.11",
+    "course": "2.14",
+    "doi": "10.5281/zenodo.25722344",
+    "datePublished": "2026-12-28"
   },
   "status": "published",
-  "date": "2026-12-27",
-  "course_date": "2026-12-27",
-  "pages": 188,
+  "date": "2026-12-28",
+  "course_date": "2026-12-28",
+  "pages": 200,
   "chapters": 13,
   "lessons": 13,
   "experiments": 45
