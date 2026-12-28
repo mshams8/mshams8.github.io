@@ -68,6 +68,9 @@ with sync_playwright() as api:
                 assert p.locator('article:visible').count()>0
             if path=='/':
                 if p.locator('.ms-menu').is_visible():p.locator('.ms-menu').click()
+                if mobile:
+                    p.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:false}))")
+                    assert p.locator('.ms-menu').get_attribute('aria-expanded')=='true'
                 p.locator('#ms-links summary',has_text='Learning').click()
                 assert p.locator('#ms-links a',has_text='Engineering tools').is_visible()
                 p.keyboard.press('Escape')

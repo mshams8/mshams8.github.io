@@ -42,7 +42,8 @@
     }
   });
   small.addEventListener('change', close);
-  window.addEventListener('pageshow', close);
+  // Keep a menu opened while images are loading. Reset restored history entries only.
+  window.addEventListener('pageshow', event => { if (event.persisted) close(); });
 
   // The home page contains several sections that have their own destinations.
   if (!document.getElementById('home')) return;

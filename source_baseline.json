@@ -10,6 +10,23 @@
     ],
     "sha256": "eb9f9a83c8d987b7d581e408f9d70c695796897825f04b91d1c2fab11ba6c341"
   },
+  "https://insidelines.pjm.com/feed/": {
+    "links": [
+      "https://insidelines.pjm.com/america-cant-delay-its-way-out-of-an-electricity-shortage/",
+      "https://insidelines.pjm.com/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply/",
+      "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
+      "https://insidelines.pjm.com/pjm-proposes-new-rules-to-protect-grid-reliability-as-data-center-demand-grows/",
+      "https://insidelines.pjm.com/we-are-at-a-reliability-crossroads/"
+    ],
+    "sha256": "f9b1012514b78144654569ca10085b05145a852990a4fb3a6afa439335481765"
+  },
+  "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/": {
+    "links": [
+      "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
+      "https://insidelines.pjm.com/tag/large-load-transfer/"
+    ],
+    "sha256": "a081723f0d44ccede3baf39cce806f3c469efc7ee1e7d7d1e936e6495606537a"
+  },
   "https://jump.dev/": {
     "links": [],
     "sha256": "8788966224764c4385f0ddb2ba9c1391018fbcf3136d5076cce81d18dc2f2eef"
@@ -45,6 +62,52 @@
   "https://www.epri.com/research": {
     "links": [],
     "sha256": "3065a60de2167b8be0ae1fc45ac0e065b8ed4188b63d29ac014c162ecc4ad605"
+  },
+  "https://www.ercot.com/files/docs/2025/12/24/Large-Load-Interconnection-Process-Q-A.pdf": {
+    "links": [],
+    "sha256": "e1fba2a7986a8de346331fb6dbc28897b3371d96e621e0a3e69ca90fc14d22f0"
+  },
+  "https://www.ercot.com/services/rq/large-load-integration": {
+    "links": [
+      "https://www.ercot.com/about/legal/data-center-impact-report",
+      "https://www.ercot.com/committees/ros/dwg",
+      "https://www.ercot.com/committees/tac/llwg",
+      "https://www.ercot.com/files/docs/2025/07/18/LLI_Standalone_Energization_Request_Form.docx",
+      "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "https://www.ercot.com/files/docs/2026/12/16/LLI_Co-Loacted_Energization_Request_Form.docx",
+      "https://www.ercot.com/mktrules/issues/PGRR145",
+      "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+      "https://www.ercot.com/services/rq/large-load-integration"
+    ],
+    "sha256": "817506a44fa4998f21bc5d31c48fc85c27c02b63ef2bf4ad1432c7d92843877b"
+  },
+  "https://www.esig.energy/new-esig-report-identifies-solutions-to-address-structural-gaps-in-transmission-planning-for-large-loads/": {
+    "links": [
+      "https://www.esig.energy/esig-report-identifies-20-recommendations-for-wholesale-markets-and-balancing-operations-as-large-loads-scale/",
+      "https://www.esig.energy/esig-reports-document-large-loads-behaviors-and-capabilities-and-what-that-means-for-grid-reliability-as-demand-surges/",
+      "https://www.esig.energy/new-esig-report-identifies-solutions-to-address-structural-gaps-in-transmission-planning-for-large-loads/",
+      "https://www.esig.energy/working-groups/large-loads",
+      "https://www.esig.energy/working-groups/large-loads/"
+    ],
+    "sha256": "afbf63907cbcd3f5cfbf3f68dd1d822a53e0f821a09cac149fb9190745c2b37c"
+  },
+  "https://www.esig.energy/reports-briefs/": {
+    "links": [
+      "https://www.esig.energy/reports-briefs/large-load-interconnection-performance-requirements-all-reports/",
+      "https://www.esig.energy/reports-briefs/large-load-interconnection-process/",
+      "https://www.esig.energy/reports-briefs/large-load-task-force-introduction/",
+      "https://www.esig.energy/reports-briefs/large-loads-behaviors-capabilities/",
+      "https://www.esig.energy/reports-briefs/large-loads-markets-operations/",
+      "https://www.esig.energy/reports-briefs/large-loads-reliability-impacts/",
+      "https://www.esig.energy/reports-briefs/rate-impacts-of-large-loads-quantitative-assessment/",
+      "https://www.esig.energy/reports-briefs/transmission-planning-large-loads/",
+      "https://www.esig.energy/resources/reports-and-briefs/?resource-topic=data-centers",
+      "https://www.esig.energy/resources/reports-and-briefs/?resource-topic=large-loads",
+      "https://www.esig.energy/resources/reports-and-briefs/?working-group=large-loads",
+      "https://www.esig.energy/working-groups/large-loads",
+      "https://www.esig.energy/working-groups/large-loads/"
+    ],
+    "sha256": "7a1686434507592ee3d0eb29208b45152682e603490fa542159a3dfe207a27d0"
   },
   "https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf": {
     "links": [],
@@ -156,6 +219,10 @@
   "https://www.pandapower.org/": {
     "links": [],
     "sha256": "8d96eb402973e53f2048f94d0b0bf449cc70c9778c89ffc5cfab240993f27a6c"
+  },
+  "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/novec-documentation.pdf": {
+    "links": [],
+    "sha256": "1351a77f85f4be46ad574686b4627e81ba970a101d4cc1cf963c755aeb47cfbe"
   },
   "https://www.pnnl.gov/publications": {
     "links": [],
