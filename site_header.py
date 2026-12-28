@@ -29,7 +29,7 @@ def header(path):
     return f'''<header class="ms-header">
   <div class="ms-bar">
     <a class="ms-name" href="{home}" aria-label="Mohamed Shamseldein, home"><span class="ms-mark" aria-hidden="true">MS<span>.</span></span><span>Mohamed Shamseldein</span></a>
-    <button class="ms-menu" type="button" aria-expanded="false" aria-controls="ms-links" hidden><span>Menu</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <button class="ms-menu" aria-label="Portfolio menu" type="button" aria-expanded="false" aria-controls="ms-links" hidden><span>Menu</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
     <nav id="ms-links" aria-label="Main navigation">
       <details>
         <summary{current("About")}>About</summary>
@@ -46,11 +46,14 @@ def header(path):
         <summary{current("Learning")}>Learning</summary>
         <div>
           <a href="{root}learn/" data-goatcounter-click="learning-home">Learning overview</a>
+          <a href="{root}tools/">Engineering tools</a>
+          <a href="{root}research/data-centers/">Research hub</a>
+          <a href="{root}challenges/">Monthly challenge</a>
+          <a href="{root}collaborate/">Collaborate</a>
           <a href="{BOOK}" data-goatcounter-click="book-open">Read the book</a>
           <a href="{BOOK}course/" data-goatcounter-click="course-open">Explore the course</a>
           <a href="{BOOK}teach/" data-goatcounter-click="teach-open">Teach</a>
-          <a href="{root}learn/#courses">All courses</a>
-          <a href="{root}learn/#experiments">Engineering labs</a>
+          <a href="{BOOK}labs/">Engineering labs</a>
           <a href="{root}learn/#lab">Grid connection lab</a>
           <a href="{root}topics/">Technical guides</a>
           <a href="{root}learn/videos.html">Video library</a>

@@ -1,0 +1,164 @@
+[
+  [
+    "opening",
+    "Can both halls open together?",
+    "Capacity",
+    "Hall A",
+    "Hall B",
+    "A station can import 96 MW at the meter. Existing customers need 24 MW at the evening peak. Two halls each request 38 MW, including cooling. The developer proposes staggering their work.",
+    "What can the utility offer at that peak under the signed controls?",
+    [
+      "Last month’s average",
+      "Average campus import was 48 MW. No maximum is recorded."
+    ],
+    [
+      "Enforced schedule",
+      "The controls hold one hall at 31 MW whenever the other reaches 38 MW. The two modes cover all allowed peak operation."
+    ],
+    [
+      "Both halls at 38 MW",
+      "The interlocked schedule only",
+      "Neither hall can open"
+    ],
+    1,
+    "Full simultaneous use would draw 24 + 38 + 38 = 100 MW. With the signed interlock the maximum is 24 + 38 + 31 = 93 MW, leaving 3 MW. Require a witnessed control test and reopen the study if the schedule changes.",
+    "17-headroom",
+    10,
+    1
+  ],
+  [
+    "recovery",
+    "How much demand actually returned?",
+    "Restoration",
+    "IT supply",
+    "Cooling",
+    "Before a dip the campus imported 120 MW. A contract requires at least 90% of that import by second 5, with battery charging excluded from qualifying demand. The meter reads 114 MW then.",
+    "What does the qualifying demand show?",
+    [
+      "Charger channel",
+      "Synchronized readings show 9 MW of charging included in the 114 MW."
+    ],
+    [
+      "Server availability",
+      "All servers reported healthy. This channel records uptime only."
+    ],
+    [
+      "3 MW short",
+      "6 MW above target",
+      "Exactly at target"
+    ],
+    0,
+    "The target is 0.90 × 120 = 108 MW. Qualifying demand is 114 − 9 = 105 MW. The deficit is 3 MW. Check timing and the contractual meter definition before changing recovery controls.",
+    "39-recovery-balance",
+    3,
+    0
+  ],
+  [
+    "reserve",
+    "Can the campus deliver a second call?",
+    "Flexibility",
+    "Campus",
+    "Storage",
+    "The store begins with 10 MWh available above reserve at the AC meter. It must supply 12 MW for each of two 30-minute calls. Its converter can supply 15 MW. A charging window separates the calls.",
+    "How much energy is still available above reserve after both calls?",
+    [
+      "Converter specification",
+      "The 15 MW output is continuous. No charging energy is specified."
+    ],
+    [
+      "Recharge receipt",
+      "The window restores 3 MWh of AC-deliverable energy after losses."
+    ],
+    [
+      "A 2 MWh deficit",
+      "No energy left",
+      "1 MWh left"
+    ],
+    2,
+    "Each call uses 12 × 0.5 = 6 MWh. After the first call 4 MWh remains. Recharging raises that to 7 MWh, leaving 1 MWh after the second call. Verify the recharge window before counting this service.",
+    "13-dispatch",
+    7,
+    1
+  ],
+  [
+    "voltage",
+    "Which setting crosses the voltage floor?",
+    "Voltage",
+    "IT load",
+    "Compensation",
+    "At a fixed operating point, the exercise uses V = 1.01 − 0.002 × Q with Q in Mvar imported at the meter. Demand is 35 Mvar before compensation. The required minimum is 0.96 pu. Two equal banks are available.",
+    "How many banks must be connected to meet this illustrative floor?",
+    [
+      "Bank output",
+      "Each bank injects 6 Mvar in the exercise. Both may operate together."
+    ],
+    [
+      "Daily energy",
+      "The facility used 900 MWh yesterday. The value contains no reactive reading."
+    ],
+    [
+      "Neither",
+      "One",
+      "Both"
+    ],
+    2,
+    "Without support V is 0.940 pu. One bank gives Q = 29 Mvar and 0.952 pu. Two give Q = 23 Mvar and 0.964 pu. This local sensitivity is illustrative. Confirm with AC power flow, voltage-dependent output and switching checks.",
+    "09-voltage-screen",
+    5,
+    0
+  ],
+  [
+    "delay",
+    "What does a late opening cost?",
+    "Cost allocation",
+    "Hall A",
+    "Hall B",
+    "A site reserves 65 MW. Its opening is delayed. Recorded demand peaks at 18 MW during the first billed month. The illustrative agreement charges $8 per kW of billing demand. Ignore energy charges, taxes and fixed fees.",
+    "What is the demand charge for that month?",
+    [
+      "Energy statement",
+      "The delayed opening reduced total energy to 4,000 MWh for the month."
+    ],
+    [
+      "Signed rider",
+      "Billing uses the greater of the measured peak and 80% of reserved capacity starting this month. No grace period applies."
+    ],
+    [
+      "$416,000",
+      "$144,000",
+      "$520,000"
+    ],
+    0,
+    "The minimum is 65 × 0.80 = 52 MW, above the 18 MW measured peak. The charge is 52,000 kW × $8 = $416,000. The rider assigns a minimum payment to the customer. Whether that covers the utility’s fixed costs requires separate cost evidence.",
+    "18-billing",
+    11,
+    1
+  ],
+  [
+    "isolation",
+    "What changes during maintenance?",
+    "Redundancy",
+    "Train A",
+    "Train B",
+    "Two trains must serve 36 MW and 29 MW respectively during a maintenance window. Each has 34 MW available at its output after isolation. A transfer path is installed. Assume ideal transfer with no losses.",
+    "Which recommendation is supported by the permitted transfer?",
+    [
+      "Transfer permit",
+      "The active permit allows B to supply up to 3 MW of A’s demand for the full maintenance interval."
+    ],
+    [
+      "Nameplate total",
+      "Combined post-isolation output is 68 MW. The nameplates say nothing about routing."
+    ],
+    [
+      "Run with the tie open",
+      "Transfer 2 MW from B to A",
+      "Transfer 2 MW from A to B"
+    ],
+    1,
+    "A is 2 MW short and B has 5 MW spare. Route 2 MW from B to A within the 3 MW authorization. The outputs are then 34 MW and 31 MW. Verify transfer protection and continuity separately.",
+    "01-campus",
+    2,
+    0
+  ]
+]

@@ -270,3 +270,6 @@ if __name__ == "__main__":
     urls.extend(BASE+"publications/"+r["pdf"] for r in RECORDS if "pdf" in r)
     rows = "\n".join(f"  <url><loc>{esc(link)}</loc></url>" for link in urls)
     write(DIST / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows+'\n</urlset>')
+
+    import build_resources
+    build_resources.update()

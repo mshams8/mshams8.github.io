@@ -1,0 +1,194 @@
+{
+  "https://docs.andes.app/en/latest/": {
+    "links": [],
+    "sha256": "21e09b380fd8502d107148a85ba8a756621ca8b9fca0d76eeab663c758000771"
+  },
+  "https://energyanalysis.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report": {
+    "links": [
+      "https://energyanalysis.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report",
+      "https://energyanalysis.lbl.gov/research-areas/data-centers"
+    ],
+    "sha256": "eb9f9a83c8d987b7d581e408f9d70c695796897825f04b91d1c2fab11ba6c341"
+  },
+  "https://jump.dev/": {
+    "links": [],
+    "sha256": "8788966224764c4385f0ddb2ba9c1391018fbcf3136d5076cce81d18dc2f2eef"
+  },
+  "https://matpower.org/": {
+    "links": [],
+    "sha256": "45f77a746d683263c47e7dd2b48ef9a0d5a42e571b701dd11508b834f47237d9"
+  },
+  "https://octave.org/": {
+    "links": [],
+    "sha256": "3fe1ab736e5a644e11ae5f55797c30fca0e3a719fd2123b77713c67327431f99"
+  },
+  "https://opendss.epri.com/HarmonicFlowAnalysis.html": {
+    "links": [],
+    "sha256": "41ec5da4c3679c30b24b9a82f89fe2c47487744679cb455b8560bd14bc1d0473"
+  },
+  "https://pypsa.org/": {
+    "links": [],
+    "sha256": "a20353d12e52f8adafe6b293444b677c4f86bad67be3c9baffc5c3a0c5188b1f"
+  },
+  "https://python-control.readthedocs.io/en/latest/": {
+    "links": [],
+    "sha256": "f24194036b9cfea7fd9283d6f8edb4c0612e975620a1b1b907d4b41656f05cce"
+  },
+  "https://www.digsilent.de/en/powerfactory.html": {
+    "links": [],
+    "sha256": "74413d4cdb432de3fe4e3670cc0f16ddc2ac46a5f29861a280e32bfd7b17e1c4"
+  },
+  "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf": {
+    "links": [],
+    "sha256": "f4db5c015154933482e84f1946dcafc297d8ad526db90d2985df35232d8ab0c2"
+  },
+  "https://www.epri.com/research": {
+    "links": [],
+    "sha256": "3065a60de2167b8be0ae1fc45ac0e065b8ed4188b63d29ac014c162ecc4ad605"
+  },
+  "https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf": {
+    "links": [],
+    "sha256": "3c7b8cd64a87ab407176cc973a82a25839c8845f408be1ed6a6a7e690ed9251b"
+  },
+  "https://www.nerc.com/our-work/white-papers": {
+    "links": [
+      "https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf",
+      "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/whitepaper-characteristics-and-risks-of-emerging-large-loads.pdf"
+    ],
+    "sha256": "7dc2371afbd4ff6845dc5ff6f6dc36b113713420ba0818661c42b3fe233adb47"
+  },
+  "https://www.nerc.com/sitemap.xml": {
+    "links": [
+      "https://www.nerc.com/events/01-04-27-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/01-06-27-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/01-09-25-large-loads-task-force-lltf",
+      "https://www.nerc.com/events/01-12-27-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/01-13-27-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/01-14-27-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/02-02-27-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/02-03-27-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/02-04-27-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/02-24-26-emerging-large-loads-technical-conference",
+      "https://www.nerc.com/events/02-25-26-emerging-large-loads-technical-conference",
+      "https://www.nerc.com/events/03-13-25-large-loads-task-force-lltf",
+      "https://www.nerc.com/events/03-30-2026-Industry-Webinar-NERC-Large-Loads-Action-Plan-Next-Steps",
+      "https://www.nerc.com/events/04-06-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/04-08-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/04-10-25-large-loads-task-force-lltf-meeting-and-workshop",
+      "https://www.nerc.com/events/04-13-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/04-15-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/04-27-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/04-29-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/05-05-26-project-2026-02-computational-loads-short-term-advisory-group-meeting",
+      "https://www.nerc.com/events/05-06-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/05-08-25-large-loads-task-force-lltf",
+      "https://www.nerc.com/events/05-11-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/05-12-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/05-12-26-project-2026-02-computational-loads-drafting-team-meeting2",
+      "https://www.nerc.com/events/05-27-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/06-01-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/06-08-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/06-09-26-project-2026-02-computational-loads-drafting-team",
+      "https://www.nerc.com/events/06-10-26-project-2026-02-computational-loads-drafting-team",
+      "https://www.nerc.com/events/06-18-25-large-loads-task-force-lltf-meeting-and-workshop",
+      "https://www.nerc.com/events/06-29-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/07-01-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/07-08-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/07-13-26-computational-loads-webinar",
+      "https://www.nerc.com/events/07-14-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/07-15-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/07-22-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/07-24-25-large-loads-task-force-lltf-meeting-and-workshop",
+      "https://www.nerc.com/events/07-30-26-project-2026-02-computational-loads-drafting-team-meeting",
+      "https://www.nerc.com/events/08-27-26-industry-webinar-project-2026-02-computational-loads",
+      "https://www.nerc.com/events/08-28-25-large-loads-task-force-lltf-meeting-and-workshop",
+      "https://www.nerc.com/events/09-25-25-large-loads-task-force-lltf-meeting",
+      "https://www.nerc.com/events/10-08-24-large-loads-task-force-lltf-kickoff-hybrid-meeting",
+      "https://www.nerc.com/events/10-23-25-large-loads-task-force-meeting",
+      "https://www.nerc.com/events/11-02-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/11-04-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/11-09-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/11-18-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/11-23-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/11-24-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/11-30-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/12-02-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/12-14-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-meeting",
+      "https://www.nerc.com/events/12-15-26-project-2026-03-computational-loads-disturbance-performance-virtual-technical-conference-day-1",
+      "https://www.nerc.com/events/12-16-26-project-2026-03-computational-loads-disturbance-performance-virtual-technical-conference-day-2",
+      "https://www.nerc.com/events/12-17-26-project-2026-03-computational-loads-disturbance-performance-drafting-team-kick-off-meeting",
+      "https://www.nerc.com/events/12-17-26-project-2026-03-computational-loads-disturbance-performance-virtual-technical-conference-day-3",
+      "https://www.nerc.com/glossary-of-terms/computational-load-operator",
+      "https://www.nerc.com/glossary-of-terms/computational-load-owner",
+      "https://www.nerc.com/glossary-of-terms/computational-load-site",
+      "https://www.nerc.com/initiatives/large-loads-action-plan",
+      "https://www.nerc.com/initiatives/large-loads-registration",
+      "https://www.nerc.com/newsroom/computational-loads-standards-advance-following-initial-ballot",
+      "https://www.nerc.com/newsroom/ferc-sets-year-end-deadline-for-nerc-to-finalize-registry-criteria-and-standards-for-computational-loads",
+      "https://www.nerc.com/newsroom/lauby-briefs-ferc-on-nerc-actions-to-address-reliability-impacts-from-large-load-integration",
+      "https://www.nerc.com/newsroom/letter-to-ceos-outlines-near-term-actions-on-large-loads-and-standards-development-process",
+      "https://www.nerc.com/newsroom/nerc-advances-grid-reliability-with-computational-load-standards-and-standards-process-modernization",
+      "https://www.nerc.com/newsroom/nerc-files-comments-in-response-to-fercs-large-loads-anopr",
+      "https://www.nerc.com/newsroom/nerc-issues-level-3-alert-reliability-guideline-focused-on-large-load-challenges",
+      "https://www.nerc.com/newsroom/nerc-q2-standards-quarterly-outlook-ride-through-revisions-large-loads-compliance-dates-and-how-to-engage",
+      "https://www.nerc.com/newsroom/nercs-computational-loads-standards-pass-final-ballot-advance-to-board-adoption",
+      "https://www.nerc.com/newsroom/north-american-collaboration-large-loads-standards-key-topics-at-board-meeting",
+      "https://www.nerc.com/newsroom/reliability-insights--large-computational-load-risks-due-to-voltage-sensitivity",
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-02-computational-loads",
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-02-computational-loads/related-files",
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-03-computational-loads-disturbance-performance",
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-03-computational-loads-disturbance-performance/related-files",
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-04-computational-loads-model-validation",
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-04-computational-loads-model-validation/related-files",
+      "https://www.nerc.com/who-we-are/committees/reliability-and-security-technical-committee-rstc/subcommittees-working-groups-and-task-forces/large-loads-working-group-llwg",
+      "https://www.nerc.com/who-we-are/committees/reliability-and-security-technical-committee-rstc/subcommittees-working-groups-and-task-forces/large-loads-working-group-llwg/agendas-highlights-and-minutes"
+    ],
+    "sha256": "2c7f7570658a620a6818ad8298513163924bc08dc3f6d8fc6d3488c92c0be074"
+  },
+  "https://www.nerc.com/standards/reliability-standards-under-development": {
+    "links": [
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-02-computational-loads",
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-03-computational-loads-disturbance-performance",
+      "https://www.nerc.com/standards/reliability-standards-under-development/2026-04-computational-loads-model-validation"
+    ],
+    "sha256": "db875b697f59ddcafcf06f1fe254198482ed849afeaa4a0dd7128d86d36343de"
+  },
+  "https://www.pandapower.org/": {
+    "links": [],
+    "sha256": "8d96eb402973e53f2048f94d0b0bf449cc70c9778c89ffc5cfab240993f27a6c"
+  },
+  "https://www.pnnl.gov/publications": {
+    "links": [],
+    "sha256": "192b681fe65306218f7e9b2f3dc36784d19a15f89117d456ece63c585635718e"
+  },
+  "https://www.pnnl.gov/publications/electromagnetic-transient-modeling-large-data-centers-grid-level-studies": {
+    "links": [
+      "https://www.pnnl.gov/publications/electromagnetic-transient-modeling-large-data-centers-grid-level-studies"
+    ],
+    "sha256": "61105a45fc236825970a580a52d0b278a41949a36f778d42e446f639a63c64fe"
+  },
+  "https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20CMPLDW.htm": {
+    "links": [],
+    "sha256": "2fca9e626f958055b18ff54e892b81c8a1a16bf9a33003068490918ad5b5c244"
+  },
+  "https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20PERC1.htm": {
+    "links": [],
+    "sha256": "28be8e3454f5dd8f0be4c962df8edc0ab9e4f044fe9e0e94d13fd5f5791c81d9"
+  },
+  "https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20PERC2.htm": {
+    "links": [],
+    "sha256": "9e261fd7036c99745b4e197a61405c408d3eededc6a220e0decfe4bad5b93377"
+  },
+  "https://www.pscad.com/software/pscad/free-edition": {
+    "links": [],
+    "sha256": "3336068334a400dbc750133181611a67545cc19fb533e5d3b978dd391539c204"
+  },
+  "https://www.pyomo.org/": {
+    "links": [],
+    "sha256": "221fa3fde23716c3c6b2e103144a8780e8a1f8fff50282d0f7d4b5c0f33a6e16"
+  },
+  "https://www.siemens.com/en-us/products/pss-software/": {
+    "links": [],
+    "sha256": "24e37aa894f237949a450fefa28f0c4fa4e5dab849fe1368f5c74f06471203ae"
+  }
+}

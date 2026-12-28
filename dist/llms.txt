@@ -3,6 +3,10 @@
 > Power systems research and teaching on data center grid integration, reliability and affordability.
 
 ## Research and teaching
+- [Collaborate](https://mshams8.github.io/collaborate/)
+- [Monthly challenge](https://mshams8.github.io/challenges/)
+- [Research hub](https://mshams8.github.io/research/data-centers/)
+- [Engineering tools](https://mshams8.github.io/tools/)
 
 - [Author](https://mshams8.github.io/)
 - [Research](https://mshams8.github.io/research/)

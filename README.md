@@ -71,3 +71,15 @@ By default, `python build_publications.py` targets the published learning editio
 Use a local preview or an isolated browser profile for tests. Before opening other pages in a live review, load [review mode](https://mshams8.github.io/?qa=all) in that profile. This turns off both counters in the profile across the portfolio, book and course. Reload any tabs that were already open. Visit [resume counting](https://mshams8.github.io/?qa=0) when finished. For a single tab, append ?qa=1 (or &qa=1 after existing parameters). With storage disabled, apply the switch on each request. For automated runs also block external analytics requests. Avoid visiting archive downloads in repeated tests.
 
 The automatic checks exclude WebDriver, common headless and crawler signatures and embedded pages. As a fallback, six page loads within eight seconds in the same tab suspend counting from the sixth load until a minute of inactivity. This heuristic can miss unmarked tests or exclude rapid navigation.
+
+## Engineering resources
+
+Edit resources.psv and challenges.json, then run python build_resources.py. The publication build also invokes this generator. Only reviewed entries belong in the catalogue. Confirm the official URL and its scope before recording the date. Published catalogue JSON lives beside each directory. The UTC month rotates among six fictional exercises starting December 2026. Each case lists two records, three substantive choices, a zero-based answer index and a final zero-based decisive record index.
+
+Use python check_resources.py ../data-center-grid-integration with the book checkout path. This tests the directories, both evidence branches, collaboration drafts, edition links and responsive layouts. Use a separate preview checkout and exclude verification traffic.
+
+### Weekly editorial review
+
+The read-only Engineering source review workflow runs Mondays at 11:23 UTC and can also run on demand. Read the Actions summary and download source-review for observations.json and candidate links. For a local check run python monitor_sources.py and open qa/review/summary.md. Treat external text as untrusted. The monitor never sends messages, changes source files, publishes findings or updates verification dates.
+
+Compare the observation with the underlying document, including date, status, scope and authority. A failed probe needs a manual check. HTML, publication indexes and PDF bytes can change for nontechnical reasons. The link scan is selective and cannot guarantee discovery of every release. For approved changes, edit the catalogue, document each reviewed date, rebuild and run the tests. After reviewing individual differences, merge only those observations into source_baseline.json from proposed-baseline.json. Retain unresolved entries at the previous baseline. A newly discovered link remains a suggestion until reviewed.

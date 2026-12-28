@@ -1,0 +1,98 @@
+[
+  {
+    "collection": "research",
+    "name": "Large Load Disturbance Performance",
+    "topic": "Ride-through",
+    "type": "NERC",
+    "chapter": "3",
+    "lab": "03-dip-counter",
+    "description": "Compare the consequences of losing grid demand and restoring it after a disturbance.",
+    "limit": "White paper. Identify which response is measured and which is a study assumption before choosing timers.",
+    "url": "https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf",
+    "checked": "2026-12-28"
+  },
+  {
+    "collection": "research",
+    "name": "PJM and Dominion load transfer event",
+    "topic": "Ride-through",
+    "type": "PJM",
+    "chapter": "3",
+    "lab": "02-dip",
+    "description": "Follow a field event from a transmission disturbance to a sudden change in grid demand.",
+    "limit": "Event account. Compare meter response with the service supplied to the racks. Site settings require separate evidence.",
+    "url": "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
+    "checked": "2026-12-28"
+  },
+  {
+    "collection": "research",
+    "name": "EMT modeling of large data centers",
+    "topic": "Model validation",
+    "type": "PNNL",
+    "chapter": "8",
+    "lab": "28-model-holdout",
+    "description": "Examine how a detailed campus representation supports grid-level electromagnetic transient studies.",
+    "limit": "Research model. Check the topology, initialization and control assumptions before transferring a result to another site.",
+    "url": "https://www.pnnl.gov/publications/electromagnetic-transient-modeling-large-data-centers-grid-level-studies",
+    "checked": "2026-12-28"
+  },
+  {
+    "collection": "research",
+    "name": "2024 United States Data Center Energy Usage Report",
+    "topic": "Demand",
+    "type": "Berkeley Lab",
+    "chapter": "1",
+    "lab": "17-headroom",
+    "description": "Compare national electricity consumption scenarios with the quantities needed for a local connection.",
+    "limit": "Research report. Annual energy does not establish the coincident peak at one substation.",
+    "url": "https://energyanalysis.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report",
+    "checked": "2026-12-28"
+  },
+  {
+    "collection": "research",
+    "name": "Data center load forecast documentation",
+    "topic": "Demand",
+    "type": "NOVEC via PJM",
+    "chapter": "1",
+    "lab": "17-headroom",
+    "description": "Distinguish requested service, opening demand and the load forecast used in planning.",
+    "limit": "Forecast example. Check the project stage and metering boundary before comparing MW.",
+    "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/novec-documentation.pdf",
+    "checked": "2026-12-28"
+  },
+  {
+    "collection": "research",
+    "name": "Transmission planning with large loads",
+    "topic": "Planning",
+    "type": "ESIG",
+    "chapter": "10",
+    "lab": "19-deferral",
+    "description": "Explore how planners handle uncertain timing and large, discrete increases in demand.",
+    "limit": "Report overview. Compare the consequences of early reinforcement and delayed customer growth.",
+    "url": "https://www.esig.energy/new-esig-report-identifies-solutions-to-address-structural-gaps-in-transmission-planning-for-large-loads/",
+    "checked": "2026-12-28"
+  },
+  {
+    "collection": "research",
+    "name": "Large load interconnection process Q&A",
+    "topic": "Planning",
+    "type": "ERCOT",
+    "chapter": "5",
+    "lab": "09-voltage-screen",
+    "description": "Trace the distinction between planning studies and subsequent project commitments.",
+    "limit": "Dated process explanation from December 2025. Consult the current official documents before relying on a procedure.",
+    "url": "https://www.ercot.com/files/docs/2025/12/24/Large-Load-Interconnection-Process-Q-A.pdf",
+    "checked": "2026-12-28"
+  },
+  {
+    "collection": "research",
+    "name": "Best practices for data center design",
+    "topic": "Facility design",
+    "type": "US DOE",
+    "chapter": "2",
+    "lab": "01-campus",
+    "description": "Trace the electrical supply and cooling paths before adding up site demand.",
+    "limit": "Design guide. Check which loads share backup supply and which stay grid-fed.",
+    "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+    "checked": "2026-12-28"
+  }
+]
