@@ -1,5 +1,36 @@
 [
   [
+    "recovery",
+    "How much demand actually returned?",
+    "Restoration",
+    "The campus imported 120 MW before a dip, with no charging. At 5 seconds after voltage recovery, demand excluding battery charging must reach 90% of that baseline. The meter reads 114 MW at that instant.",
+    "What does the qualifying demand show?",
+    [
+      "Charger channel",
+      "Synchronized readings show 9 MW of charging included in the 114 MW."
+    ],
+    [
+      "Server availability",
+      "All servers reported healthy. This channel records uptime only."
+    ],
+    [
+      "3 MW short",
+      "6 MW above target",
+      "Exactly at target"
+    ],
+    0,
+    "The target is 0.90 × 120 = 108 MW. The meter alone suggests a 6 MW surplus. Removing the 9 MW used for charging leaves 105 MW of qualifying demand, 3 MW below target.",
+    "39-recovery-balance",
+    9,
+    0,
+    {
+      "short": "Load recovery",
+      "gap": "Server uptime tells you the racks stayed online. The meter is 6 MW above the target, but you cannot count battery charging. You need a synchronized charging measurement.",
+      "follow": "Can the operator record a successful recovery? Identify the measurement that could change your conclusion.",
+      "decision": "Record a 3 MW shortfall for this test. Verify the charger sign, meter boundary and time alignment at 5 seconds. If the clocks disagree, resolve the timing before making a compliance finding."
+    }
+  ],
+  [
     "opening",
     "Can both halls open together?",
     "Capacity",
@@ -19,85 +50,16 @@
       "Neither hall can open"
     ],
     1,
-    "Full simultaneous use would draw 24 + 38 + 38 = 100 MW. With the signed interlock the maximum is 24 + 38 + 31 = 93 MW, leaving 3 MW. Require a witnessed control test and reopen the study if the schedule changes.",
+    "The halls can use 96 − 24 = 72 MW together. Unrestricted demand gives 24 + 38 + 38 = 100 MW. The interlock limits that sum to 24 + 38 + 31 = 93 MW, leaving 3 MW.",
     "17-headroom",
     10,
-    1
-  ],
-  [
-    "recovery",
-    "How much demand actually returned?",
-    "Restoration",
-    "Before a dip the campus imported 120 MW with no battery charging. At exactly 5 seconds after voltage recovery, the contract requires at least 90% of the original import, excluding battery charging. The meter reads 114 MW at that instant.",
-    "What does the qualifying demand show?",
-    [
-      "Charger channel",
-      "Synchronized readings show 9 MW of charging included in the 114 MW."
-    ],
-    [
-      "Server availability",
-      "All servers reported healthy. This channel records uptime only."
-    ],
-    [
-      "3 MW short",
-      "6 MW above target",
-      "Exactly at target"
-    ],
-    0,
-    "The target is 0.90 × 120 = 108 MW. Qualifying demand is 114 − 9 = 105 MW. The deficit is 3 MW. Check timing and the contractual meter definition before changing recovery controls.",
-    "39-recovery-balance",
-    3,
-    0
-  ],
-  [
-    "reserve",
-    "Can the campus deliver a second call?",
-    "Flexibility",
-    "The battery begins with 10 MWh available above reserve at the AC meter. It must supply 12 MW for each of two 30-minute calls. Its converter can supply 15 MW continuously. Assume no other use of stored energy. A charging window separates the calls.",
-    "How much energy is still available above reserve after both calls?",
-    [
-      "Converter specification",
-      "The 15 MW output is continuous. No charging energy is specified."
-    ],
-    [
-      "Recharge receipt",
-      "The window restores 3 MWh of AC-deliverable energy after losses."
-    ],
-    [
-      "A 2 MWh deficit",
-      "No energy left",
-      "1 MWh left"
-    ],
-    2,
-    "Each call uses 12 × 0.5 = 6 MWh. After the first call 4 MWh remains. Recharging raises that to 7 MWh, leaving 1 MWh after the second call. Verify the recharge window before counting this service.",
-    "13-dispatch",
-    7,
-    1
-  ],
-  [
-    "voltage",
-    "Which setting crosses the voltage floor?",
-    "Voltage",
-    "At a fixed operating point, the exercise uses V = 1.01 − 0.002 × Q with Q in Mvar imported at the meter. Demand is 35 Mvar before compensation. The required minimum is 0.96 pu. Two equal banks are available.",
-    "How many banks must be connected to meet this illustrative floor?",
-    [
-      "Bank output",
-      "Each bank injects 6 Mvar in the exercise. Both may operate together."
-    ],
-    [
-      "Daily energy",
-      "The facility used 900 MWh yesterday. The value contains no reactive reading."
-    ],
-    [
-      "Neither",
-      "One",
-      "Both"
-    ],
-    2,
-    "Without support V is 0.940 pu. One bank gives Q = 29 Mvar and 0.952 pu. Two give Q = 23 Mvar and 0.964 pu. This local sensitivity is illustrative. Confirm with AC power flow, voltage-dependent output and switching checks.",
-    "09-voltage-screen",
-    5,
-    0
+    1,
+    {
+      "short": "Station capacity",
+      "gap": "At full demand the station would carry 100 MW, above its 96 MW limit. An average cannot establish the maximum during a change of schedule.",
+      "follow": "What operating condition would you require before opening? What if the interlock fails?",
+      "decision": "Offer staggered operation only after a witnessed test of swaps and failure modes. If the interlock fails, both halls could reach 38 MW, exceeding the limit by 4 MW. Require an independently verified fallback that keeps the combined halls at or below 72 MW, or withhold simultaneous operation."
+    }
   ],
   [
     "delay",
@@ -119,17 +81,85 @@
       "$520,000"
     ],
     0,
-    "The minimum is 65 × 0.80 = 52 MW, above the 18 MW measured peak. The charge is 52,000 kW × $8 = $416,000. The rider assigns a minimum payment to the customer. Whether that covers the utility’s fixed costs requires separate cost evidence.",
+    "The floor is 65 × 0.80 = 52 MW. It exceeds the 18 MW metered peak. The monthly charge is 52,000 kW × $8 = $416,000. Billing the peak alone would yield $144,000.",
     "18-billing",
     11,
-    1
+    1,
+    {
+      "short": "Delayed opening",
+      "gap": "The energy statement measures MWh. It cannot tell you whether the contract bills the measured peak or imposes a minimum based on reserved MW.",
+      "follow": "Would this payment cover the utility’s costs? What else would you need to know?",
+      "decision": "Apply the agreed minimum this month. Compare the revenue over the contract term with the timing and allocation of network costs. Check payment security and the treatment of early exit before concluding who carries the remaining risk."
+    }
+  ],
+  [
+    "reserve",
+    "Can the campus deliver a second call?",
+    "Flexibility",
+    "The battery begins with 10 MWh available above reserve at the AC meter. It must supply 12 MW for each of two 30-minute calls. Its converter can supply 15 MW continuously. Assume no other use of stored energy. A charging window separates the calls.",
+    "How much energy is still available above reserve after both calls?",
+    [
+      "Converter specification",
+      "The 15 MW output is continuous. No charging energy is specified."
+    ],
+    [
+      "Recharge receipt",
+      "The window restores 3 MWh of AC-deliverable energy after losses."
+    ],
+    [
+      "A 2 MWh deficit",
+      "No energy left",
+      "1 MWh left"
+    ],
+    2,
+    "Each call uses 12 MW × 0.5 h = 6 MWh. The first leaves 4 MWh. Recharging adds 3 MWh after losses. The second call leaves 4 + 3 − 6 = 1 MWh above reserve.",
+    "13-dispatch",
+    7,
+    1,
+    {
+      "short": "Battery dispatch",
+      "gap": "The converter can supply 12 MW. The two calls require 12 MWh in total, more than the initial 10 MWh. The converter rating does not establish how much energy was restored.",
+      "follow": "What is the minimum recharge for the second call? What should the operator verify before committing?",
+      "decision": "Restore at least 2 MWh of AC-deliverable energy before the second call. That minimum leaves no margin above reserve. Confirm usable state of charge and discharge capability at dispatch. If recharge falls short, reduce or defer the second call."
+    }
+  ],
+  [
+    "voltage",
+    "How many banks meet the voltage floor?",
+    "Voltage",
+    "Use V = 1.01 − 0.002 × Q at this operating point. Voltage is in per unit (pu), where 1 pu is nominal. The load draws 35 Mvar. Each of two equal banks can reduce the reactive power Q imported at the meter. The minimum voltage is 0.96 pu.",
+    "How many banks must be connected to meet this illustrative floor?",
+    [
+      "Bank output",
+      "Each bank injects 6 Mvar in the exercise. Both may operate together."
+    ],
+    [
+      "Daily energy",
+      "The facility used 900 MWh yesterday. The value contains no reactive reading."
+    ],
+    [
+      "Neither",
+      "One",
+      "Both"
+    ],
+    2,
+    "Subtract the injected Mvar from 35 Mvar. With zero, one and two banks, net import is 35, 29 and 23 Mvar. The corresponding voltages are 0.940, 0.952 and 0.964 pu. Only two banks clear the floor.",
+    "10-weak-grid",
+    5,
+    0,
+    {
+      "short": "Voltage support",
+      "gap": "Before compensation the voltage is 0.940 pu. Meeting the floor requires net import of at most 25 Mvar. Daily energy does not tell you how much reactive power each bank injects.",
+      "follow": "How much margin remains with the selected banks? Would you authorize switching from this calculation alone?",
+      "decision": "The margin is only 0.004 pu, or 0.4% of nominal voltage. Confirm the result with AC power flow, actual bank output at operating voltage, switching limits and credible outages before authorizing any switching."
+    }
   ],
   [
     "isolation",
     "What changes during maintenance?",
     "Redundancy",
-    "During maintenance, loads A and B require 36 MW and 29 MW respectively. Each supply train has 34 MW available at its output after isolation. A transfer path is installed. Assume ideal transfer with no losses.",
-    "Which recommendation is supported by the permitted transfer?",
+    "During maintenance, loads A and B need 36 MW and 29 MW. Each supply train can deliver 34 MW after isolation. A controlled transfer can shift any fraction of a load between trains. Neglect losses.",
+    "What is the minimum permitted transfer that keeps both trains within their limits?",
     [
       "Transfer permit",
       "The active permit allows B to supply up to 3 MW of A’s demand for the full maintenance interval."
@@ -144,9 +174,15 @@
       "Transfer 2 MW from A to B"
     ],
     1,
-    "A is 2 MW short and B has 5 MW spare. Route 2 MW from B to A within the 3 MW authorization. The outputs are then 34 MW and 31 MW. Verify transfer protection and continuity separately.",
+    "A needs 36 − 34 = 2 MW from B. B has 34 − 29 = 5 MW spare, but the permit caps transfer at 3 MW. At the minimum transfer, A supplies 34 MW and B supplies 31 MW.",
     "01-campus",
     2,
-    0
+    0,
+    {
+      "short": "Maintenance transfer",
+      "gap": "A needs at least 2 MW of support and B has 5 MW spare. The combined 68 MW rating cannot establish whether the transfer is permitted or how much may be moved.",
+      "follow": "What range of transfers is feasible? Which train has no spare capacity at the minimum, and what checks remain?",
+      "decision": "Under these assumptions, B can serve 2 to 3 MW of A’s load. At 2 MW, A runs at its limit. At 3 MW, A supplies 33 MW and B supplies 32 MW. Confirm controllable load blocks, transfer sequencing, protection and continuity with operations before switching."
+    }
   ]
 ]

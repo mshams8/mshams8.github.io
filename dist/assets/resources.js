@@ -34,74 +34,98 @@
     const now = new Date();
     const featured = cases[(now.getUTCFullYear()*12 + now.getUTCMonth() + 1) % cases.length];
     const select = picker.querySelector('select');
-    const show = id => {
+    const focus = el => {
+      el.focus({preventScroll:true});
+      el.scrollIntoView({block:'start'});
+    };
+    function show(id, move=false) {
       const current = cases.find(c => c.id === id) || featured;
       for (const c of cases) c.hidden = c !== current;
       select.value = current.id;
       document.querySelector('#featured').textContent = current === featured
         ? 'Featured in ' + now.toLocaleString('en',{month:'long',year:'numeric',timeZone:'UTC'})
         : 'Practice case';
-    };
+      if (move) focus(current.querySelector('h2'));
+    }
     picker.hidden = false;
     const choose = id => {
-      show(id);
-      const url = new URL(location.href);
-      url.searchParams.set('case', select.value);
-      url.hash = '';
-      if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
+      if (id !== select.value || document.querySelector('.case:not([hidden])').id !== id) {
+        const url = new URL(location.href);
+        url.searchParams.set('case', id);
+        url.hash = '';
+        if (location.protocol !== 'file:') history.pushState(null, '', url);
+      }
+      show(id,true);
     };
     select.onchange = () => choose(select.value);
     document.querySelector('#month').onclick = () => choose(featured.id);
     picker.onsubmit = e => e.preventDefault();
+    window.addEventListener('popstate', () => show(new URLSearchParams(location.search).get('case')));
     for (const c of cases) {
       const form = c.querySelector('form');
       const records = [...form.querySelectorAll('[data-record]')];
       const returned = c.querySelector('.returned');
-      const decision = form.querySelectorAll('fieldset')[1];
-      const solution = c.querySelector('details');
+      const options = form.querySelectorAll('fieldset')[1];
+      const solution = c.querySelector('.solution');
+      const decision = c.querySelector('.decision');
       const verdict = c.querySelector('.verdict');
-      const again = c.querySelector('.again');
+      const request = c.querySelector('.request');
+      const actions = c.querySelector('.case-actions');
       let resolved = false;
+      function clearFeedback() {
+        decision.hidden = solution.hidden = verdict.hidden = request.hidden = true;
+        solution.open = false;
+      }
       function reset() {
         form.reset();
         form.hidden = false;
         for (const r of records) r.disabled = false;
-        solution.open = false;
-        decision.hidden = solution.hidden = verdict.hidden = again.hidden = true;
-        returned.textContent = '';
+        clearFeedback();
+        options.hidden = actions.hidden = true;
+        returned.replaceChildren();
+        decision.querySelector('textarea').value = '';
         resolved = false;
       }
       reset();
-      again.onclick = () => { reset(); records[0].focus(); };
-      for (const r of records) r.onclick = () => {
-        resolved = r.dataset.record === c.dataset.key;
-        returned.textContent = r.textContent + ' — ' + r.dataset.evidence;
-        for (const other of records) other.disabled = true;
-        decision.hidden = again.hidden = false;
-        returned.focus({preventScroll:true});
-        returned.scrollIntoView({block:'start'});
-      };
-      decision.onchange = () => {
-        verdict.hidden = solution.hidden = true;
-        solution.open = false;
-      };
+      c.querySelector('.again').onclick = () => { reset(); focus(records[0]); };
+      c.querySelector('.choose').onclick = () => focus(select);
+      c.querySelector('.next').onclick = e => choose(e.currentTarget.dataset.next);
+      function receive(record) {
+        resolved = record.dataset.record === c.dataset.key;
+        const entry = document.createElement('p');
+        const name = document.createElement('strong');
+        name.textContent = record.textContent;
+        entry.append(name,' — '+record.dataset.evidence);
+        returned.append(entry);
+        for (const r of records) r.disabled = true;
+        for (const radio of options.querySelectorAll('input')) radio.checked = false;
+        options.hidden = actions.hidden = false;
+        clearFeedback();
+        focus(returned);
+      }
+      for (const r of records) r.onclick = () => receive(r);
+      request.onclick = () => receive(records[Number(c.dataset.key)]);
+      options.onchange = clearFeedback;
       form.onsubmit = e => {
         e.preventDefault();
-        if (decision.hidden) return;
+        if (options.hidden) return;
         const choice = form.elements.answer.value;
-        const insufficient = choice === 'unknown';
-        const right = resolved ? choice === c.dataset.correct : insufficient;
-        verdict.textContent = (right ? 'Supported by your record. ' : 'Reconsider. ') + (resolved
-          ? 'Your record supplies the missing evidence. Check the calculation below.'
-          : 'This record cannot settle the decision. Request “' + records[Number(c.dataset.key)].textContent + '”.');
-        verdict.hidden = solution.hidden = false;
-        solution.open = true;
-        verdict.focus({preventScroll:true});
-        verdict.scrollIntoView({block:'start'});
+        if (!resolved) {
+          verdict.textContent = (choice === 'unknown' ? 'Correct. You need another record. ' : 'This record cannot support that conclusion. ') + c.dataset.gap;
+          request.hidden = false;
+        } else {
+          verdict.textContent = choice === c.dataset.correct
+            ? 'Correct. What would you recommend with this evidence?'
+            : 'Check the figures again. You have the evidence needed to decide. Revise your answer or compare it with the worked solution.';
+          decision.hidden = solution.hidden = false;
+        }
+        verdict.hidden = false;
+        focus(verdict);
       };
     }
     show(params.get('case'));
   }
+
   const form = document.querySelector('#draft');
   if (form) {
     form.hidden = false;

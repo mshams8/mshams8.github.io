@@ -17,7 +17,7 @@
     "topic": "Power flow",
     "type": "Open source",
     "chapter": "5",
-    "lab": "09-voltage-screen",
+    "lab": "10-weak-grid",
     "description": "Use Python to build a network and repeat load flows across campus phases and outages.",
     "limit": "Confirm switch states, taps and reactive limits before interpreting violations.",
     "url": "https://www.pandapower.org/",

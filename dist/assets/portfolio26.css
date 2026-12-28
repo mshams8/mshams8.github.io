@@ -106,3 +106,17 @@ body:has(.ms-menu[aria-expanded=true]) #ms-global{position:relative;z-index:19}
 @media(max-width:46rem){
  body:has(.ms-menu[aria-expanded=true])::before{content:"";position:fixed;inset:0;z-index:17;background:#102d3c66}
 }
+.hero .hero-actions:has(.hero-practice){display:grid;grid-template-columns:max-content max-content;gap:.4rem 1.5rem;justify-content:start}
+.hero .hero-actions:has(.hero-practice) a{justify-content:center}
+@media(max-width:1000px){.hero .hero-actions:has(.hero-practice){grid-template-columns:1fr 1fr;gap:.25rem .45rem}}
+@media(max-width:400px){.hero .hero-actions:has(.hero-practice) .button{padding-inline:.3rem}}
+.hero .hero-actions:has(.hero-practice) .button{grid-column:auto}
+.hero .hero-actions .hero-practice{color:var(--ms-teal);text-decoration:underline;text-underline-offset:.25rem}
+.advanced-practice{display:flex;flex-wrap:wrap;gap:.4rem 1.55rem;align-items:center;margin:1rem auto 2rem;width:min(92%,72rem);padding:1rem 0;border-block:1px solid var(--ms-rule);font:1rem/1.45 var(--ms-sans)}
+.advanced-practice a{display:inline-flex;align-items:center;min-height:44px;color:var(--ms-teal);text-underline-offset:.24em}
+@media(max-width:600px){
+ .hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .5rem}
+ .hero .hero-actions .button{grid-column:auto}
+ .hero .hero-actions a,.hero .hero-actions .button{font-size:clamp(.83rem,3.65vw,1rem);text-align:center;white-space:normal}
+ .advanced-practice{display:grid;gap:.25rem}
+}

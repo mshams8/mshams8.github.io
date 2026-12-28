@@ -55,3 +55,4 @@ select:not([multiple]):not([size])::picker-icon{display:none}
 .dc-role strong{display:block;color:#10333c;font-size:1.04rem;margin-bottom:.2rem}
 .dc-role a:hover span,.dc-role a:focus span{text-decoration:underline}
 @media(max-width:760px){.dc-role{grid-template-columns:1fr;gap:0;font-size:.94rem}.dc-role a{border-width:1px}.dc-role strong{margin-bottom:0}}
+@media(max-width:800px){#ms-global nav a{flex:1 0 auto;white-space:nowrap;padding-inline:.2rem}}

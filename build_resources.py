@@ -10,7 +10,7 @@ BOOK = "/data-center-grid-integration/"
 pages = {
     "tools": ("Engineering tools", "Find a tool for your grid study", "Choose a study and the access you have. Each entry links to the official documentation and a related exercise you can run in your browser."),
     "research/data-centers": ("Research hub", "Data center grid research", "Read the public evidence behind a connection study. Follow each source to a related chapter and worked example."),
-    "challenges": ("Monthly challenge", "Make a connection decision", "Request one record, make a decision and check your reasoning. Try any of six cases or start with this month’s pick."),
+    "challenges": ("Monthly challenge", "Make a connection decision", "Choose evidence and defend your decision in six fictional grid studies."),
     "collaborate": ("Collaborate", "Work with Mohamed", "Propose a classroom trial, contribute an open model or suggest a research question about data center grid integration.")
 }
 def write(path, text):
@@ -67,12 +67,12 @@ def diagram(key):
         for y,t,v in [(29,'Existing','24 MW'),(83,'Hall A','38 MW'),(137,'Hall B','38 MW')]:
             box(269,y,120,t,v)
     elif key=='isolation':
-        alt='Each train has 34 MW available. A transfer path links the two outputs upstream of loads A and B.'
+        alt='Each train has 34 MW available. A controlled transfer path can shift load between the two trains.'
         path('M83 35V130M257 35V130M83 83H257')
         for x,t,v in [(83,'A','36 MW'),(257,'B','29 MW')]:
             box(x,30,139,'Train '+t,'34 MW limit')
             box(x,136,139,'Load '+t,v)
-        box(170,83,115,'Transfer path')
+        box(170,83,145,'Controlled transfer')
     elif key=='recovery':
         alt='At second 5 the 114 MW meter reading includes IT, cooling and battery charging.'
         path('M100 83H172M172 32V134M172 32H206M172 83H206M172 134H206')
@@ -108,27 +108,58 @@ def diagram(key):
 
 def casebook():
     cases=json.loads((ROOT/'challenges.json').read_text('utf8'))
-    options=''.join(f'<option value="{k}">{e(title)}</option>' for k,title,*_ in cases)
+    options=''.join(f'<option value="{r[0]}">{i} · {e(r[-1]["short"])}</option>' for i,r in enumerate(cases,1))
     html=f'''<form id="picker" hidden><label>Choose a case<select name="case">{options}</select></label>
     <button type="button" id="month">This month</button></form>
-    <p id="featured" role="status"></p><p class="fine">These are fictional projects. Your answers stay on this page.</p>'''
-    for k,title,topic,brief,ask,r1,r2,choices,correct,solution,lab,ch,key in cases:
+    <p id="featured" role="status"></p>'''
+    for index,(k,title,topic,brief,ask,r1,r2,choices,correct,solution,lab,ch,key,coach) in enumerate(cases):
         records=''.join(f'<button type="button" data-record="{i}" data-evidence="{e(r[1])}">{e(r[0])}</button>' for i,r in enumerate((r1,r2)))
         choices_html=''.join(f'<label><input type="radio" required name="answer" value="{i}"> {e(v)}</label>' for i,v in enumerate(choices))
-        html+=f'''<section class="case" id="{k}" data-correct="{correct}" data-key="{key}">
-        <span class="kicker">{topic}</span><h2>{e(title)}</h2>
+        next_case=cases[(index+1)%len(cases)]
+        html+=f'''<section class="case" id="{k}" data-correct="{correct}" data-key="{key}" data-gap="{e(coach['gap'])}">
+        <span class="kicker">Case {index+1} of {len(cases)} · {e(topic)}</span><h2 tabindex="-1">{e(title)}</h2>
         {diagram(k)}
         <p>{e(brief)}</p><p><strong>{e(ask)}</strong></p>
-        <noscript><p>Choose one record before answering.</p>
+        <noscript><p>Choose a record. If you need more evidence, open the other one before answering.</p>
         <details><summary>{e(r1[0])}</summary><p>{e(r1[1])}</p></details>
         <details><summary>{e(r2[0])}</summary><p>{e(r2[1])}</p></details>
         <ul>{''.join(f'<li>{e(v)}</li>' for v in choices)}<li>The record is insufficient</li></ul></noscript>
-        <form class="attempt" hidden><fieldset><legend>1 · Which record would you request?</legend>{records}</fieldset>
+        <form class="attempt" hidden autocomplete="off"><fieldset><legend>1 · Which record would you request?</legend>{records}</fieldset>
         <div class="returned" tabindex="-1"></div><fieldset hidden><legend>2 · What does the evidence support?</legend>{choices_html}<label><input type="radio" name="answer" value="unknown"> The record is insufficient</label><button>Check my answer</button></fieldset></form>
         <p class="verdict" tabindex="-1" hidden></p>
-        <details class="solution"><summary>Worked solution</summary><p>{e([r1,r2][key][1])}</p><p>{e(solution)}</p><div class="links">{lesson(ch,lab)}</div></details>
-        <div class="links"><button class="again" hidden>Try again</button><a href="?case={k}">Link to this case</a><a href="/collaborate/?topic=case">Suggest a case</a></div></section>'''
-    return html
+        <button type="button" class="request" hidden>Request {e([r1,r2][key][0])}</button>
+        <div class="decision"><h3>3 · Give your recommendation</h3><p>{e(coach['follow'])}</p>
+        <label>Decision, conditions and remaining uncertainty (optional)<textarea rows="3" autocomplete="off" placeholder="What would you recommend and why?"></textarea></label>
+        <small>Notes stay on this page until you retry or reload.</small></div>
+        <details class="solution"><summary>Worked solution and recommendation</summary><p>{e(solution)}</p>
+        <h3>Engineering decision</h3><p>{e(coach['decision'])}</p><div class="links">{lesson(ch,lab)}</div></details>
+        <div class="case-actions" hidden><button type="button" class="next" data-next="{next_case[0]}">Next case · {e(next_case[-1]['short'])} →</button>
+        <button type="button" class="choose">Choose another case</button><button type="button" class="again">Try again</button></div>
+        <div class="links"><a href="?case={k}">Link to this case</a><a href="/collaborate/?topic=case">Suggest a case</a></div></section>'''
+    return html+study_links()
+
+def study_links():
+    return f'''<aside class="practice-path"><h2>Make a full connection recommendation</h2>
+    <p>Take the 300 MW project from an initial request to a written decision. Identify the limiting condition, specify what must be verified and explain what happens if a control fails.</p>
+    <div class="links"><a href="{BOOK}course/capstone-300.html">Start the 300 MW capstone →</a>
+    <a href="/downloads/connection-decision-record.md" download>Download the decision template (.md)</a></div></aside>'''
+
+def resource_index():
+    """Search records for the companion reader. Exclude answers and decision text."""
+    rows=[]
+    for route,(label,title,desc) in pages.items():
+        rows.append([label,title,'/'+route+'/',desc,label+' '+route])
+    for r in json.loads((ROOT/'challenges.json').read_text('utf8')):
+        rows.append(['Engineering challenge',r[1],'/challenges/?case='+r[0],r[3],r[2]+' '+r[-1]['short']+' monthly challenge '+r[0]])
+    for route in ('tools','research/data-centers'):
+        for r in json.loads((DIST/route/'catalogue.json').read_text('utf8')):
+            anchor=re.sub('[^a-z0-9]+','-',r['name'].lower()).strip('-')
+            rows.append(['Engineering tool' if route=='tools' else 'Research source',r['name'],'/'+route+'/#'+anchor,r['description'],r['topic']+' '+r['type']])
+    rows.extend([['Connection project','300 MW capstone',BOOK+'course/capstone-300.html','Assess a large connection and defend your recommendation.','planning project'],
+                 ['Planning template','Connection decision template','/downloads/connection-decision-record.md','Record your conditions, evidence and remaining uncertainty. Download the Markdown template.','recommendation decision record']])
+    write(DIST/'assets/resource-index.json',json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+
+
 
 def collaboration():
     return '''<section class="contactbox"><h2>Propose a collaboration</h2>
@@ -161,12 +192,12 @@ def render(route):
 <meta name="description" content="{desc}"><meta property="og:type" content="website"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}assets/social.jpg">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
-<link rel="stylesheet" href="/assets/resources.css?v=2">{assets(path)}
+<link rel="stylesheet" href="/assets/resources.css?v=3">{assets(path)}
 <link rel="stylesheet" href="/shared26.css"><link rel="stylesheet" href="/assets/portfolio26.css">
 <script defer src="/shared26.js"></script>
-<script src="/assets/resources.js?v=2" defer></script><script src="/assets/statistics.js?v=2" defer></script></head>
+<script src="/assets/resources.js?v=3" defer></script><script src="/assets/statistics.js?v=2" defer></script></head>
 <body><a class="jump skip-link" href="#main">Skip to content</a>{header(path)}
-<main id="main" tabindex="-1"><nav class="local" aria-label="Engineering resources">{links}</nav>
+<main id="main" tabindex="-1" class="{route.split(chr(47))[0]}"><nav class="local" aria-label="Engineering resources">{links}</nav>
 <div class="mast"><span class="kicker">Data Center Grid Integration</span><h1>{title}</h1><p>{desc}</p></div>
 {body}</main><footer>Personal educational resources by <a href="/">Mohamed Shamseldein</a>. Views are my own. <a href="/#contact">Contact</a></footer></body></html>
 ''')
@@ -174,6 +205,7 @@ def render(route):
 def update():
     for route in pages:
         render(route)
+    resource_index()
     for f in DIST.rglob("*.html"):
         s=f.read_text('utf8')
         base='../'*len(f.relative_to(DIST).parent.parts)
@@ -189,6 +221,15 @@ def update():
                     pos=s.index('</div>',s.index('class="intro"'))
                     insert='<!--resource-links--><p><a href="/research/data-centers/">Data center research hub →</a> · <a href="/collaborate/">Propose a collaboration →</a></p>'
                 s=s[:pos]+insert+s[pos:]
+        if f==DIST/'index.html' and 'class="hero-practice"' not in s:
+            marker='Explore an experiment</a>'
+            assert marker in s
+            s=s.replace(marker,marker+'<a class="hero-practice" href="/challenges/?case=recovery">Try a challenge →</a>',1)
+            pos=s.index('</nav>',s.index('class="dc-role"'))+6
+            s=s[:pos]+"""
+<div class="advanced-practice"><strong>For experienced planners</strong>
+<a href="/data-center-grid-integration/course/capstone-300.html">Assess a 300 MW connection →</a>
+<a href="/downloads/connection-decision-record.md" download>Download the decision template (.md)</a></div>"""+s[pos:]
         write(f,s)
     for file in ('sitemap.xml','llms.txt'):
         path=DIST/file
