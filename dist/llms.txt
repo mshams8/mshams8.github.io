@@ -29,6 +29,6 @@ Cite web additions by their page URLs. For rules, cite the relevant official ins
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504)
+Zenodo DOI reserved · 10.5281/zenodo.25749504 (publication pending)
 
 - [Advanced SSTI workshop with nine PSCAD projects](https://mshams8.github.io/data-center-grid-integration/ssti/)

@@ -1,13 +1,13 @@
 {
   "book": "2.12",
   "course": "2.15",
-  "doi": "10.5281/zenodo.25749504",
+  "doi": null,
   "archive": {
-    "edition": "2.12",
-    "book": "2.12",
-    "course": "2.15",
-    "doi": "10.5281/zenodo.25749504",
-    "datePublished": "2026-12-29"
+    "book": "2.11",
+    "edition": "2.11",
+    "course": "2.14",
+    "doi": "10.5281/zenodo.25722344",
+    "datePublished": "2026-12-28"
   },
   "status": "published",
   "date": "2026-12-29",
