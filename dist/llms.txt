@@ -12,8 +12,8 @@
 - [Research](https://mshams8.github.io/research/)
 - [Publications](https://mshams8.github.io/publications/)
 - [Learning resources](https://mshams8.github.io/learn/)
-- [Book 2.11](https://mshams8.github.io/data-center-grid-integration/)
-- [Course 2.14](https://mshams8.github.io/data-center-grid-integration/course/)
+- [Book 2.12](https://mshams8.github.io/data-center-grid-integration/)
+- [Course 2.15](https://mshams8.github.io/data-center-grid-integration/course/)
 - [Online book and course](https://mshams8.github.io/data-center-grid-integration/)
 - [Structured publication and lesson index](https://mshams8.github.io/data-center-grid-integration/agent-index.json)
 
@@ -29,4 +29,6 @@ Cite web additions by their page URLs. For rules, cite the relevant official ins
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-[Book 2.11 and Course 2.14 on Zenodo](https://doi.org/10.5281/zenodo.25722344)
+[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504)
+
+- [Advanced SSTI workshop with nine PSCAD projects](https://mshams8.github.io/data-center-grid-integration/ssti/)
