@@ -29,7 +29,7 @@ Cite web additions by their page URLs. For rules, cite the relevant official ins
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-Current web edition · https://mshams8.github.io/data-center-grid-integration/
+[Book 2.13 and Course 2.16 on Zenodo](https://doi.org/10.5281/zenodo.25781779)
 
 - [Advanced SSTI workshop with nine PSCAD projects](https://mshams8.github.io/data-center-grid-integration/ssti/)
 
