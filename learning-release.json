@@ -1,7 +1,7 @@
 {
-  "book": "2.12",
-  "course": "2.15",
-  "doi": "10.5281/zenodo.25749504",
+  "book": "2.13",
+  "course": "2.16",
+  "doi": null,
   "archive": {
     "edition": "2.12",
     "book": "2.12",
@@ -10,10 +10,10 @@
     "datePublished": "2026-12-29"
   },
   "status": "published",
-  "date": "2026-12-29",
-  "course_date": "2026-12-29",
-  "pages": 206,
+  "date": "2026-12-30",
+  "course_date": "2026-12-30",
+  "pages": 211,
   "chapters": 13,
   "lessons": 13,
-  "experiments": 45
+  "experiments": 48
 }
