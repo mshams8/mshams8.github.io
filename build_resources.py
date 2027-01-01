@@ -148,16 +148,39 @@ def resource_index():
     """Search records for the companion reader. Exclude answers and decision text."""
     rows=[]
     for route,(label,title,desc) in pages.items():
-        rows.append([label,title,'/'+route+'/',desc,label+' '+route])
+        url = BOOK+'challenges/' if route=='challenges' else '/'+route+'/'
+        rows.append([label,title,url,desc,label+' '+route])
+    chapters={'recovery':9,'opening':10,'delay':11,'reserve':7,'voltage':5,'isolation':2}
     for r in json.loads((ROOT/'challenges.json').read_text('utf8')):
-        rows.append(['Engineering challenge',r[1],'/challenges/?case='+r[0],r[3],r[2]+' '+r[-1]['short']+' monthly challenge '+r[0]])
+        target=BOOK+f'chapter-{chapters[r[0]]:02d}.html#engineering-challenge'
+        rows.append(['Engineering challenge',r[1],target,r[3],r[2]+' '+r[-1]['short']+' monthly challenge '+r[0]])
     for route in ('tools','research/data-centers'):
         for r in json.loads((DIST/route/'catalogue.json').read_text('utf8')):
             anchor=re.sub('[^a-z0-9]+','-',r['name'].lower()).strip('-')
             rows.append(['Engineering tool' if route=='tools' else 'Research source',r['name'],'/'+route+'/#'+anchor,r['description'],r['topic']+' '+r['type']])
     rows.extend([['Connection project','300 MW capstone',BOOK+'course/capstone-300.html','Assess a large connection and defend your recommendation.','planning project'],
                  ['Planning template','Connection decision template','/downloads/connection-decision-record.md','Record your conditions, evidence and remaining uncertainty. Download the Markdown template.','recommendation decision record']])
-    write(DIST/'assets/resource-index.json',json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+    # Build from published pages only. Keep private notes and response forms out.
+    from bs4 import BeautifulSoup
+    labels={'publications':'Publication','topics':'Technical guide','research':'Research',
+            'learn':'Learning resources','professional':'Professional profile'}
+    for section,label in labels.items():
+        for file in sorted((DIST/section).glob('*.html')):
+            url='/'+file.relative_to(DIST).as_posix().removesuffix('index.html')
+            doc=BeautifulSoup(file.read_text('utf8'),'html.parser')
+            heading=doc.find('h1')
+            if not heading:
+                continue
+            def meta(key):
+                tag=doc.find('meta',attrs={'name':key})
+                return tag.get('content','') if tag else ''
+            title=meta('citation_title') or heading.get_text(' ',strip=True)
+            tags=' '.join(meta(k) for k in ('citation_journal_title','citation_publication_date','citation_doi','citation_author'))
+            rows.append([label if file.name!='index.html' else 'Directory',title,url,
+                         meta('description') or title,tags.strip()+' '+file.stem.replace('-',' ')])
+    rows.extend([['Profile','About Mohamed Shamseldein','/index.html#about','Professional experience, research and teaching.','biography author'],
+                 ['Contact','Contact Mohamed Shamseldein','/index.html#contact','Get in touch about teaching or research.','contact email']])
+    write(DIST/'assets/resource-index.json' ,json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
 
 
 
