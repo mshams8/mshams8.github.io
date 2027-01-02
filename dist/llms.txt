@@ -9,6 +9,8 @@
 - [Engineering tools](https://mshams8.github.io/tools/)
 
 - [Author](https://mshams8.github.io/)
+- [Biography and names used in publications](https://mshams8.github.io/professional/biography.html)
+- [ORCID](https://orcid.org/0000-0001-9062-2329)
 - [Research](https://mshams8.github.io/research/)
 - [Publications](https://mshams8.github.io/publications/)
 - [Learning resources](https://mshams8.github.io/learn/)

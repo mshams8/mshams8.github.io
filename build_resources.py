@@ -176,7 +176,9 @@ def resource_index():
                 return tag.get('content','') if tag else ''
             title=meta('citation_title') or heading.get_text(' ',strip=True)
             tags=' '.join(meta(k) for k in ('citation_journal_title','citation_publication_date','citation_doi','citation_author'))
-            rows.append([label if file.name!='index.html' else 'Directory',title,url,
+            if section=='professional' and file.name=='biography.html':
+                tags+=' '+' '.join(json.loads(doc.select_one('script[type="application/ld+json"]').string)['mainEntity']['alternateName'])+' ORCID IEEE Xplore'
+            rows.append([label if file.name!='index.html'  else 'Directory',title,url,
                          meta('description') or title,tags.strip()+' '+file.stem.replace('-',' ')])
     rows.extend([['Profile','About Mohamed Shamseldein','/index.html#about','Professional experience, research and teaching.','biography author'],
                  ['Contact','Contact Mohamed Shamseldein','/index.html#contact','Get in touch about teaching or research.','contact email']])

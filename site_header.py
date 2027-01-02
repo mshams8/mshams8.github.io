@@ -17,7 +17,7 @@ def header(path):
         "learn": "Learning", "topics": "Learning",
     }.get(path.split("/")[0])
     if path.startswith("professional/"):
-        active = "About" if path.endswith("experience.html") else "Speaking"
+        active = "About" if path.endswith(("experience.html","biography.html")) else "Speaking"
 
     def current(label):
         if label != active:
@@ -35,6 +35,7 @@ def header(path):
         <summary{current("About")}>About</summary>
         <div>
           <a href="{root}#about">About Mohamed</a>
+          <a href="{root}professional/biography.html">Biography and profiles</a>
           <a href="{root}professional/experience.html">Professional experience</a>
           <a href="{root}professional/speaking.html#awards">Awards and recognition</a>
           <a href="{root}#downloads">Résumé and CV</a>

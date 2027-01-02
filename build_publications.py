@@ -267,6 +267,7 @@ if __name__ == "__main__":
     urls = [BASE, BASE+"publications/", BASE+"learn/", BASE+"learn/videos.html"] + [url(r) for r in RECORDS]
     # Include one URL per public full-text file, using the Scholar citation URL.
     urls.extend(program_urls)
+    urls.append(BASE+"professional/biography.html")
     urls.extend(BASE+"publications/"+r["pdf"] for r in RECORDS if "pdf" in r)
     rows = "\n".join(f"  <url><loc>{esc(link)}</loc></url>" for link in urls)
     write(DIST / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows+'\n</urlset>')
